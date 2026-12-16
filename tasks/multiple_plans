@@ -1,0 +1,324 @@
+# Technical Specification: Multiple Learning Plans
+
+**Project:** ACZH Learning Dashboard  
+**Feature:** Multiple Learning Plans  
+**Version:** 1.1
+
+## 1. Objective
+
+Extend the existing ACZH Learning Dashboard to support storing, managing, and tracking multiple learning plans.
+
+Users must be able to:
+- Import multiple learning plans.
+- Store them independently.
+- Switch between plans.
+- Track progress separately for each plan.
+- Delete plans when they are no longer needed.
+
+The existing dashboard functionality must be preserved.
+
+## 2. Existing Application Context
+
+The dashboard is a standalone HTML/CSS/JavaScript application.
+
+Current functionality includes:
+- Importing a learning plan from a JSON file.
+- Displaying the learning plan as modules and learning items.
+- Setting and changing learning item statuses.
+- Automatically generating a schedule based on a user-defined start date.
+- Displaying learning history.
+- Calculating learning progress.
+- Persisting data in `localStorage`.
+
+The application uses JSON Schema version 1.0 for the learning plan format.
+
+The learning plan structure must not be changed as part of this feature.
+
+## 3. Functional Requirements
+
+### 3.1. Multiple Plan Storage
+
+The application must support storing multiple learning plans simultaneously.
+
+Each imported plan must be stored as a separate plan instance.
+
+Every plan instance must have its own:
+- Learning plan data.
+- Start date.
+- Learning item statuses.
+- Learning history.
+- Progress information (calculated from statuses).
+
+The application must not share tracking data between different plans.
+
+### 3.2. Importing Plans
+
+- Each successful import creates a new, independent plan instance.
+- Importing a plan with the same title or identical content must still create a separate instance.
+- Importing a plan must not overwrite or modify existing plans.
+- A newly imported plan must have all learning items set to `not_started`.
+- The user must specify a start date for the new plan, following the existing application behavior.
+- After successful import, the newly imported plan becomes the active plan.
+- Invalid JSON or an invalid plan structure must not be imported.
+- Importing a new plan must not change the tracking data of existing plans.
+
+### 3.3. Plan Switching
+
+The user must be able to switch between stored plans.
+
+The interface must provide a visible list of available plans.
+
+Each plan in the list should display:
+- Plan title.
+- Progress percentage.
+
+When the user selects a plan:
+- It becomes the active plan.
+- The dashboard displays its learning plan.
+- Its own statuses, schedule, and history are loaded.
+- Its progress is displayed independently.
+
+Switching plans must not reset or modify any tracking data.
+
+### 3.4. Plan Deletion
+
+The user must be able to delete any stored plan.
+
+Before deletion, the application must display a confirmation dialog.
+
+Deleting a plan must permanently remove:
+- The plan data.
+- Its statuses.
+- Its start date and schedule-related data.
+- Its learning history.
+
+Deleting a plan must not affect any other plan.
+
+#### Deleting the Active Plan
+
+If the deleted plan is active:
+
+- If other plans remain, automatically activate the first remaining plan in the list.
+- If no plans remain, set `activePlanId` to `null` and display an empty state.
+
+The application must never leave an invalid active plan reference.
+
+### 3.5. Empty State
+
+When no plans are stored:
+- Do not display the learning plan, schedule, or history panels as if a plan were active.
+- Display a clear empty state.
+- Provide an option to import a learning plan.
+- Set `activePlanId` to `null`.
+
+## 4. Data Storage Architecture
+
+All data must remain stored locally in the browser using `localStorage`.
+
+Introduce a collection-based storage structure with:
+- A reference to the active plan.
+- A collection of plan instances.
+
+Suggested structure:
+
+```json
+{
+  "activePlanId": "instance-001",
+  "plans": {
+    "instance-001": {
+      "plan": {
+        "format_version": "1.0",
+        "title": "Linux Administration",
+        "goal": "Learn basic Linux administration",
+        "modules": []
+      },
+      "startDate": "2026-12-15",
+      "statuses": {},
+      "history": []
+    },
+    "instance-002": {
+      "plan": {
+        "format_version": "1.0",
+        "title": "Python Basics",
+        "goal": "Learn Python fundamentals",
+        "modules": []
+      },
+      "startDate": "2026-12-20",
+      "statuses": {},
+      "history": []
+    }
+  }
+}
+```
+
+This is an illustrative structure. Adapt it to the existing code where appropriate.
+
+### 4.1. Data Rules
+
+- Each plan instance must have a unique internal ID.
+- The internal instance ID must be independent of the IDs inside the imported JSON plan.
+- Learning item statuses must remain associated with the corresponding plan instance and learning item IDs.
+- The original imported plan structure must remain unchanged.
+- Progress must be calculated from the statuses of the currently selected plan.
+- Do not store shared tracking data outside individual plan instances.
+- `activePlanId` must reference an existing plan or be `null` when the collection is empty.
+
+### 4.2. Progress Calculation
+
+Preserve the existing progress calculation:
+
+- `understood` and `applied` count as completed learning items.
+- All other statuses do not count as completed.
+
+Calculate the percentage independently for each plan.
+
+Do not store progress as a separate persistent value if it can be calculated from the plan's statuses.
+
+## 5. Storage Initialization
+
+No migration from the previous single-plan storage format is required.
+
+Requirements:
+- Initialize the new multiple-plan storage structure when no compatible data exists.
+- Start with an empty collection of plans.
+- Set `activePlanId` to `null` when no plans are stored.
+- Do not attempt to migrate or restore data from the previous storage format.
+- Do not introduce migration logic or compatibility layers for the previous version.
+
+## 6. User Interface Requirements
+
+Add a plan management area to the existing interface.
+
+It must allow users to:
+- View all stored plans.
+- See each plan's title and progress.
+- Select a plan.
+- Import a new plan.
+- Delete a plan.
+
+### 6.1. Active Plan
+
+The currently active plan must be clearly identifiable in the plan list.
+
+The main dashboard sections must display data only for the active plan.
+
+### 6.2. Plan List
+
+Each entry in the plan list should display:
+- Plan title.
+- Progress percentage.
+- An indication that the plan is currently active.
+- A delete action.
+
+Plans with identical titles must remain distinguishable in the interface. Do not automatically rename or merge them.
+
+### 6.3. Empty State
+
+When the plan collection is empty, display a simple message explaining that no plans have been added yet and provide an import action.
+
+### 6.4. Design Constraints
+
+- Keep the interface consistent with the existing dashboard design.
+- Do not introduce unnecessary navigation levels, configuration screens, or additional features.
+- Preserve the existing main sections:
+  - Learning Plan.
+  - Schedule.
+  - History.
+
+## 7. Technical Constraints
+
+- Keep the application as a standalone HTML file.
+- Use the existing technology stack: HTML, CSS, and vanilla JavaScript.
+- Do not introduce a backend, database, framework, or external dependencies.
+- Continue using `localStorage` for persistence.
+- Preserve the existing JSON plan format (version 1.0).
+- Preserve the existing learning status values:
+  - `not_started`
+  - `in_progress`
+  - `needs_review`
+  - `understood`
+  - `applied`
+  - `skipped`
+- Do not change the existing scheduling rules:
+  - The first learning item receives the selected start date.
+  - Each subsequent learning item receives the next calendar day.
+  - Weekends and holidays are included.
+  - One learning item corresponds to one calendar day.
+- Do not add AI functionality.
+- Do not add cloud synchronization or user accounts.
+- Do not modify the JSON Schema for the learning plan.
+
+## 8. Acceptance Criteria
+
+The feature is complete when all the following scenarios work correctly:
+
+1. A user can import a learning plan and see it in the plan list.
+2. A user can import another plan without overwriting the first one.
+3. Two plans with identical titles can coexist.
+4. Every newly imported plan starts with independent tracking data.
+5. Changing a learning item status in one plan does not affect another plan.
+6. Each plan retains its own start date and schedule.
+7. Each plan retains its own history.
+8. Progress percentages are calculated independently.
+9. Switching between plans restores their previous states.
+10. Reloading the browser preserves all stored plans and their tracking data.
+11. A user can delete a non-active plan without affecting the active plan.
+12. Deleting the active plan activates the first remaining plan in the list.
+13. Deleting the last plan sets `activePlanId` to `null` and displays the empty state.
+14. Importing a new plan after deleting all plans works correctly.
+15. Invalid JSON and invalid plan structures are rejected without modifying existing plans.
+16. The application does not attempt to migrate data from the previous single-plan storage format.
+
+## 9. Implementation Guidance
+
+Before making changes:
+
+1. Inspect the existing HTML file and understand its current structure.
+2. Identify all code that accesses the current single-plan state.
+3. Identify the existing `localStorage` implementation.
+4. Identify all UI components that depend on the active plan.
+5. Implement the new storage model with minimal changes to the existing application.
+
+During implementation:
+
+1. Keep plan data and tracking data isolated by plan instance.
+2. Ensure every dashboard section reads data from the active plan.
+3. Ensure switching plans updates all relevant UI sections.
+4. Ensure deletion updates the active plan reference and UI correctly.
+5. Avoid rewriting unrelated parts of the application.
+
+After implementation:
+
+1. Test all acceptance criteria.
+2. Test switching between plans after changing statuses.
+3. Test deletion of active and inactive plans.
+4. Test data persistence after page reload.
+5. Test importing multiple plans with identical titles.
+6. Test the empty state.
+7. Verify that the existing schedule, history, progress calculation, and JSON import functionality still work.
+
+## 10. Scope Exclusions
+
+The following features are explicitly out of scope:
+
+- Migration of data from the previous single-plan version.
+- Editing an imported learning plan.
+- Renaming plans.
+- Archiving plans.
+- Merging plans.
+- Updating an existing plan by re-importing its JSON file.
+- Cloud synchronization.
+- User accounts and authentication.
+- AI-assisted plan generation or recommendations.
+- Backend storage.
+- Exporting or backing up plans.
+
+## 11. Expected Result
+
+The result must be an updated standalone HTML dashboard that supports multiple independent learning plans.
+
+Users must be able to import, switch between, track, and delete plans without affecting the data of other plans.
+
+All existing single-plan dashboard functionality must continue to work for the currently active plan.
+
+The implementation must remain simple, maintainable, and consistent with the existing application architecture.

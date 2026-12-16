@@ -13,7 +13,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .app{min-height:100vh;display:grid;grid-template-columns:var(--sidebar-width,260px) minmax(0,1fr)}
 aside{position:sticky;top:0;height:100vh;min-height:0;background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
@@ -111,7 +111,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .module-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
 .reschedule-help{margin-right:auto;align-self:center;color:var(--muted);font-size:11px}
 .module{margin-bottom:11px;overflow:hidden}
-.module-head{padding:15px 18px;display:grid;grid-template-columns:minmax(0,1fr) 150px 190px 190px;gap:12px;align-items:center}
+.module-head{padding:15px 18px;display:grid;grid-template-columns:minmax(0,1fr) 150px 190px 190px;gap:12px;align-items:center;background:aliceblue}
 .module-toggle{min-width:0;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;text-align:left;color:var(--ink)}
 .module-toggle .chevron{flex:none;color:#8b95a4;transition:transform .15s}
 .module.open .chevron{transform:rotate(90deg)}
@@ -128,7 +128,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .duration-control input:focus{outline:2px solid #b8c8ff;border-color:#9db2fa}
 .module-body{display:none;border-top:1px solid var(--line);padding:4px 18px 9px}
 .module.open .module-body{display:block}
-.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f5;scroll-margin:24px;transition:background .2s,box-shadow .2s}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f5;scroll-margin:24px;transition:background .2s,box-shadow .2s}
 .item:last-child{border:0}
 .item.highlighted{background:#fff9d9;box-shadow:-8px 0 0 #f2ca52}
 .item-info{min-width:0;flex:1}
@@ -144,6 +144,38 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .status[data-v="needs_review"]{color:var(--amber);background:var(--amber-bg);border-color:#eccb8e}
 .status[data-v="understood"],.status[data-v="applied"]{color:var(--green);background:var(--green-bg);border-color:#c7e3d3}
 .status[data-v="skipped"]{color:var(--skipped);background:var(--skipped-bg);border-color:#dde1e6}
+.item-notes{display:grid;grid-template-columns:1fr;flex:0 0 100%;gap:7px;width:100%;margin-top:2px;padding:10px 11px;border:1px solid #e5eaf5;border-left:3px solid #b9c9f5;border-radius:10px;background:#f8faff}
+.notes-heading,.note-row,.note-actions{display:flex;align-items:center;gap:7px}
+.notes-heading{min-height:28px;justify-content:space-between;padding-bottom:2px}
+.notes-count{border-radius:20px;background:#eaf0ff;padding:4px 8px;color:var(--blue);font-size:11px;font-weight:700}
+.note-kind{flex:none;border-radius:20px;background:#f1f3f7;padding:3px 7px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}
+.note-row[data-note-type="text"] .note-kind{background:#edf1fb;color:#50618d}
+.note-row[data-note-type="url"] .note-kind{background:var(--green-bg);color:var(--green)}
+.note-row[data-note-type="obsidian"] .note-kind{background:#f3edfb;color:#7252a1}
+.notes-heading .btn,.note-actions .btn{padding:4px 7px;font-size:11px}
+.notes-heading .notes-add{border-color:#cdd8fb;background:#fff;color:var(--blue)}
+.notes-heading .notes-add:hover{background:#eef2ff}
+.notes-list{display:grid;gap:5px}
+.note-row{min-width:0;justify-content:space-between;padding:7px 8px;border:1px solid #edf0f5;border-radius:8px;background:#fff}
+.note-content{min-width:0;flex:1;overflow-wrap:anywhere;font-size:12px}
+.note-link{color:var(--blue);text-decoration:none}
+.note-link:hover{text-decoration:underline}
+.note-text{min-width:0}
+.note-text summary{cursor:pointer;list-style:none;color:#596477}
+.note-text summary::-webkit-details-marker{display:none}
+.note-text[open] summary{margin-bottom:4px}
+.note-text-body{max-height:180px;overflow:auto;white-space:pre-wrap;color:var(--ink)}
+.note-actions{flex:none}
+.note-delete{color:var(--danger)}
+.note-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfcfe}
+.note-editor[hidden]{display:none}
+.note-editor select,.note-editor input,.note-editor textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 8px;color:var(--ink);background:#fff}
+.note-editor textarea{min-height:94px;resize:vertical}
+.note-editor-meta,.note-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.note-counter,.note-error{font-size:11px}
+.note-counter{color:var(--muted)}
+.note-error{color:var(--danger)}
+.note-editor-actions{justify-content:flex-end}
 .schedule-layout{display:grid;grid-template-columns:minmax(420px,1.15fr) minmax(340px,.85fr);gap:18px;align-items:start}
 .calendar{padding:18px}
 .cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -305,6 +337,8 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 <script>
 const KEY="achz-tracker-v2";
 const labels={not_started:"Not Started",in_progress:"In Progress",needs_review:"Needs Review",understood:"Understood",applied:"Applied",skipped:"Skipped"};
+const NOTE_MAX_LENGTH=10000;
+const noteTypes={text:"Text note",url:"External URL",obsidian:"Obsidian link"};
 function load(){
   const empty={activePlanId:null,planOrder:[],plans:{}};
   const initialize=()=>{localStorage.setItem(KEY,JSON.stringify(empty));return empty};
@@ -324,6 +358,7 @@ function load(){
       const moduleIds=new Set(plan.modules.map(module=>module.id));
       const moduleDurationOverrides=Object.fromEntries(Object.entries(overrides).filter(([moduleId,duration])=>moduleIds.has(moduleId)&&Number.isSafeInteger(duration)&&duration>=1));
       const itemIds=new Set(plan.modules.flatMap(module=>module.items.map(item=>item.id)));
+      const lessonNotes=normalizeLessonNotes(entry.lessonNotes,itemIds,id);
       const changes=new Map();
       (Array.isArray(entry.scheduleChanges)?entry.scheduleChanges:[]).forEach(change=>{
         if(change&&itemIds.has(change.itemId)&&isDateKey(change.targetDate))changes.set(change.itemId,{itemId:change.itemId,targetDate:change.targetDate});
@@ -334,7 +369,7 @@ function load(){
         if(!pauseOverlaps(pauses,pause.startDate,pause.resumeDate))pauses.push({startDate:pause.startDate,resumeDate:pause.resumeDate});
         else console.error(`Ignoring an overlapping saved pause for plan "${id}".`);
       });
-      plans[id]={plan,startDate:typeof entry.startDate==="string"?entry.startDate:"",statuses:entry.statuses&&typeof entry.statuses==="object"&&!Array.isArray(entry.statuses)?entry.statuses:{},history:Array.isArray(entry.history)?entry.history:[],moduleDurationOverrides,scheduleChanges:[...changes.values()],pauses};
+      plans[id]={plan,startDate:typeof entry.startDate==="string"?entry.startDate:"",statuses:entry.statuses&&typeof entry.statuses==="object"&&!Array.isArray(entry.statuses)?entry.statuses:{},history:Array.isArray(entry.history)?entry.history:[],moduleDurationOverrides,scheduleChanges:[...changes.values()],pauses,lessonNotes};
     });
     const planOrder=normalizePlanOrder(plans,saved.planOrder);
     const activePlanId=typeof saved.activePlanId==="string"&&plans[saved.activePlanId]?saved.activePlanId:planOrder[0]||null;
@@ -370,6 +405,66 @@ function planProgress(entry){
   return items.length?Math.round(done/items.length*100):0;
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function validateNote(note){
+  if(!note||typeof note!=="object"||Array.isArray(note)||typeof note.id!=="string"||!note.id.trim()||!Object.prototype.hasOwnProperty.call(noteTypes,note.type))throw new Error("A note has an invalid ID or type.");
+  if(note.type==="text"){
+    if(typeof note.content!=="string"||note.content.length>NOTE_MAX_LENGTH)throw new Error("A text note must be no longer than 10,000 characters.");
+    if(Object.keys(note).some(key=>!["id","type","content"].includes(key)))throw new Error("A text note contains unsupported fields.");
+    return {id:note.id,type:"text",content:note.content};
+  }
+  if(typeof note.value!=="string")throw new Error("A link note must contain a URL.");
+  if(Object.keys(note).some(key=>!["id","type","value"].includes(key)))throw new Error("A link note contains unsupported fields.");
+  const value=note.value.trim();
+  let url;
+  try{url=new URL(value)}catch{throw new Error(note.type==="url"?"Enter a valid HTTP or HTTPS URL.":"Enter a valid obsidian://open URI.")}
+  if(note.type==="url"&&!["http:","https:"].includes(url.protocol))throw new Error("External links must use HTTP or HTTPS.");
+  if(note.type==="obsidian"&&(url.protocol!=="obsidian:"||url.hostname!=="open"))throw new Error("Obsidian links must use the obsidian://open scheme.");
+  return {id:note.id,type:note.type,value};
+}
+function normalizeLessonNotes(value,itemIds,planId){
+  if(value===undefined)return Object.create(null);
+  if(!value||typeof value!=="object"||Array.isArray(value)){
+    console.error(`Ignoring invalid lesson notes in plan "${planId}".`);
+    return Object.create(null);
+  }
+  const result=Object.create(null),noteIds=new Set();
+  Object.entries(value).forEach(([itemId,notes])=>{
+    if(!itemIds.has(itemId)||!Array.isArray(notes)){
+      console.error(`Ignoring invalid lesson notes for item "${itemId}" in plan "${planId}".`);
+      return;
+    }
+    const valid=[];
+    notes.forEach(note=>{
+      try{
+        const checked=validateNote(note);
+        if(noteIds.has(checked.id))throw new Error("Duplicate note ID.");
+        noteIds.add(checked.id);valid.push(checked);
+      }catch(error){console.error(`Ignoring an invalid note in plan "${planId}".`,error)}
+    });
+    if(valid.length)result[itemId]=valid;
+  });
+  return result;
+}
+function validateLessonNotes(value,itemIds,planId){
+  if(!value||typeof value!=="object"||Array.isArray(value))throw new Error(`Plan "${planId}" contains invalid lesson notes.`);
+  const result=Object.create(null),noteIds=new Set();
+  Object.entries(value).forEach(([itemId,notes])=>{
+    if(!itemIds.has(itemId)||!Array.isArray(notes))throw new Error(`Plan "${planId}" contains lesson notes for an unknown item.`);
+    result[itemId]=notes.map(note=>{
+      const checked=validateNote(note);
+      if(noteIds.has(checked.id))throw new Error(`Plan "${planId}" contains duplicate note IDs.`);
+      noteIds.add(checked.id);
+      return checked;
+    });
+  });
+  return result;
+}
+function makeNoteId(entry){
+  let id;
+  const existing=new Set(Object.values(entry.lessonNotes||{}).flat().map(note=>note.id));
+  do{id=globalThis.crypto?.randomUUID?`note-${globalThis.crypto.randomUUID()}`:`note-${Date.now()}-${Math.random().toString(36).slice(2)}`}while(existing.has(id));
+  return id;
+}
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function isDateKey(key){return typeof key==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(key)&&!!dateFromKey(key)}
 function dateFromKey(key){
@@ -619,6 +714,81 @@ function deletePlan(id){
   selectedDate=null;save();renderAll();notify("Plan deleted.");
 }
 function renderAll(){renderPlanList();renderTodayLessons();renderPlan();renderCalendar();renderHistory();renderSchedule()}
+function renderItemNotes(itemId,entry){
+  const notes=entry.lessonNotes[itemId]||[];
+  return `<div class="item-notes" data-item-id="${esc(itemId)}">
+    <div class="notes-heading"><span class="notes-count">${notes.length} note${notes.length===1?"":"s"}</span><button class="btn small notes-add" type="button" data-note-action="add">Add note</button></div>
+    ${notes.length?`<div class="notes-list">${notes.map(note=>{
+      const content=note.type==="text"
+        ?`<details class="note-text"><summary>${esc(note.content.trim().replace(/\s+/g," ").slice(0,90)||"Text note")}</summary><div class="note-text-body">${esc(note.content)}</div></details>`
+        :`<a class="note-link" href="${esc(note.value)}" ${note.type==="url"?'target="_blank" rel="noopener noreferrer"':""}>${note.type==="url"?esc(note.value):"Open in Obsidian"}</a>`;
+      return `<div class="note-row" data-note-id="${esc(note.id)}" data-note-type="${esc(note.type)}"><span class="note-kind">${esc(noteTypes[note.type])}</span><div class="note-content">${content}</div><div class="note-actions"><button class="btn small" type="button" data-note-action="edit">Edit</button><button class="btn small note-delete" type="button" data-note-action="delete">Delete</button></div></div>`;
+    }).join("")}</div>`:""}
+    <form class="note-editor" hidden>
+      <label>Note type<select data-note-type>${Object.entries(noteTypes).map(([type,label])=>`<option value="${type}">${label}</option>`).join("")}</select></label>
+      <label class="note-field" data-note-field="text">Text<textarea data-note-content></textarea></label>
+      <label class="note-field" data-note-field="url" hidden>HTTP or HTTPS URL<input data-note-value type="text" inputmode="url" autocomplete="url" placeholder="https://example.com"></label>
+      <label class="note-field" data-note-field="obsidian" hidden>Obsidian URI<input data-note-value type="text" inputmode="url" placeholder="obsidian://open?vault=Knowledge&file=Folder/Note"></label>
+      <div class="note-editor-meta"><span class="note-counter" aria-live="polite">0 / ${NOTE_MAX_LENGTH}</span><span class="note-error" role="alert"></span></div>
+      <div class="note-editor-actions"><button class="btn small" type="button" data-note-action="cancel">Cancel</button><button class="btn small primary" type="submit">Save note</button></div>
+    </form>
+  </div>`;
+}
+function bindLessonNotes(entry){
+  document.querySelectorAll(".item-notes").forEach(panel=>{
+    const itemId=panel.dataset.itemId,form=panel.querySelector(".note-editor");
+    const typeInput=form.querySelector("[data-note-type]"),textInput=form.querySelector("[data-note-content]");
+    const counter=form.querySelector(".note-counter"),error=form.querySelector(".note-error");
+    const textField=form.querySelector('[data-note-field="text"]');
+    const linkFields=[...form.querySelectorAll('[data-note-field="url"],[data-note-field="obsidian"]')];
+    const valueInputs=[...form.querySelectorAll("[data-note-value]")];
+    const showFields=()=>{
+      textField.hidden=typeInput.value!=="text";
+      linkFields.forEach(field=>field.hidden=field.dataset.noteField!==typeInput.value);
+      counter.textContent=`${textInput.value.length} / ${NOTE_MAX_LENGTH}`;
+    };
+    const clearError=()=>{error.textContent=""};
+    typeInput.onchange=()=>{showFields();clearError()};
+    textInput.oninput=()=>{showFields();clearError()};
+    valueInputs.forEach(input=>input.oninput=clearError);
+    panel.querySelector('[data-note-action="add"]').onclick=()=>{
+      form.reset();delete form.dataset.editingId;showFields();clearError();form.hidden=false;textInput.focus();
+    };
+    panel.querySelectorAll('[data-note-action="edit"]').forEach(button=>button.onclick=()=>{
+      const noteId=button.closest(".note-row").dataset.noteId;
+      const note=(entry.lessonNotes[itemId]||[]).find(candidate=>candidate.id===noteId);
+      if(!note)return;
+      form.reset();form.dataset.editingId=note.id;typeInput.value=note.type;
+      if(note.type==="text")textInput.value=note.content;
+      else form.querySelector(`[data-note-field="${note.type}"] [data-note-value]`).value=note.value;
+      showFields();clearError();form.hidden=false;
+      (note.type==="text"?textInput:form.querySelector(`[data-note-field="${note.type}"] [data-note-value]`)).focus();
+    });
+    panel.querySelectorAll('[data-note-action="delete"]').forEach(button=>button.onclick=()=>{
+      const noteId=button.closest(".note-row").dataset.noteId;
+      if(!confirm("Delete this note? This cannot be undone."))return;
+      entry.lessonNotes[itemId]=(entry.lessonNotes[itemId]||[]).filter(note=>note.id!==noteId);
+      if(!entry.lessonNotes[itemId].length)delete entry.lessonNotes[itemId];
+      save();renderPlan();notify("Note deleted.");
+    });
+    form.querySelector('[data-note-action="cancel"]').onclick=()=>{form.hidden=true;clearError()};
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const noteId=form.dataset.editingId||makeNoteId(entry),noteType=typeInput.value;
+      const raw=noteType==="text"?textInput.value:form.querySelector(`[data-note-field="${noteType}"] [data-note-value]`).value;
+      let note;
+      try{note=validateNote(noteType==="text"?{id:noteId,type:noteType,content:raw}:{id:noteId,type:noteType,value:raw})}
+      catch(validationError){error.textContent=validationError.message;return}
+      const notes=entry.lessonNotes[itemId]||(entry.lessonNotes[itemId]=[]);
+      if(form.dataset.editingId){
+        const index=notes.findIndex(candidate=>candidate.id===form.dataset.editingId);
+        if(index<0){error.textContent="This note is no longer available. Close the editor and try again.";return}
+        notes[index]=note;
+      }else notes.push(note);
+      save();renderPlan();notify(form.dataset.editingId?"Note updated.":"Note added.");
+    };
+  });
+}
 function renderPlan(){
   const current=activePlan(),empty=document.getElementById("emptyPlanState"),content=document.getElementById("planContent");
   if(!current){
@@ -664,6 +834,7 @@ function renderPlan(){
           <div class="item-info"><div class="item-title">${esc(it.title)}</div>${it.description?`<div class="item-desc">${esc(it.description)}</div>`:""}</div>
           <div class="item-schedule"><span class="item-date">${scheduled?.date?fmt(scheduled.date,{month:"short",day:"numeric",year:"numeric"}):"Unscheduled"}</span><input class="date-input reschedule-date" type="date" value="${scheduledDate}" aria-label="New date for ${esc(it.title)}" ${scheduledDate?"":"disabled"}><button class="btn reschedule-btn" type="button" data-item-id="${esc(it.id)}" ${scheduledDate?"":"disabled"}>Move</button></div>
           <select class="status" data-key="${esc(it.id)}" data-v="${v}" aria-label="Status: ${esc(it.title)}">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===v?"selected":""}>${label}</option>`).join("")}</select>
+          ${renderItemNotes(it.id,current)}
         </div>`;
       }).join("")}</div>
     </article>`;
@@ -691,6 +862,7 @@ function renderPlan(){
     cur.history.unshift({at:new Date().toISOString(),title:item?item.title:key,from:labels[old]||old,to:labels[s.value]||s.value});
     save();renderProgress();renderModuleProgress();renderPlanList();renderTodayLessons();renderHistory();renderCalendar();renderSchedule();
   });
+  bindLessonNotes(current);
   renderPauseControls(current);
   renderProgress();
 }
@@ -858,7 +1030,8 @@ function validateBackup(value){
       return {startDate:pause.startDate,resumeDate:pause.resumeDate};
     }).sort((a,b)=>a.startDate.localeCompare(b.startDate));
     for(let i=1;i<pauses.length;i++)if(pauses[i].startDate<pauses[i-1].resumeDate)fail(`Plan "${id}" contains overlapping pauses.`);
-    plans[id]={plan,startDate:entry.startDate,statuses:{...entry.statuses},history,moduleDurationOverrides,scheduleChanges:changes,pauses};
+    const lessonNotes=validateLessonNotes(Object.prototype.hasOwnProperty.call(entry,"lessonNotes")?entry.lessonNotes:{},itemIds,id);
+    plans[id]={plan,startDate:entry.startDate,statuses:{...entry.statuses},history,moduleDurationOverrides,scheduleChanges:changes,pauses,lessonNotes};
   });
   const activePlanId=backupState.activePlanId;
   if(activePlanId!==null&&(typeof activePlanId!=="string"||!plans[activePlanId]))fail("The active plan in this backup does not exist.");
@@ -892,7 +1065,7 @@ function addImportedPlan(parsed){
   let id;
   do{id=globalThis.crypto?.randomUUID?globalThis.crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`}while(state.plans[id]);
   state.planOrder=orderedPlanIds();
-  state.plans[id]={plan:parsed,startDate:"",statuses:{},history:[],moduleDurationOverrides:{},scheduleChanges:[],pauses:[]};
+  state.plans[id]={plan:parsed,startDate:"",statuses:{},history:[],moduleDurationOverrides:{},scheduleChanges:[],pauses:[],lessonNotes:Object.create(null)};
   state.planOrder.push(id);state.activePlanId=id;selectedDate=null;
 }
 async function importDroppedPlans(files){

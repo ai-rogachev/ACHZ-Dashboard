@@ -63,7 +63,12 @@ aside{position:sticky;top:0;height:100vh;min-height:0;background:#fff;border-rig
 .add-plan-btn{border:0;background:transparent;border-radius:7px;padding:5px 7px;color:var(--blue);font-size:11px;text-transform:none;letter-spacing:0;white-space:nowrap}
 .add-plan-btn:hover{background:var(--blue-bg)}
 .plan-list{display:grid;align-content:start;gap:2px;max-height:220px;min-height:0;overflow-y:auto;padding-right:2px}
-.plan-entry{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0;border:0;border-radius:8px;background:transparent;color:var(--ink);padding:8px;text-align:left}
+.plan-entry{position:relative;display:flex;flex-direction:column;gap:5px;width:100%;min-width:0;border:0;border-radius:8px;background:transparent;color:var(--ink);padding:8px;text-align:left;cursor:grab}
+.plan-entry:active{cursor:grabbing}
+.plan-entry.dragging{opacity:.45}
+.plan-entry.drop-before{box-shadow:inset 0 2px var(--blue)}
+.plan-entry.drop-after{box-shadow:inset 0 -2px var(--blue)}
+.plan-drag-handle{position:absolute;top:8px;left:7px;color:#9aa3b1;font-size:12px;line-height:1}
 .plan-entry:hover{background:#f7f8fb}
 .plan-entry.selected{background:#f1f4fc}
 .plan-entry-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}
@@ -204,6 +209,10 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .restore-help{font-size:11px;color:var(--muted);margin-top:6px}
 .empty{font-size:12px;color:var(--muted);padding:16px}
 .file-input{display:none}
+.plan-drop-overlay{position:fixed;z-index:100;inset:10px;display:none;align-items:center;justify-content:center;border:3px dashed var(--blue);border-radius:18px;background:#eef2ffeb;pointer-events:none}
+.plan-drop-overlay.active{display:flex}
+.plan-drop-message{padding:24px;text-align:center;color:var(--blue);font-size:18px;font-weight:750}
+.plan-drop-message small{display:block;margin-top:8px;color:#657187;font-size:12px;font-weight:500}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202735;color:white;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:0 5px 25px #0002;display:none}
 [hidden]{display:none!important}
 @media(max-width:980px){.app{grid-template-columns:230px minmax(0,1fr)}.sidebar-resizer{display:none}main{padding:26px 22px}.schedule-layout{grid-template-columns:1fr}.schedule-side{grid-row:1}.module-head{grid-template-columns:minmax(0,1fr) 120px 150px 170px}}
@@ -230,10 +239,10 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
   <div class="sidebar-spacer"></div>
   <div class="sidebar-divider"></div>
   <section class="my-plans-section">
-    <div class="sidebar-heading plans-heading"><span>My Plans <span class="count-badge" id="planCount">0</span></span><button class="add-plan-btn" id="addPlanBtn" type="button">＋ Add Plan</button></div>
+    <div class="sidebar-heading plans-heading"><span>My Plans <span class="count-badge" id="planCount">0</span></span><button class="add-plan-btn" id="addPlanBtn" type="button" title="Choose a plan file, or drop JSON plan files anywhere on this page">＋ Add Plan</button></div>
     <div class="plan-list" id="planList"></div>
   </section>
-  <div class="aside-foot">Tracking only</div>
+  <div class="aside-foot">Tracking only<br>Drop plan JSON files anywhere to import</div>
   <div class="sidebar-resizer" id="sidebarResizer" role="separator" aria-label="Resize sidebar" aria-orientation="vertical" tabindex="0"></div>
 </aside>
 <main>
@@ -241,7 +250,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
   <header><div><div class="eyebrow">MY LEARNING</div><h1 id="pageTitle">Learning Tracker</h1><div class="subtitle" id="pageSubtitle">No plan loaded</div></div><div class="header-actions"><button class="btn small" id="exportBackupBtn" type="button">Export backup</button><button class="btn small" id="restoreBackupBtn" type="button">Restore backup</button></div></header>
   <div class="panel welcome" id="emptyPlanState" hidden>
     <div class="welcome-icon">A</div><h2>No learning plans yet</h2>
-    <p>Import an ACHZ Learning Plan 1.0 or 1.1 JSON file to add your first plan.</p>
+    <p>Import an ACHZ Learning Plan 1.0 or 1.1 JSON file, or drop plan files anywhere on this page.</p>
     <div class="welcome-actions"><button class="btn primary" type="button" id="emptyUploadBtn">Import Plan</button></div>
   </div>
   <div id="planContent" hidden>
@@ -289,6 +298,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 </section>
 </main>
 </div>
+<div class="plan-drop-overlay" id="planDropOverlay" aria-hidden="true" role="status"><div class="plan-drop-message">Drop learning plan JSON files to import<small>ACHZ plan formats 1.0 and 1.1 · Drop anywhere on this page</small></div></div>
 <input class="file-input" id="fileInput" type="file" accept=".json,application/json">
 <input class="file-input" id="backupFileInput" type="file" accept=".json,application/json">
 <div class="toast" id="toast"></div>
@@ -296,7 +306,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 const KEY="achz-tracker-v2";
 const labels={not_started:"Not Started",in_progress:"In Progress",needs_review:"Needs Review",understood:"Understood",applied:"Applied",skipped:"Skipped"};
 function load(){
-  const empty={activePlanId:null,plans:{}};
+  const empty={activePlanId:null,planOrder:[],plans:{}};
   const initialize=()=>{localStorage.setItem(KEY,JSON.stringify(empty));return empty};
   try{
     const raw=localStorage.getItem(KEY);
@@ -326,15 +336,30 @@ function load(){
       });
       plans[id]={plan,startDate:typeof entry.startDate==="string"?entry.startDate:"",statuses:entry.statuses&&typeof entry.statuses==="object"&&!Array.isArray(entry.statuses)?entry.statuses:{},history:Array.isArray(entry.history)?entry.history:[],moduleDurationOverrides,scheduleChanges:[...changes.values()],pauses};
     });
-    const activePlanId=typeof saved.activePlanId==="string"&&plans[saved.activePlanId]?saved.activePlanId:Object.keys(plans)[0]||null;
-    localStorage.setItem(KEY,JSON.stringify({activePlanId,plans}));
-    return {activePlanId,plans};
+    const planOrder=normalizePlanOrder(plans,saved.planOrder);
+    const activePlanId=typeof saved.activePlanId==="string"&&plans[saved.activePlanId]?saved.activePlanId:planOrder[0]||null;
+    localStorage.setItem(KEY,JSON.stringify({activePlanId,planOrder,plans}));
+    return {activePlanId,planOrder,plans};
   }catch(e){console.error("Could not load the saved learning tracker data; it was left unchanged.",e);return empty}
 }
 let state=load(),currentMonth=new Date(),selectedDate=null;
 let displayedLocalDate=dateKey(new Date());
+let draggedPlanId=null,ignorePlanClickUntil=0;
 function activePlan(){return state.activePlanId?state.plans[state.activePlanId]||null:null}
-function save(){if(!state.plans[state.activePlanId])state.activePlanId=Object.keys(state.plans)[0]||null;localStorage.setItem(KEY,JSON.stringify(state))}
+function normalizePlanOrder(plans,order){
+  const result=[],seen=new Set();
+  (Array.isArray(order)?order:[]).forEach(id=>{
+    if(typeof id==="string"&&Object.prototype.hasOwnProperty.call(plans,id)&&!seen.has(id)){seen.add(id);result.push(id)}
+  });
+  Object.keys(plans).forEach(id=>{if(!seen.has(id)){seen.add(id);result.push(id)}});
+  return result;
+}
+function orderedPlanIds(){return normalizePlanOrder(state.plans,state.planOrder)}
+function save(){
+  state.planOrder=orderedPlanIds();
+  if(!state.plans[state.activePlanId])state.activePlanId=state.planOrder[0]||null;
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
 function allItems(){
   const current=activePlan();
   return current?current.plan.modules.flatMap((m,mi)=>m.items.map((it,ii)=>({key:it.id,title:it.title,detail:it.description||"",module:m.title,moduleIndex:mi,itemIndex:ii}))):[];
@@ -510,7 +535,7 @@ function renderTodayLessons(){
     count.setAttribute("aria-label","0 lessons today");
     host.innerHTML=`<div class="today-empty"><span class="today-empty-icon" aria-hidden="true">${icon}</span><strong class="today-empty-title">${title}</strong><span class="today-empty-copy">${copy}</span></div>`;
   };
-  const ids=Object.keys(state.plans);
+  const ids=orderedPlanIds();
   if(!ids.length){showEmpty("No plans yet","Add a learning plan and set its start date to see lessons here.","＋");return}
   const plansWithDates=ids.filter(id=>state.plans[id].startDate);
   if(!plansWithDates.length){showEmpty("Start with a date","Set a learning start date in one of your plans to see its lesson here.","◷");return}
@@ -531,24 +556,66 @@ function renderTodayLessons(){
   host.querySelectorAll(".today-lesson").forEach(button=>button.onclick=()=>navigateToAgendaItem(button.dataset.planId,button.dataset.itemId));
 }
 function renderPlanList(){
-  const host=document.getElementById("planList"),ids=Object.keys(state.plans);
+  const host=document.getElementById("planList"),ids=orderedPlanIds();
   document.getElementById("planCount").textContent=String(ids.length);
   host.innerHTML=ids.length?ids.map(id=>{
     const entry=state.plans[id],p=planProgress(entry),isActive=id===state.activePlanId;
-    return `<button class="plan-entry ${isActive?"selected":""}" type="button" data-plan-id="${esc(id)}" aria-pressed="${isActive}">
-      <span class="plan-entry-name">${esc(entry.plan.title)}</span>
+    return `<button class="plan-entry ${isActive?"selected":""}" type="button" draggable="true" data-plan-id="${esc(id)}" aria-pressed="${isActive}" title="Drag to reorder plans">
+      <span class="plan-drag-handle" aria-hidden="true">⠿</span><span class="plan-entry-name">${esc(entry.plan.title)}</span>
       <span class="plan-progress-row"><span class="mini-progress"><span style="width:${p}%"></span></span><small>${p}%</small></span>
     </button>`;
   }).join(""):'<div class="empty">No plans have been added.</div>';
-  host.querySelectorAll(".plan-entry").forEach(button=>button.onclick=()=>{
-    state.activePlanId=button.dataset.planId;selectedDate=null;save();renderAll();showPlanView();
+  host.querySelectorAll(".plan-entry").forEach(button=>{
+    button.onclick=()=>{
+      if(Date.now()<ignorePlanClickUntil)return;
+      state.activePlanId=button.dataset.planId;selectedDate=null;save();renderAll();showPlanView();
+    };
+    button.ondragstart=event=>{
+      draggedPlanId=button.dataset.planId;
+      button.classList.add("dragging");
+      event.dataTransfer.effectAllowed="move";
+      event.dataTransfer.setData("text/plain",draggedPlanId);
+    };
+    button.ondragover=event=>{
+      if(!draggedPlanId||draggedPlanId===button.dataset.planId)return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect="move";
+      button.classList.remove("drop-before","drop-after");
+      const after=event.clientY>button.getBoundingClientRect().top+button.getBoundingClientRect().height/2;
+      button.classList.add(after?"drop-after":"drop-before");
+    };
+    button.ondragleave=event=>{
+      if(!button.contains(event.relatedTarget))button.classList.remove("drop-before","drop-after");
+    };
+    button.ondrop=event=>{
+      event.preventDefault();
+      const movingId=event.dataTransfer.getData("text/plain")||draggedPlanId;
+      const rect=button.getBoundingClientRect(),after=event.clientY>rect.top+rect.height/2;
+      reorderPlan(movingId,button.dataset.planId,after);
+    };
+    button.ondragend=()=>{
+      draggedPlanId=null;
+      document.querySelectorAll(".plan-entry").forEach(entry=>entry.classList.remove("dragging","drop-before","drop-after"));
+    };
   });
+}
+function reorderPlan(movingId,targetId,after){
+  if(!movingId||movingId===targetId)return;
+  const order=orderedPlanIds(),fromIndex=order.indexOf(movingId),targetIndex=order.indexOf(targetId);
+  if(fromIndex<0||targetIndex<0)return;
+  order.splice(fromIndex,1);
+  const insertAt=order.indexOf(targetId)+(after?1:0);
+  order.splice(insertAt,0,movingId);
+  state.planOrder=order;
+  ignorePlanClickUntil=Date.now()+350;
+  save();renderPlanList();
 }
 function deletePlan(id){
   const entry=state.plans[id];if(!entry)return;
   if(!confirm(`Delete plan "${entry.plan.title}" and all of its history? This cannot be undone.`))return;
   delete state.plans[id];
-  if(state.activePlanId===id)state.activePlanId=Object.keys(state.plans)[0]||null;
+  state.planOrder=orderedPlanIds().filter(planId=>planId!==id);
+  if(state.activePlanId===id)state.activePlanId=state.planOrder[0]||null;
   selectedDate=null;save();renderAll();notify("Plan deleted.");
 }
 function renderAll(){renderPlanList();renderTodayLessons();renderPlan();renderCalendar();renderHistory();renderSchedule()}
@@ -797,7 +864,8 @@ function validateBackup(value){
   if(activePlanId!==null&&(typeof activePlanId!=="string"||!plans[activePlanId]))fail("The active plan in this backup does not exist.");
   if(Object.keys(plans).length===0&&activePlanId!==null)fail("An empty backup cannot have an active plan.");
   if(Object.keys(plans).length>0&&activePlanId===null)fail("A backup with plans must identify its active plan.");
-  return {activePlanId,plans};
+  const planOrder=normalizePlanOrder(plans,backupState.planOrder);
+  return {activePlanId,planOrder,plans};
 }
 function exportBackup(){
   const backup={backup_format:"achz-tracker-backup",backup_version:1,exportedAt:new Date().toISOString(),state};
@@ -820,6 +888,55 @@ document.querySelectorAll(".sidebar-nav button").forEach(b=>b.onclick=()=>{
   if(b.dataset.view==="history")renderHistory();
 });
 function openImport(){document.getElementById("fileInput").click()}
+function addImportedPlan(parsed){
+  let id;
+  do{id=globalThis.crypto?.randomUUID?globalThis.crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`}while(state.plans[id]);
+  state.planOrder=orderedPlanIds();
+  state.plans[id]={plan:parsed,startDate:"",statuses:{},history:[],moduleDurationOverrides:{},scheduleChanges:[],pauses:[]};
+  state.planOrder.push(id);state.activePlanId=id;selectedDate=null;
+}
+async function importDroppedPlans(files){
+  const parsedPlans=[];
+  try{
+    for(const file of files){
+      try{parsedPlans.push(parsePlanJSON(await file.text()))}
+      catch(error){throw new Error(`${file.name}: ${error.message}`)}
+    }
+  }catch(error){
+    alert(`Plan drop import error: ${error.message}`);
+    return;
+  }
+  if(!parsedPlans.length)return;
+  parsedPlans.forEach(addImportedPlan);
+  save();renderAll();
+  notify(parsedPlans.length===1?"Plan imported.":`${parsedPlans.length} plans imported.`);
+}
+function isFileDrag(event){
+  return !!event.dataTransfer&&Array.from(event.dataTransfer.types||[]).includes("Files");
+}
+let fileDragDepth=0;
+const planDropOverlay=document.getElementById("planDropOverlay");
+document.addEventListener("dragenter",event=>{
+  if(!isFileDrag(event))return;
+  event.preventDefault();fileDragDepth++;
+  planDropOverlay.classList.add("active");planDropOverlay.setAttribute("aria-hidden","false");
+});
+document.addEventListener("dragover",event=>{
+  if(!isFileDrag(event))return;
+  event.preventDefault();event.dataTransfer.dropEffect="copy";
+  planDropOverlay.classList.add("active");planDropOverlay.setAttribute("aria-hidden","false");
+});
+document.addEventListener("dragleave",event=>{
+  if(!isFileDrag(event))return;
+  fileDragDepth=Math.max(0,fileDragDepth-1);
+  if(!fileDragDepth){planDropOverlay.classList.remove("active");planDropOverlay.setAttribute("aria-hidden","true")}
+});
+document.addEventListener("drop",async event=>{
+  if(!isFileDrag(event))return;
+  event.preventDefault();fileDragDepth=0;
+  planDropOverlay.classList.remove("active");planDropOverlay.setAttribute("aria-hidden","true");
+  await importDroppedPlans(Array.from(event.dataTransfer.files||[]));
+});
 document.getElementById("addPlanBtn").onclick=openImport;
 document.getElementById("emptyUploadBtn").onclick=openImport;
 document.getElementById("deletePlanBtn").onclick=()=>{if(state.activePlanId)deletePlan(state.activePlanId)};
@@ -833,9 +950,8 @@ document.getElementById("backupFileInput").onchange=async e=>{
 document.getElementById("fileInput").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
-    const parsed=parsePlanJSON(await f.text());let id;
-    do{id=globalThis.crypto?.randomUUID?globalThis.crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`}while(state.plans[id]);
-    state.plans[id]={plan:parsed,startDate:"",statuses:{},history:[],moduleDurationOverrides:{},scheduleChanges:[],pauses:[]};state.activePlanId=id;selectedDate=null;save();renderAll();notify("Plan imported.");
+    addImportedPlan(parsePlanJSON(await f.text()));
+    save();renderAll();notify("Plan imported.");
   }catch(err){alert("Import error: "+err.message)}
   e.target.value="";
 };

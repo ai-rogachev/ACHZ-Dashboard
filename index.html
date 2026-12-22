@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#4169d8">
+<meta name="description" content="Personal learning plan and progress tracker.">
 <title>ACHZ — Learning Tracker</title>
 <style>
 :root{
@@ -1200,6 +1203,15 @@ function refreshLocalDate(){
 }
 window.addEventListener("focus",refreshLocalDate);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalDate()});
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        const serviceWorkerUrl = new URL("./service-worker.js", document.baseURI);
+        navigator.serviceWorker.register(serviceWorkerUrl)
+            .catch(error => {
+                console.error("Service Worker registration failed:", error);
+            });
+    });
+}
 renderAll();
 </script>
 </body>

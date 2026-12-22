@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Generate PWA icons",
+			"type": "shell",
+			"command": "& 'd:\\005.MY_Projects\\030 Case stady\\StudyDashboard\\.venv\\Scripts\\python.exe' generate_icons.py",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

@@ -1,8 +1,8 @@
-# ACZH Learning Tracker
+# ACHZ Learning Tracker
 
 A lightweight, local-first Progressive Web App for managing personal learning plans and tracking learning progress.
 
-ACZH Learning Tracker was created to solve a practical problem: keeping learning plans, schedules, progress, and study notes organized in one place.
+ACHZ Learning Tracker was created to solve a practical problem: keeping learning plans, schedules, progress, and study notes organized in one place.
 
 The application works directly in the browser, supports offline usage after its initial load, and does not require an account or a backend.
 

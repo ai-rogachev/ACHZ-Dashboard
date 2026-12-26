@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "ACZH Learning Tracker",
-  "short_name": "ACZH Tracker",
+  "name": "ACHZ Learning Tracker",
+  "short_name": "ACHZ Tracker",
   "description": "Personal learning plan and progress tracker.",
   "start_url": "./",
   "scope": "./",

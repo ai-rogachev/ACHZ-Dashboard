@@ -115,6 +115,10 @@ AI coding agents were used to implement the application based on the requirement
 
 The project is actively used by its creator and is published as a practical case of personal product development and AI-assisted software engineering.
 
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
 ## Project Status
 
 Completed MVP. Further development will depend on feedback and validation of the project's usefulness to other learners.

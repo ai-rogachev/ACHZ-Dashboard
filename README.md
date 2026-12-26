@@ -99,17 +99,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Then open `http://localhost:8000/`.
 
-### Deploy to GitHub Pages
-
-The application can also be hosted as a static website using GitHub Pages.
-
-1. Open repository **Settings**.
-2. Navigate to **Pages**.
-3. Select the `main` branch and root directory.
-4. Save the settings and open the generated HTTPS URL.
-
-The application uses relative paths and supports deployment under a repository subdirectory.
-
 ## Learning Plan Format
 
 The tracker supports learning plan formats 1.0 and 1.1. The published JSON Schema describes version 1.1.

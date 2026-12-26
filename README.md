@@ -6,6 +6,40 @@ ACHZ Learning Tracker was created to solve a practical problem: keeping learning
 
 The application works directly in the browser, supports offline usage after its initial load, and does not require an account or a backend.
 
+## How to Create and Use a Learning Plan
+
+The tracker does not generate learning plans itself. A plan is created separately with an AI assistant using the provided prompt and JSON Schema, then imported into ACHZ Learning Tracker.
+
+### 1. Download the plan-generation files
+
+Choose the prompt language and download both files:
+
+- **Prompt:** [English](ACHZ_Learning_Plan_Generator_Prompt_EN_v1.1.md) | [Русский](ACHZ_Learning_Plan_Generator_Prompt_RU_v1.1.md)
+- **[Learning Plan JSON Schema v1.1](ACHZ_Learning_Plan_Schema_v1.1.json)**
+
+The prompt describes how the AI should design the plan and format its response. The JSON Schema defines the required structure of the resulting plan.
+
+### 2. Generate a learning plan with an AI assistant
+
+1. Start a conversation with an AI assistant that supports file uploads.
+2. Upload the selected prompt and the JSON Schema.
+3. Describe what you want to learn or achieve. Include your current skill level, practical goal, available study time, and any relevant constraints.
+4. Ask the assistant to follow the prompt and return a learning plan that conforms to the supplied schema.
+5. If the assistant asks essential clarification questions, answer them before requesting the final plan.
+
+The expected result is a single JSON object. Save it as a `.json` file. Do not save the prompt or the schema as the learning plan.
+
+### 3. Import the generated plan into ACHZ Learning Tracker
+
+1. Open ACHZ Learning Tracker.
+2. Use the plan import function and select the generated `.json` file.
+3. Set the learning start date.
+4. The tracker calculates the schedule using the estimated duration of each module.
+
+You can then track learning-item statuses, manage the schedule, add notes, and review your learning history.
+
+**Important:** The prompt and schema are used with the AI assistant outside the tracker. Plan generation is not an embedded tracker feature. The tracker imports the resulting JSON and manages your progress and schedule separately from the original plan.
+
 ## Features
 
 - **Multiple learning plans** — import and manage independent learning plans.
@@ -78,12 +112,16 @@ The application uses relative paths and supports deployment under a repository s
 
 ## Learning Plan Format
 
-Learning plans are imported as JSON documents.
+The tracker supports learning plan formats 1.0 and 1.1. The published JSON Schema describes version 1.1.
 
-- [JSON Schema v1.1](ACHZ_Learning_Plan_Schema_v1.1.json)
-- [Learning Plan Generator Prompt v1.1](ACHZ_Learning_Plan_Generator_Prompt_v1.1.md) (Russian)
+A version 1.1 plan contains:
 
-The application supports learning plan formats 1.0 and 1.1. The published JSON Schema describes version 1.1.
+- A plan title and practical learning goal.
+- An ordered list of modules.
+- One or more learning items in each module.
+- An estimated duration for each module in calendar days.
+
+The source plan contains learning content only. Progress statuses, actual dates, schedule adjustments, notes, and history are stored separately by the tracker.
 
 ## Data Storage and Backups
 

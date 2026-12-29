@@ -231,7 +231,12 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .history-statuses{display:flex;gap:6px;align-items:center;font-size:11px}
 .history-statuses span{border-radius:20px;padding:5px 8px;background:#f2f4f7;color:#657087}
 .history-statuses b{color:var(--muted)}
-.pause-panel{padding:16px;margin:0 0 14px}
+.pause-panel{padding:10px 12px;margin:0 0 14px}
+.pauses-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:transparent;padding:4px 2px;color:var(--ink);font-weight:750;text-align:left}
+.pauses-toggle:after{content:"›";color:#8b95a4;font-size:18px;transition:transform .15s}
+.pauses-toggle[aria-expanded="true"]:after{transform:rotate(90deg)}
+.pause-summary{margin-left:auto;color:var(--muted);font-size:11px;font-weight:600}
+.pauses-details{padding-top:8px;border-top:1px solid var(--line);margin-top:8px}
 .pause-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750}
 .pause-status{color:var(--muted);font-size:12px;font-weight:600}
 .pause-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -256,35 +261,43 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 
 /* Learning route */
 #modules{position:relative}
-#modules:before{content:"";position:absolute;z-index:1;left:-18px;top:0;bottom:0;width:2px;border-radius:2px;background:#dfe5ef;pointer-events:none}
 .module-head{position:relative;border-radius:var(--radius) var(--radius) 0 0}
 .module:not(.open) .module-head{border-radius:var(--radius)}
-.module-head:before{content:"";position:absolute;z-index:2;left:-24px;top:50%;width:12px;height:12px;transform:translateY(-50%);border:3px solid #fff;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #cbd2dc;pointer-events:none}
-.module-route-completed .module-head:before{background:var(--green);box-shadow:0 0 0 1px #acd5c3}
-.module-route-current .module-head:before{left:-26px;width:16px;height:16px;background:var(--blue);box-shadow:0 0 0 4px #e7edff}
-.module-body{position:relative;padding:10px 18px 14px 1   9px}
-.item.lesson-route-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:10px 0;border:0;align-items:start}
-.item.lesson-route-item:before{content:"";position:absolute;left:-44px;top:24px;width:12px;height:12px;border-radius:50%;border:3px solid #fff;background:#9da6b4;box-shadow:0 0 0 1px #cfd5df;z-index:2}
-.item.lesson-route-item.completed:before{background:var(--green);box-shadow:0 0 0 1px #acd5c3}
-.item.lesson-route-item.current:before{width:16px;height:16px;left:-45px;top:24px;background:var(--blue);box-shadow:0 0 0 4px #e7edff}
-.item.lesson-route-item.future:before{background:#fff;box-shadow:0 0 0 2px #cbd2dc}
-.lesson-card-main{min-width:0;background:#fff;border:1px solid #edf0f5;border-radius:10px;padding:13px 16px}
+.module-body{position:relative;padding:8px 18px 10px}
+.item.lesson-route-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:10px 12px;padding:7px 0;border:0;align-items:start;cursor:pointer}
+.lesson-card-main{min-width:0;background:#fff;border:1px solid #edf0f5;border-radius:10px;padding:11px 14px}
 .lesson-route-item.current .lesson-card-main{padding:22px 24px;border-color:#b9c8fa;box-shadow:0 8px 22px #4169d813}
 .lesson-route-item.future .lesson-card-main{color:#697386}
+.lesson-route-item.completed .lesson-card-main{background:var(--green-bg);border-color:#c7e3d3}
+.lesson-route-item.future .lesson-card-main{background:#fbfcfd}
 .lesson-number{display:block;margin-bottom:4px;color:#8a94a3;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .lesson-card-main .item-title{font-size:14px;font-weight:750}
 .lesson-route-item.current .lesson-card-main .item-title{font-size:18px}
-.lesson-card-desc{margin-top:5px;color:#6f798a;font-size:12px;line-height:1.55}
+.lesson-card-desc{margin-top:5px;color:#6f798a;font-size:12px;line-height:1.55;white-space:pre-wrap}
 .lesson-outcome{margin-top:10px;padding-top:10px;border-top:1px solid #edf0f5;font-size:12px;color:#596477}
 .lesson-outcome strong{display:block;margin-bottom:3px;color:#394454;font-size:11px}
-.lesson-card-date{display:block;margin-top:12px;color:#738096;font-size:11px;font-weight:700}
-.lesson-card-tools{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
-.lesson-card-tools .status{width:190px}
-.lesson-card-tools .item-schedule{display:flex}
-.lesson-card-tools .item-date{display:none}
-.lesson-route-item.future .lesson-card-main{background:#fbfcfd}
-.lesson-route-item.completed .lesson-card-main{background:#fbfcfd}
-.lesson-route-item .item-notes{grid-column:1/-1}
+.lesson-card-date{display:block;margin-top:8px;color:#738096;font-size:11px;font-weight:700}
+.lesson-card-actions{position:relative;justify-self:end}
+.lesson-menu-trigger{width:34px;height:34px;border:1px solid transparent;border-radius:8px;background:transparent;color:#758197;font-size:18px;line-height:1}
+.lesson-menu-trigger:hover,.lesson-menu-trigger[aria-expanded="true"]{border-color:var(--line);background:#f7f8fb;color:var(--ink)}
+.lesson-context-menu{position:absolute;z-index:30;right:0;top:38px;width:190px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 10px 28px #1e2b4421}
+.lesson-context-menu>button{width:100%;border:0;border-radius:7px;background:transparent;padding:8px 9px;color:#4d5869;text-align:left;font-size:12px}
+.lesson-context-menu>button:hover{background:#f4f6fa}
+.lesson-menu-editor{display:grid;gap:7px;padding:7px;border-top:1px solid #edf0f5;margin-top:5px}
+.lesson-menu-editor input,.lesson-menu-editor select{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff}
+.lesson-menu-editor-actions{display:flex;justify-content:flex-end;gap:6px}
+.lesson-details{max-width:820px}
+.lesson-details-back{border:0;background:transparent;color:var(--blue);padding:0;margin-bottom:14px;font-weight:700}
+.lesson-details-header,.lesson-details-section{padding:18px 20px}
+.lesson-details-header{border-bottom:1px solid var(--line)}
+.lesson-details-header h1{margin:0 0 10px}
+.lesson-details-meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px}
+.lesson-details-status{min-width:170px}
+.lesson-details-section{border-bottom:1px solid var(--line)}
+.lesson-details-section:last-child{border-bottom:0}
+.lesson-details-section h2{margin:0 0 8px;font-size:13px}
+.lesson-details-section p{margin:0;color:#596477;line-height:1.65;white-space:pre-wrap}
+.lesson-details-section .item-notes{border:0;background:transparent;padding:0}
 
 /* Global schedule timeline */
 .global-timeline{padding:18px 20px 22px}
@@ -314,14 +327,10 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .empty-day-label{margin:0;color:var(--muted);font-size:12px}
 
 @media(max-width:720px){
-  .module-body{padding-left:43px}
-  .item.lesson-route-item{grid-template-columns:1fr}
-  .item.lesson-route-item:before{left:-67px}
-  .item.lesson-route-item.current:before{left:-69px}
+  .module-body{padding-left:18px}
+  .item.lesson-route-item{grid-template-columns:minmax(0,1fr) 34px}
   .lesson-card-main{padding:12px 13px}
   .lesson-route-item.current .lesson-card-main{padding:18px}
-  .lesson-card-tools{justify-content:flex-start}
-  .lesson-card-tools .item-schedule{width:100%}
   .schedule-controls{justify-content:flex-start}
   .timeline-day--today{margin-left:20px}
 }
@@ -373,18 +382,26 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
       <div class="progress-row"><div class="progress"><span id="progressBar"></span></div><div class="progress-label" id="progressText"></div></div>
     </div>
     <section class="panel pause-panel" id="pausePanel" hidden>
-      <div class="pause-heading"><span>Learning pauses</span><span class="pause-status" id="pauseStatus"></span></div>
-      <div class="pause-form" id="pauseForm">
-        <label>Resume learning on<input class="date-input" id="pauseResumeDate" type="date"></label>
-        <span class="pause-duration" id="pauseDuration">Pause starts today</span>
-        <button class="btn small primary" id="pausePlanBtn" type="button">Pause plan</button>
+      <button class="pauses-toggle" id="pausesToggle" type="button" aria-expanded="false">
+        <span>Learning pauses</span><span class="pause-summary" id="pauseStatus"></span>
+      </button>
+      <div class="pauses-details" id="pausesDetails" hidden>
+        <div class="pause-form" id="pauseForm">
+          <label>Resume learning on<input class="date-input" id="pauseResumeDate" type="date"></label>
+          <span class="pause-duration" id="pauseDuration">Pause starts today</span>
+          <button class="btn small primary" id="pausePlanBtn" type="button">Pause plan</button>
+        </div>
+        <div class="pause-active" id="activePause" hidden></div>
+        <div class="pause-history" id="pauseHistory"></div>
       </div>
-      <div class="pause-active" id="activePause" hidden></div>
-      <div class="pause-history" id="pauseHistory"></div>
     </section>
     <div class="module-controls"><span class="reschedule-help">Moving a lesson shifts it and every lesson after it.</span><button class="btn small" id="expandAll" type="button">Expand All</button><button class="btn small" id="collapseAll" type="button">Collapse All</button></div>
     <div id="modules"></div>
   </div>
+</section>
+<section id="lesson-details" class="view">
+  <button class="lesson-details-back" id="lessonDetailsBack" type="button">← Back to learning map</button>
+  <div id="lessonDetailsContent"></div>
 </section>
 <section id="schedule" class="view">
   <header><div><div class="eyebrow">MY LEARNING</div><h1>Schedule</h1><div class="subtitle">Each lesson stays continuous until the next lesson begins. Moving one shifts all subsequent lessons.</div></div></header>
@@ -447,7 +464,7 @@ function load(){
     return {activePlanId,planOrder,plans};
   }catch(e){console.error("Could not load the saved learning tracker data; it was left unchanged.",e);return empty}
 }
-let state=load(),currentMonth=new Date(),selectedDate=null;
+let state=load(),currentMonth=new Date(),selectedDate=null,selectedLessonId=null;
 let displayedLocalDate=dateKey(new Date());
 let draggedPlanId=null,ignorePlanClickUntil=0;
 function activePlan(){return state.activePlanId?state.plans[state.activePlanId]||null:null}
@@ -675,6 +692,12 @@ function renderPauseControls(entry){
   const form=document.getElementById("pauseForm"),activeHost=document.getElementById("activePause");
   const status=document.getElementById("pauseStatus"),history=document.getElementById("pauseHistory");
   const resumeInput=document.getElementById("pauseResumeDate");
+  const toggle=document.getElementById("pausesToggle"),details=document.getElementById("pausesDetails");
+  toggle.onclick=()=>{
+    const expanded=toggle.getAttribute("aria-expanded")!=="true";
+    toggle.setAttribute("aria-expanded",String(expanded));
+    details.hidden=!expanded;
+  };
   form.hidden=!!active;
   activeHost.hidden=!active;
   status.textContent=active?"Currently paused":"Pause begins today";
@@ -846,7 +869,7 @@ function renderItemNotes(itemId,entry){
     </form>
   </div>`;
 }
-function bindLessonNotes(entry){
+function bindLessonNotes(entry,onChanged=renderPlan){
   document.querySelectorAll(".item-notes").forEach(panel=>{
     const itemId=panel.dataset.itemId,form=panel.querySelector(".note-editor");
     const typeInput=form.querySelector("[data-note-type]"),textInput=form.querySelector("[data-note-content]");
@@ -881,7 +904,7 @@ function bindLessonNotes(entry){
       if(!confirm("Delete this note? This cannot be undone."))return;
       entry.lessonNotes[itemId]=(entry.lessonNotes[itemId]||[]).filter(note=>note.id!==noteId);
       if(!entry.lessonNotes[itemId].length)delete entry.lessonNotes[itemId];
-      save();renderPlan();notify("Note deleted.");
+      save();onChanged();notify("Note deleted.");
     });
     form.querySelector('[data-note-action="cancel"]').onclick=()=>{form.hidden=true;clearError()};
     form.onsubmit=event=>{
@@ -897,7 +920,7 @@ function bindLessonNotes(entry){
         if(index<0){error.textContent="This note is no longer available. Close the editor and try again.";return}
         notes[index]=note;
       }else notes.push(note);
-      save();renderPlan();notify(form.dataset.editingId?"Note updated.":"Note added.");
+      save();onChanged();notify(form.dataset.editingId?"Note updated.":"Note added.");
     };
   });
 }
@@ -948,7 +971,7 @@ function renderPlan(){
         const scheduled=schedule.items.find(item=>item.key===it.id),scheduledDate=scheduled?.date?dateKey(scheduled.date):"";
         const completed=["understood","applied","skipped"].includes(v);
         const routeClass=it.id===currentLessonId?"current":completed?"completed":"future";
-        const description=lessonDescription(it.description);
+        const description=routeClass==="current"?(it.description||""):lessonDescription(it.description);
         const outcome=lessonOutcome(it.description);
         const lessonNumber=String(scheduled?.index+1||ii+1).padStart(2,"0");
         return `<div class="item lesson-route-item ${routeClass}" data-item-id="${esc(it.id)}">
@@ -959,11 +982,21 @@ function renderPlan(){
             ${routeClass==="current"&&outcome?`<div class="lesson-outcome"><strong>Practical outcome</strong>${esc(outcome)}</div>`:""}
             <time class="lesson-card-date" datetime="${scheduledDate}">${scheduled?.date?fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"}):"Unscheduled"}</time>
           </article>
-          <div class="lesson-card-tools">
-            <div class="item-schedule"><span class="item-date">${scheduled?.date?fmt(scheduled.date,{month:"short",day:"numeric",year:"numeric"}):"Unscheduled"}</span><input class="date-input reschedule-date" type="date" value="${scheduledDate}" aria-label="New date for ${esc(it.title)}" ${scheduledDate?"":"disabled"}><button class="btn reschedule-btn" type="button" data-item-id="${esc(it.id)}" ${scheduledDate?"":"disabled"}>Move</button></div>
-            <select class="status" data-key="${esc(it.id)}" data-v="${v}" aria-label="Status: ${esc(it.title)}">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===v?"selected":""}>${label}</option>`).join("")}</select>
+          <div class="lesson-card-actions">
+            <button class="lesson-menu-trigger" type="button" aria-label="Actions for ${esc(it.title)}" aria-expanded="false">⋮</button>
+            <div class="lesson-context-menu" hidden>
+              <button type="button" data-menu-action="change-date">Change date</button>
+              <div class="lesson-menu-editor" data-editor="date" hidden>
+                <input type="date" value="${scheduledDate}" ${scheduledDate?"":"disabled"} aria-label="New date for ${esc(it.title)}">
+                <div class="lesson-menu-editor-actions"><button class="btn small" type="button" data-menu-cancel>Cancel</button><button class="btn small primary" type="button" data-menu-apply="date" ${scheduledDate?"":"disabled"}>Apply</button></div>
+              </div>
+              <button type="button" data-menu-action="change-progress">Change progress</button>
+              <div class="lesson-menu-editor" data-editor="progress" hidden>
+                <select aria-label="Progress for ${esc(it.title)}">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===v?"selected":""}>${label}</option>`).join("")}</select>
+                <div class="lesson-menu-editor-actions"><button class="btn small" type="button" data-menu-cancel>Cancel</button><button class="btn small primary" type="button" data-menu-apply="progress">Apply</button></div>
+              </div>
+            </div>
           </div>
-          ${renderItemNotes(it.id,current)}
         </div>`;
       }).join("")}</div>
     </article>`;
@@ -981,17 +1014,51 @@ function renderPlan(){
     else current.moduleDurationOverrides[module.id]=duration;
     save();renderAll();notify("Module duration updated; schedule recalculated.");
   });
-  document.querySelectorAll(".reschedule-btn").forEach(button=>button.onclick=()=>{
-    const input=button.closest(".item").querySelector(".reschedule-date");
-    rescheduleItem(button.dataset.itemId,input.value);
+  document.querySelectorAll(".lesson-card-main").forEach(card=>{
+    card.onclick=()=>navigateToItem(card.closest(".lesson-route-item").dataset.itemId);
   });
-  document.querySelectorAll(".status").forEach(s=>s.onchange=()=>{
-    const cur=activePlan(),key=s.dataset.key,old=cur.statuses[key]||"not_started",item=allItems().find(x=>x.key===key);
-    cur.statuses[key]=s.value;s.dataset.v=s.value;
-    cur.history.unshift({at:new Date().toISOString(),title:item?item.title:key,from:labels[old]||old,to:labels[s.value]||s.value});
-    save();renderPlan();renderProgress();renderModuleProgress();renderPlanList();renderTodayLessons();renderHistory();renderCalendar();renderSchedule();
+  document.querySelectorAll(".lesson-card-actions").forEach(actions=>{
+    const item=actions.closest(".lesson-route-item"),menu=actions.querySelector(".lesson-context-menu"),trigger=actions.querySelector(".lesson-menu-trigger");
+    const close=()=>{
+      menu.hidden=true;
+      trigger.setAttribute("aria-expanded","false");
+      menu.querySelectorAll(".lesson-menu-editor").forEach(editor=>editor.hidden=true);
+    };
+    trigger.onclick=event=>{
+      event.stopPropagation();
+      const opening=menu.hidden;
+      document.querySelectorAll(".lesson-context-menu").forEach(other=>{if(other!==menu)other.hidden=true});
+      document.querySelectorAll(".lesson-menu-trigger").forEach(other=>{if(other!==trigger)other.setAttribute("aria-expanded","false")});
+      menu.hidden=!opening;
+      trigger.setAttribute("aria-expanded",String(opening));
+    };
+    actions.querySelectorAll("[data-menu-action]").forEach(button=>button.onclick=event=>{
+      event.stopPropagation();
+      const editor=menu.querySelector(`[data-editor="${button.dataset.menuAction==="change-date"?"date":"progress"}"]`);
+      menu.querySelectorAll(".lesson-menu-editor").forEach(other=>other.hidden=other!==editor);
+      editor.hidden=false;
+    });
+    actions.querySelectorAll("[data-menu-cancel]").forEach(button=>button.onclick=event=>{
+      event.stopPropagation();
+      button.closest(".lesson-menu-editor").hidden=true;
+    });
+    const dateApply=actions.querySelector('[data-menu-apply="date"]');
+    dateApply.onclick=event=>{
+      event.stopPropagation();
+      const value=actions.querySelector('[data-editor="date"] input').value;
+      rescheduleItem(item.dataset.itemId,value);
+      close();
+    };
+    const progressApply=actions.querySelector('[data-menu-apply="progress"]');
+    progressApply.onclick=event=>{
+      event.stopPropagation();
+      const key=item.dataset.itemId,select=actions.querySelector('[data-editor="progress"] select');
+      const cur=activePlan(),old=cur.statuses[key]||"not_started",lesson=allItems().find(x=>x.key===key);
+      cur.statuses[key]=select.value;
+      cur.history.unshift({at:new Date().toISOString(),title:lesson?lesson.title:key,from:labels[old]||old,to:labels[select.value]||select.value});
+      save();renderAll();notify("Lesson progress updated.");
+    };
   });
-  bindLessonNotes(current);
   renderPauseControls(current);
   renderProgress();
 }
@@ -1114,18 +1181,54 @@ function renderSchedule(){
     };
   });
 }
+function renderLessonDetails(){
+  const current=activePlan();
+  const host=document.getElementById("lessonDetailsContent");
+  if(!current||!selectedLessonId)return;
+  let lesson=null,moduleTitle="",moduleIndex=-1,itemIndex=-1;
+  current.plan.modules.forEach((module,mi)=>{
+    module.items.forEach((item,ii)=>{
+      if(item.id===selectedLessonId){lesson=item;moduleTitle=module.title;moduleIndex=mi;itemIndex=ii}
+    });
+  });
+  if(!lesson)return;
+  const schedule=buildSchedule(current),scheduled=schedule.items.find(item=>item.key===selectedLessonId);
+  const scheduledDate=scheduled?.date?dateKey(scheduled.date):"";
+  const status=current.statuses[selectedLessonId]||"not_started";
+  const description=lesson.description||"";
+  const outcome=lessonOutcome(description);
+  document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id==="lesson-details"));
+  document.querySelectorAll(".sidebar-nav button").forEach(button=>button.classList.remove("active"));
+  host.innerHTML=`<main class="lesson-details panel">
+    <header class="lesson-details-header">
+      <h1>${esc(lesson.title)}</h1>
+      <div class="lesson-details-meta">
+        <span>Scheduled date: ${scheduled?.date?esc(fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"})):"Unscheduled"}</span>
+        <select class="lesson-details-status status" data-v="${esc(status)}" aria-label="Lesson progress">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===status?"selected":""}>${label}</option>`).join("")}</select>
+      </div>
+    </header>
+    ${description?`<section class="lesson-details-section"><h2>Description</h2><p>${esc(description)}</p></section>`:""}
+    ${outcome?`<section class="lesson-details-section"><h2>Practical result</h2><p>${esc(outcome)}</p></section>`:""}
+    <section class="lesson-details-section"><h2>Notes</h2>${renderItemNotes(selectedLessonId,current)}</section>
+  </main>`;
+  document.getElementById("lessonDetailsBack").onclick=()=>{
+    selectedLessonId=null;
+    showPlanView();
+    const module=document.querySelector(`.module[data-module-index="${moduleIndex}"]`);
+    if(module)module.classList.add("open");
+  };
+  host.querySelector(".lesson-details-status").onchange=event=>{
+    const select=event.target,old=current.statuses[selectedLessonId]||"not_started";
+    current.statuses[selectedLessonId]=select.value;
+    select.dataset.v=select.value;
+    current.history.unshift({at:new Date().toISOString(),title:lesson.title,from:labels[old]||old,to:labels[select.value]||select.value});
+    save();renderAll();renderLessonDetails();notify("Lesson progress updated.");
+  };
+  bindLessonNotes(current,renderLessonDetails);
+}
 function navigateToItem(itemId){
-  const current=activePlan();if(!current)return;
-  let found=null;
-  current.plan.modules.forEach((m,mi)=>m.items.forEach((it,ii)=>{if(it.id===itemId)found={mi,ii}}));
-  if(!found)return;
-  showPlanView();
-  const module=document.querySelector(`.module[data-module-index="${found.mi}"]`);
-  if(module){
-    module.classList.add("open");
-    const item=module.querySelector(`.item[data-item-id="${CSS.escape(itemId)}"]`);
-    if(item){document.querySelectorAll(".item.highlighted").forEach(x=>x.classList.remove("highlighted"));item.classList.add("highlighted");item.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>item.classList.remove("highlighted"),2600)}
-  }
+  selectedLessonId=itemId;
+  renderLessonDetails();
 }
 function navigateToAgendaItem(planId,itemId){
   if(!state.plans[planId])return;
@@ -1379,6 +1482,16 @@ function refreshLocalDate(){
 }
 window.addEventListener("focus",refreshLocalDate);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalDate()});
+document.addEventListener("click",event=>{
+  if(event.target.closest(".lesson-card-actions"))return;
+  document.querySelectorAll(".lesson-context-menu").forEach(menu=>menu.hidden=true);
+  document.querySelectorAll(".lesson-menu-trigger").forEach(trigger=>trigger.setAttribute("aria-expanded","false"));
+});
+document.addEventListener("keydown",event=>{
+  if(event.key!=="Escape")return;
+  document.querySelectorAll(".lesson-context-menu").forEach(menu=>menu.hidden=true);
+  document.querySelectorAll(".lesson-menu-trigger").forEach(trigger=>trigger.setAttribute("aria-expanded","false"));
+});
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         const serviceWorkerUrl = new URL("./service-worker.js", document.baseURI);

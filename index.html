@@ -113,14 +113,15 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
 .module-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
 .reschedule-help{margin-right:auto;align-self:center;color:var(--muted);font-size:11px}
-.module{margin-bottom:11px;overflow:hidden}
-.module-head{padding:15px 18px;display:grid;grid-template-columns:minmax(0,1fr) 150px 190px 190px;gap:12px;align-items:center;background:aliceblue}
+.module{margin-bottom:11px;overflow:visible}
+.module-head{padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:center;background:aliceblue}
 .module-toggle{min-width:0;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;text-align:left;color:var(--ink)}
 .module-toggle .chevron{flex:none;color:#8b95a4;transition:transform .15s}
 .module.open .chevron{transform:rotate(90deg)}
 .module-heading-copy{min-width:0}
 .module-name{display:block;font-weight:700}
 .module-dates{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.module-meta{display:grid;gap:4px;min-width:0}
 .module-count{font-size:12px;color:var(--muted);text-align:right}
 .module-progress-wrap{display:flex;align-items:center;gap:8px}
 .module-progress{height:6px;flex:1;border-radius:20px;background:#edf0f5;overflow:hidden}
@@ -250,8 +251,80 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .plan-drop-message small{display:block;margin-top:8px;color:#657187;font-size:12px;font-weight:500}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202735;color:white;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:0 5px 25px #0002;display:none}
 [hidden]{display:none!important}
-@media(max-width:980px){.app{grid-template-columns:230px minmax(0,1fr)}.sidebar-resizer{display:none}main{padding:26px 22px}.schedule-layout{grid-template-columns:1fr}.schedule-side{grid-row:1}.module-head{grid-template-columns:minmax(0,1fr) 120px 150px 170px}}
-@media(max-width:720px){header{flex-wrap:wrap}.header-actions{width:100%}.module-head{grid-template-columns:minmax(0,1fr) auto;gap:8px}.module-toggle{grid-column:1/-1}.module-count{grid-column:1}.module-progress-wrap{grid-column:2;grid-row:2}.duration-control{grid-column:1/-1;justify-content:flex-start}.item{flex-wrap:wrap}.item-schedule{width:100%;margin-left:0}.item-date{text-align:left}.status{margin-left:auto}}
+@media(max-width:980px){.app{grid-template-columns:230px minmax(0,1fr)}.sidebar-resizer{display:none}main{padding:26px 22px}.schedule-layout{grid-template-columns:1fr}.schedule-side{grid-row:1}.module-head{grid-template-columns:minmax(0,1fr) minmax(210px,250px);gap:12px}}
+@media(max-width:720px){header{flex-wrap:wrap}.header-actions{width:100%}.module-head{grid-template-columns:minmax(0,1fr);gap:8px}.module-meta{width:min(250px,100%);justify-self:end}.item{flex-wrap:wrap}.item-schedule{width:100%;margin-left:0}.item-date{text-align:left}.status{margin-left:auto}}
+
+/* Learning route */
+#modules{position:relative}
+#modules:before{content:"";position:absolute;z-index:1;left:-18px;top:0;bottom:0;width:2px;border-radius:2px;background:#dfe5ef;pointer-events:none}
+.module-head{position:relative;border-radius:var(--radius) var(--radius) 0 0}
+.module:not(.open) .module-head{border-radius:var(--radius)}
+.module-head:before{content:"";position:absolute;z-index:2;left:-24px;top:50%;width:12px;height:12px;transform:translateY(-50%);border:3px solid #fff;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #cbd2dc;pointer-events:none}
+.module-route-completed .module-head:before{background:var(--green);box-shadow:0 0 0 1px #acd5c3}
+.module-route-current .module-head:before{left:-26px;width:16px;height:16px;background:var(--blue);box-shadow:0 0 0 4px #e7edff}
+.module-body{position:relative;padding:10px 18px 14px 1   9px}
+.item.lesson-route-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:10px 0;border:0;align-items:start}
+.item.lesson-route-item:before{content:"";position:absolute;left:-44px;top:24px;width:12px;height:12px;border-radius:50%;border:3px solid #fff;background:#9da6b4;box-shadow:0 0 0 1px #cfd5df;z-index:2}
+.item.lesson-route-item.completed:before{background:var(--green);box-shadow:0 0 0 1px #acd5c3}
+.item.lesson-route-item.current:before{width:16px;height:16px;left:-45px;top:24px;background:var(--blue);box-shadow:0 0 0 4px #e7edff}
+.item.lesson-route-item.future:before{background:#fff;box-shadow:0 0 0 2px #cbd2dc}
+.lesson-card-main{min-width:0;background:#fff;border:1px solid #edf0f5;border-radius:10px;padding:13px 16px}
+.lesson-route-item.current .lesson-card-main{padding:22px 24px;border-color:#b9c8fa;box-shadow:0 8px 22px #4169d813}
+.lesson-route-item.future .lesson-card-main{color:#697386}
+.lesson-number{display:block;margin-bottom:4px;color:#8a94a3;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.lesson-card-main .item-title{font-size:14px;font-weight:750}
+.lesson-route-item.current .lesson-card-main .item-title{font-size:18px}
+.lesson-card-desc{margin-top:5px;color:#6f798a;font-size:12px;line-height:1.55}
+.lesson-outcome{margin-top:10px;padding-top:10px;border-top:1px solid #edf0f5;font-size:12px;color:#596477}
+.lesson-outcome strong{display:block;margin-bottom:3px;color:#394454;font-size:11px}
+.lesson-card-date{display:block;margin-top:12px;color:#738096;font-size:11px;font-weight:700}
+.lesson-card-tools{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+.lesson-card-tools .status{width:190px}
+.lesson-card-tools .item-schedule{display:flex}
+.lesson-card-tools .item-date{display:none}
+.lesson-route-item.future .lesson-card-main{background:#fbfcfd}
+.lesson-route-item.completed .lesson-card-main{background:#fbfcfd}
+.lesson-route-item .item-notes{grid-column:1/-1}
+
+/* Global schedule timeline */
+.global-timeline{padding:18px 20px 22px}
+.schedule-controls{display:flex;justify-content:flex-end;margin-bottom:14px}
+.schedule-controls .start-date-box{width:190px}
+.course-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.legend-item{display:inline-flex;align-items:center;gap:8px;color:#5e6878;font-size:12px}
+.course-color{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%}
+.timeline-days{position:relative;display:flex;flex-direction:column}
+.timeline-days:before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:#dfe5ef}
+.timeline-day{position:relative;margin-left:26px;padding:14px 0 14px 10px;border-top:1px solid #edf0f5}
+.timeline-day:first-child{border-top:0}
+.timeline-day:before{content:"";position:absolute;left:-26px;top:20px;width:8px;height:8px;border-radius:50%;border:2px solid #fff;background:#abb3bf;box-shadow:0 0 0 1px #d2d7df}
+.timeline-day-header{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:13px;font-weight:750}
+.timeline-day--today{margin-right:-6px;margin-left:20px;padding:14px 16px;border:1px solid #cbd7fb;border-radius:10px;background:#f7f9ff}
+.timeline-day--today:before{left:-20px;background:var(--blue);box-shadow:0 0 0 4px #e7edff}
+.today-label{border-radius:20px;padding:3px 7px;background:var(--blue);color:#fff;font-size:9px;letter-spacing:.06em}
+.timeline-day-lessons{display:grid;gap:7px}
+.timeline-lesson{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #edf0f5;border-radius:8px;background:#fff}
+.timeline-lesson.current{border-color:#bccafa;background:#fafbff}
+.timeline-lesson.completed{color:#778195;background:#fbfcfd}
+.timeline-lesson.future{color:#697386}
+.timeline-lesson .course-color{margin-top:5px}
+.timeline-lesson-content{min-width:0}
+.timeline-lesson-content strong{display:block;font-size:12px}
+.timeline-lesson-content small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.empty-day-label{margin:0;color:var(--muted);font-size:12px}
+
+@media(max-width:720px){
+  .module-body{padding-left:43px}
+  .item.lesson-route-item{grid-template-columns:1fr}
+  .item.lesson-route-item:before{left:-67px}
+  .item.lesson-route-item.current:before{left:-69px}
+  .lesson-card-main{padding:12px 13px}
+  .lesson-route-item.current .lesson-card-main{padding:18px}
+  .lesson-card-tools{justify-content:flex-start}
+  .lesson-card-tools .item-schedule{width:100%}
+  .schedule-controls{justify-content:flex-start}
+  .timeline-day--today{margin-left:20px}
+}
 </style>
 </head>
 <body>
@@ -314,18 +387,12 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
   </div>
 </section>
 <section id="schedule" class="view">
-  <header><div><div class="eyebrow">MY LEARNING</div><h1>Schedule</h1><div class="subtitle">Lessons are distributed across each module's duration. Moving one shifts all subsequent lessons.</div></div></header>
-  <div class="schedule-layout">
-    <div class="panel calendar">
-      <div class="cal-top"><div><div class="cal-title">Calendar</div><div class="month" id="monthLabel"></div></div><div class="cal-nav"><button id="prevMonth" type="button" aria-label="Previous month">‹</button><button id="nextMonth" type="button" aria-label="Next month">›</button></div></div>
-      <div class="cal-grid" id="calendar"></div>
-    </div>
-    <div class="schedule-side">
-      <div class="panel schedule-start"><div class="box-title">Start Date</div><input class="date-input" id="scheduleStartDate" type="date"></div>
-      <div class="panel selected-day"><div class="selected-date" id="selectedDateLabel">Lessons</div><div class="event-list" id="dayEvents"></div></div>
-    </div>
+  <header><div><div class="eyebrow">MY LEARNING</div><h1>Schedule</h1><div class="subtitle">Each lesson stays continuous until the next lesson begins. Moving one shifts all subsequent lessons.</div></div></header>
+  <div class="panel global-timeline">
+    <div class="schedule-controls"><div class="start-date-box"><label for="scheduleStartDate">Learning start date</label><input class="date-input" id="scheduleStartDate" type="date"></div></div>
+    <div class="course-legend" id="courseLegend"></div>
+    <div class="timeline-days" id="scheduleList"></div>
   </div>
-  <div class="panel schedule-list" id="scheduleList"></div>
 </section>
 <section id="history" class="view">
   <header><div><div class="eyebrow">MY LEARNING</div><h1>History</h1><div class="subtitle">Learning status changes</div></div></header>
@@ -482,6 +549,36 @@ function daysBetweenKeys(fromKey,toKey){
   return Math.round((Date.UTC(ty,tm-1,td)-Date.UTC(fy,fm-1,fd))/86400000);
 }
 function fmt(d,opts={day:"numeric",month:"long"}){return d.toLocaleDateString("en-US",opts)}
+function lessonDescription(description){
+  if(!description)return "";
+  const split=description.split(/\n|(?:Результат:|Практика:|Практический результат:)/i)[0].trim();
+  return split.length>180?`${split.slice(0,177).trim()}…`:split;
+}
+function lessonOutcome(description){
+  if(!description)return "";
+  const match=description.match(/(?:Результат|Практика|Практический результат)\s*:\s*(.+)$/is);
+  if(match)return match[1].replace(/\n+/g," ").trim();
+  const result=description.match(/\b(Result|Outcome|Practice)\s*:\s*(.+)$/is);
+  return result?result[2].replace(/\n+/g," ").trim():"";
+}
+function getCurrentLessonId(entry,schedule){
+  const active=schedule.items.find(item=>["in_progress","needs_review"].includes(entry.statuses[item.key]));
+  if(active)return active.key;
+  const todayKey=dateKey(new Date());
+  const today=schedule.items.find(item=>item.date&&dateKey(item.date)===todayKey);
+  if(today&&![ "understood","applied","skipped" ].includes(entry.statuses[today.key]))return today.key;
+  const unfinished=schedule.items.find(item=>!["understood","applied","skipped"].includes(entry.statuses[item.key]));
+  return unfinished?.key||null;
+}
+function hashCourseId(value){
+  let hash=0;
+  String(value).split("").forEach(char=>{hash=((hash<<5)-hash+char.charCodeAt(0))|0});
+  return Math.abs(hash);
+}
+const COURSE_COLORS=["#4169d8","#23845b","#b45a9a","#a56a12","#5d79b3","#2e8f9c","#8a62c2","#b85d45","#637f35","#b34f73","#3f7d77","#7b6a9b"];
+function courseColor(planId){
+  return COURSE_COLORS[hashCourseId(planId)%COURSE_COLORS.length];
+}
 function moduleDuration(entry,module){
   const override=entry.moduleDurationOverrides?.[module.id];
   if(Number.isSafeInteger(override)&&override>=1)return override;
@@ -546,11 +643,23 @@ function buildSchedule(entry){
     shiftFromIndex(index,daysBetweenKeys(dateKey(item.date),target));
     moveOutOfPauses(index);
   });
-  items.forEach(item=>{
-    if(item.date){
-      const key=dateKey(item.date),onDate=itemsByDate.get(key)||[];
-      onDate.push(item);itemsByDate.set(key,onDate);
-    }
+  modules.forEach(module=>{
+    module.items.forEach((item,itemIndex)=>{
+      if(item.date){
+        const nextItem=module.items[itemIndex+1];
+        let rangeEnd=nextItem?.date?addCalendarDays(nextItem.date,-1):module.end;
+        if(rangeEnd&&rangeEnd>=item.date){
+          for(let cursor=new Date(item.date);cursor<=rangeEnd;cursor=addCalendarDays(cursor,1)){
+            if(!containingPause(cursor)){
+              const key=dateKey(cursor),onDate=itemsByDate.get(key)||[];
+              if(!onDate.some(onDateItem=>onDateItem.key===item.key)){
+                onDate.push(item);itemsByDate.set(key,onDate);
+              }
+            }
+          }
+        }
+      }
+    });
   });
   return {modules,items,itemsByDate};
 }
@@ -811,6 +920,7 @@ function renderPlan(){
   document.getElementById("scheduleStartDate").value=current.startDate||"";
   const openModules=new Set([...document.querySelectorAll(".module.open")].map(el=>Number(el.dataset.moduleIndex)));
   const schedule=buildSchedule(current);
+  const currentLessonId=getCurrentLessonId(current,schedule);
   const activePauseRecord=getActivePause(current);
   if(activePauseRecord){
     const stateTag=document.createElement("span");
@@ -820,23 +930,39 @@ function renderPlan(){
   }
   document.getElementById("modules").innerHTML=plan.modules.map((m,mi)=>{
     const progress=moduleProgress(m,current);
+    const moduleRouteState=progress.total&&progress.done===progress.total?"completed":m.items.some(item=>item.id===currentLessonId)?"current":"future";
     const dates=schedule.modules[mi],dateLabel=dates.start?`${fmt(dates.start,{day:"numeric",month:"short",year:"numeric"})} – ${fmt(dates.end,{day:"numeric",month:"short",year:"numeric"})}`:"Set a learning start date";
-    return `<article class="panel module ${mi===0||openModules.has(mi)?"open":""}" data-module-index="${mi}">
+    return `<article class="panel module module-route-${moduleRouteState} ${mi===0||openModules.has(mi)?"open":""}" data-module-index="${mi}">
       <div class="module-head">
         <button class="module-toggle" type="button" aria-expanded="${mi===0||openModules.has(mi)}">
           <span class="chevron">›</span><span class="module-heading-copy"><span class="module-name">${esc(m.title)}</span><span class="module-dates">${dateLabel}</span></span>
         </button>
-        <span class="module-count">${progress.done} / ${progress.total} complete</span>
-        <span class="module-progress-wrap"><span class="module-progress"><span style="width:${progress.percent}%"></span></span><span class="module-percent">${progress.percent}%</span></span>
-        <label class="duration-control">Estimated duration <input type="number" min="1" step="1" inputmode="numeric" value="${dates.duration}" data-module-id="${esc(m.id)}" aria-label="Estimated duration for ${esc(m.title)}"><span>days</span></label>
+        <div class="module-meta">
+          <span class="module-count">${progress.done} / ${progress.total} complete</span>
+          <span class="module-progress-wrap"><span class="module-progress"><span style="width:${progress.percent}%"></span></span><span class="module-percent">${progress.percent}%</span></span>
+          <label class="duration-control">Estimated duration <input type="number" min="1" step="1" inputmode="numeric" value="${dates.duration}" data-module-id="${esc(m.id)}" aria-label="Estimated duration for ${esc(m.title)}"><span>days</span></label>
+        </div>
       </div>
       <div class="module-body">${m.items.map((it,ii)=>{
         const v=current.statuses[it.id]||"not_started";
         const scheduled=schedule.items.find(item=>item.key===it.id),scheduledDate=scheduled?.date?dateKey(scheduled.date):"";
-        return `<div class="item" data-item-id="${esc(it.id)}">
-          <div class="item-info"><div class="item-title">${esc(it.title)}</div>${it.description?`<div class="item-desc">${esc(it.description)}</div>`:""}</div>
-          <div class="item-schedule"><span class="item-date">${scheduled?.date?fmt(scheduled.date,{month:"short",day:"numeric",year:"numeric"}):"Unscheduled"}</span><input class="date-input reschedule-date" type="date" value="${scheduledDate}" aria-label="New date for ${esc(it.title)}" ${scheduledDate?"":"disabled"}><button class="btn reschedule-btn" type="button" data-item-id="${esc(it.id)}" ${scheduledDate?"":"disabled"}>Move</button></div>
-          <select class="status" data-key="${esc(it.id)}" data-v="${v}" aria-label="Status: ${esc(it.title)}">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===v?"selected":""}>${label}</option>`).join("")}</select>
+        const completed=["understood","applied","skipped"].includes(v);
+        const routeClass=it.id===currentLessonId?"current":completed?"completed":"future";
+        const description=lessonDescription(it.description);
+        const outcome=lessonOutcome(it.description);
+        const lessonNumber=String(scheduled?.index+1||ii+1).padStart(2,"0");
+        return `<div class="item lesson-route-item ${routeClass}" data-item-id="${esc(it.id)}">
+          <article class="lesson-card-main" aria-label="${esc(it.title)}">
+            <span class="lesson-number">Lesson ${lessonNumber}</span>
+            <div class="item-title">${esc(it.title)}</div>
+            ${description?`<div class="lesson-card-desc">${esc(description)}</div>`:""}
+            ${routeClass==="current"&&outcome?`<div class="lesson-outcome"><strong>Practical outcome</strong>${esc(outcome)}</div>`:""}
+            <time class="lesson-card-date" datetime="${scheduledDate}">${scheduled?.date?fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"}):"Unscheduled"}</time>
+          </article>
+          <div class="lesson-card-tools">
+            <div class="item-schedule"><span class="item-date">${scheduled?.date?fmt(scheduled.date,{month:"short",day:"numeric",year:"numeric"}):"Unscheduled"}</span><input class="date-input reschedule-date" type="date" value="${scheduledDate}" aria-label="New date for ${esc(it.title)}" ${scheduledDate?"":"disabled"}><button class="btn reschedule-btn" type="button" data-item-id="${esc(it.id)}" ${scheduledDate?"":"disabled"}>Move</button></div>
+            <select class="status" data-key="${esc(it.id)}" data-v="${v}" aria-label="Status: ${esc(it.title)}">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===v?"selected":""}>${label}</option>`).join("")}</select>
+          </div>
           ${renderItemNotes(it.id,current)}
         </div>`;
       }).join("")}</div>
@@ -863,7 +989,7 @@ function renderPlan(){
     const cur=activePlan(),key=s.dataset.key,old=cur.statuses[key]||"not_started",item=allItems().find(x=>x.key===key);
     cur.statuses[key]=s.value;s.dataset.v=s.value;
     cur.history.unshift({at:new Date().toISOString(),title:item?item.title:key,from:labels[old]||old,to:labels[s.value]||s.value});
-    save();renderProgress();renderModuleProgress();renderPlanList();renderTodayLessons();renderHistory();renderCalendar();renderSchedule();
+    save();renderPlan();renderProgress();renderModuleProgress();renderPlanList();renderTodayLessons();renderHistory();renderCalendar();renderSchedule();
   });
   bindLessonNotes(current);
   renderPauseControls(current);
@@ -894,6 +1020,8 @@ function renderModuleProgress(){
   });
 }
 function renderCalendar(){
+  const calendar=document.getElementById("calendar");
+  if(!calendar)return;
   const current=activePlan(),startInput=document.getElementById("startDate"),scheduleInput=document.getElementById("scheduleStartDate");
   const schedule=buildSchedule(current);
   startInput.value=current?.startDate||"";scheduleInput.value=current?.startDate||"";
@@ -923,17 +1051,67 @@ function renderSelectedDay(schedule){
   document.querySelectorAll(".event").forEach(b=>b.onclick=()=>navigateToItem(b.dataset.itemId));
 }
 function renderSchedule(){
-  const host=document.getElementById("scheduleList"),current=activePlan();
-  if(!current){host.innerHTML='<div class="empty">Import a learning plan first.</div>';return}
-  if(!current.startDate){host.innerHTML='<div class="empty">Set the learning start date.</div>';return}
-  host.innerHTML=buildSchedule(current).items.map(it=>{
-    const d=it.date,v=current.statuses[it.key]||"not_started",key=d?dateKey(d):"";
-    return `<div class="schedule-row"><button class="schedule-row-content schedule-open" type="button" data-item-id="${esc(it.key)}"><span class="date-pill">${d?fmt(d,{day:"numeric",month:"short",year:"numeric"}):"Unscheduled"}</span><span class="schedule-title"><strong>${esc(it.title)}</strong><small>${esc(it.module)}</small></span><span class="status-indicator" data-v="${esc(v)}">${esc(labels[v]||v)}</span></button><div class="item-schedule item-reschedule"><input class="date-input reschedule-date" type="date" value="${key}" aria-label="New date for ${esc(it.title)}" ${key?"":"disabled"}><button class="btn reschedule-btn" type="button" data-item-id="${esc(it.key)}" ${key?"":"disabled"}>Move</button></div></div>`;
-  }).join("");
-  host.querySelectorAll(".schedule-open").forEach(b=>b.onclick=()=>navigateToItem(b.dataset.itemId));
-  host.querySelectorAll(".reschedule-btn").forEach(button=>button.onclick=()=>{
-    const input=button.closest(".item-schedule").querySelector(".reschedule-date");
-    rescheduleItem(button.dataset.itemId,input.value);
+  const host=document.getElementById("scheduleList");
+  const legend=document.getElementById("courseLegend");
+  const ids=orderedPlanIds();
+  if(!ids.length){
+    legend.innerHTML="";
+    host.innerHTML='<div class="empty">Import a learning plan first.</div>';
+    return;
+  }
+  const datedPlans=ids.filter(id=>state.plans[id].startDate);
+  if(!datedPlans.length){
+    legend.innerHTML=ids.map(id=>`<span class="legend-item"><span class="course-color" style="background:${courseColor(id)}"></span>${esc(state.plans[id].plan.title||"Learning Plan")}</span>`).join("");
+    host.innerHTML='<div class="empty">Set a learning start date in at least one plan.</div>';
+    return;
+  }
+  legend.innerHTML=datedPlans.map(id=>`<span class="legend-item"><span class="course-color" style="background:${courseColor(id)}"></span>${esc(state.plans[id].plan.title||"Learning Plan")}</span>`).join("");
+
+  const days=new Map();
+  let rangeStart=null,rangeEnd=null;
+  datedPlans.forEach(id=>{
+    const entry=state.plans[id];
+    buildSchedule(entry).itemsByDate.forEach((items,key)=>{
+      if(!rangeStart||key<rangeStart)rangeStart=key;
+      if(!rangeEnd||key>rangeEnd)rangeEnd=key;
+      if(!days.has(key))days.set(key,[]);
+      items.forEach(item=>days.get(key).push({...item,planId:id,entry}));
+    });
+  });
+  if(!rangeStart||!rangeEnd){host.innerHTML='<div class="empty">No scheduled lessons.</div>';return}
+
+  const todayKey=dateKey(new Date());
+  if(todayKey<rangeStart)rangeStart=todayKey;
+  if(todayKey>rangeEnd)rangeEnd=todayKey;
+  let html="";
+  for(let date=rangeStart;date<=rangeEnd;){
+    const d=dateFromKey(date),lessons=days.get(date)||[],isToday=date===todayKey;
+    html+=`<section class="timeline-day${isToday?" timeline-day--today":""}${!lessons.length?" timeline-day--empty":""}">
+      <header class="timeline-day-header">${isToday?'<span class="today-label">TODAY</span>':""}<time datetime="${esc(date)}">${fmt(d,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</time></header>`;
+    if(!lessons.length){
+      html+=`<p class="empty-day-label">No lessons scheduled</p>`;
+    }else{
+      html+=`<div class="timeline-day-lessons">${lessons.map(item=>{
+        const v=item.entry.statuses[item.key]||"not_started";
+        const completed=["understood","applied","skipped"].includes(v);
+        const cls=isToday&&!completed?" current":completed?" completed":" future";
+        return `<article class="timeline-lesson${cls}" data-plan-id="${esc(item.planId)}" data-item-id="${esc(item.key)}">
+          <span class="course-color" style="background:${courseColor(item.planId)}" aria-hidden="true"></span>
+          <div class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(labels[v]||v)} · ${esc(item.module)}</small></div>
+        </article>`;
+      }).join("")}</div>`;
+    }
+    html+="</section>";
+    date=dateKey(addCalendarDays(d,1));
+  }
+  host.innerHTML=html;
+  host.querySelectorAll(".timeline-lesson").forEach(card=>{
+    card.onclick=()=>{
+      if(card.dataset.planId!==state.activePlanId){
+        state.activePlanId=card.dataset.planId;save();renderAll();
+      }
+      navigateToItem(card.dataset.itemId);
+    };
   });
 }
 function navigateToItem(itemId){
@@ -1139,8 +1317,6 @@ document.getElementById("startDate").onchange=e=>setStartDate(e.target.value);
 document.getElementById("scheduleStartDate").onchange=e=>setStartDate(e.target.value);
 document.getElementById("expandAll").onclick=()=>document.querySelectorAll(".module").forEach(m=>m.classList.add("open"));
 document.getElementById("collapseAll").onclick=()=>document.querySelectorAll(".module").forEach(m=>m.classList.remove("open"));
-document.getElementById("prevMonth").onclick=()=>{currentMonth.setMonth(currentMonth.getMonth()-1);renderCalendar()};
-document.getElementById("nextMonth").onclick=()=>{currentMonth.setMonth(currentMonth.getMonth()+1);renderCalendar()};
 const SIDEBAR_WIDTH_KEY="achz-sidebar-width";
 const app=document.querySelector(".app");
 const sidebarResizer=document.getElementById("sidebarResizer");

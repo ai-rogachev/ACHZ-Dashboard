@@ -1,4 +1,4 @@
-const CACHE_NAME = "ACHZ-tracker-v1";
+const CACHE_NAME = "ACHZ-tracker-v2";
 const CACHE_PREFIX = "ACHZ-tracker-";
 const APP_BASE_URL = new URL("./", self.registration.scope);
 const INDEX_URL = new URL("index.html", APP_BASE_URL);
@@ -40,6 +40,13 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(INDEX_URL.href, responseClone));
+          }
+          return response;
+        })
         .catch(() => caches.match(INDEX_URL.href, {ignoreSearch: true}))
     );
     return;

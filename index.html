@@ -94,13 +94,13 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .welcome-icon{width:52px;height:52px;margin:0 auto 16px;border-radius:16px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-size:24px;font-weight:850}
 .welcome h2{margin:0 0 8px;font-size:20px}
 .welcome p{max-width:460px;margin:0 auto 20px;color:var(--muted)}
-.welcome-actions{display:flex;justify-content:center}
+.welcome-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .plan-head{padding:20px 21px;margin-bottom:14px}
 .plan-head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .plan-name{font-weight:750;font-size:18px}
 .plan-desc{color:var(--muted);margin-top:4px}
 .plan-head-actions{width:190px;flex:none;display:grid;gap:8px}
-.header-actions{display:flex;gap:8px;flex:none}
+.backup-actions{display:contents}
 .plan-state{display:inline-flex;margin-top:8px;border-radius:20px;padding:4px 9px;background:var(--amber-bg);color:var(--amber);font-size:11px;font-weight:700}
 .delete-plan-btn{color:var(--danger);border-color:#f0dada}
 .delete-plan-btn:hover{background:#fff7f7}
@@ -257,7 +257,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202735;color:white;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:0 5px 25px #0002;display:none}
 [hidden]{display:none!important}
 @media(max-width:980px){.app{grid-template-columns:230px minmax(0,1fr)}.sidebar-resizer{display:none}main{padding:26px 22px}.schedule-layout{grid-template-columns:1fr}.schedule-side{grid-row:1}.module-head{grid-template-columns:minmax(0,1fr) minmax(210px,250px);gap:12px}}
-@media(max-width:720px){header{flex-wrap:wrap}.header-actions{width:100%}.module-head{grid-template-columns:minmax(0,1fr);gap:8px}.module-meta{width:min(250px,100%);justify-self:end}.item{flex-wrap:wrap}.item-schedule{width:100%;margin-left:0}.item-date{text-align:left}.status{margin-left:auto}}
+@media(max-width:720px){header{flex-wrap:wrap}.plan-head-top{flex-direction:column}.plan-head-actions{width:100%}.module-head{grid-template-columns:minmax(0,1fr);gap:8px}.module-meta{width:min(250px,100%);justify-self:end}.item{flex-wrap:wrap}.item-schedule{width:100%;margin-left:0}.item-date{text-align:left}.status{margin-left:auto}}
 
 /* Learning route */
 #modules{position:relative}
@@ -364,7 +364,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
 </aside>
 <main>
 <section id="plan" class="view active">
-  <header><div><div class="eyebrow">MY LEARNING</div><h1 id="pageTitle">Learning Tracker</h1><div class="subtitle" id="pageSubtitle">No plan loaded</div></div><div class="header-actions"><button class="btn small" id="exportBackupBtn" type="button">Export backup</button><button class="btn small" id="restoreBackupBtn" type="button">Restore backup</button></div></header>
+  <header><div><div class="eyebrow">MY LEARNING</div><h1 id="pageTitle">Learning Tracker</h1><div class="subtitle" id="pageSubtitle">No plan loaded</div></div></header>
   <div class="panel welcome" id="emptyPlanState" hidden>
     <div class="welcome-icon">A</div><h2>No learning plans yet</h2>
     <p>Import an ACHZ Learning Plan 1.0 or 1.1 JSON file, or drop plan files anywhere on this page.</p>
@@ -376,6 +376,7 @@ h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
         <div><div class="plan-name" id="goalTitle"></div><div class="plan-desc" id="goalDesc"></div></div>
         <div class="plan-head-actions">
           <div class="start-date-box"><label for="startDate">Learning start date</label><input class="date-input" id="startDate" type="date"></div>
+          <div class="backup-actions"><button class="btn small" id="exportBackupBtn" type="button">Export backup</button><button class="btn small" id="restoreBackupBtn" type="button">Restore backup</button></div>
           <button class="btn small delete-plan-btn" id="deletePlanBtn" type="button">Delete plan</button>
         </div>
       </div>
@@ -926,6 +927,9 @@ function bindLessonNotes(entry,onChanged=renderPlan){
 }
 function renderPlan(){
   const current=activePlan(),empty=document.getElementById("emptyPlanState"),content=document.getElementById("planContent");
+  const backups=document.querySelector(".backup-actions"),del=document.getElementById("deletePlanBtn");
+  if(current)del.before(backups);
+  else empty.querySelector(".welcome-actions").append(backups);
   if(!current){
     document.getElementById("pageTitle").textContent="Learning Tracker";
     document.getElementById("pageSubtitle").textContent="No plan loaded";

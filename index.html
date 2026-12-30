@@ -7,421 +7,60 @@
 <meta name="theme-color" content="#4169d8">
 <meta name="description" content="Personal learning plan and progress tracker.">
 <title>ACHZ — Learning Tracker</title>
-<style>
-:root{
-  --bg:#f4f6fa;--paper:#fff;--ink:#202735;--muted:#788292;--line:#e6eaf0;
-  --blue:#4169d8;--blue-bg:#eef2ff;--green:#23845b;--green-bg:#edf8f2;
-  --amber:#a56a12;--amber-bg:#fff7e8;--skipped:#707887;--skipped-bg:#f1f3f6;
-  --danger:#a33434;--radius:14px
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:var(--sidebar-width,260px) minmax(0,1fr)}
-aside{position:sticky;top:0;height:100vh;min-height:0;background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.sidebar-resizer{position:absolute;z-index:20;top:0;right:0;width:10px;height:100%;cursor:ew-resize;touch-action:none}
-.sidebar-resizer:before{content:"";position:absolute;top:0;bottom:0;left:9px;width:2px;background:transparent;transition:background .15s}
-.sidebar-resizer:hover:before,.sidebar-resizer.active:before{background:var(--blue)}
-.brand{display:flex;align-items:center;gap:10px;padding:0 9px;font-weight:750;font-size:15px}
-.logo{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:850}
-.sidebar-divider{height:1px;background:var(--line);flex:none}
-.sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 8px;color:#657187;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;flex:none}
-.count-badge{flex:none;border-radius:20px;background:#f1f3f7;padding:2px 7px;color:var(--muted);font-size:11px;letter-spacing:0}
-.today-lessons-section{display:flex;flex:1 1 0;flex-direction:column;min-height:0}
-.today-heading{padding:0 6px 12px}
-.today-heading-copy{min-width:0}
-.today-heading-title{color:var(--ink);font-size:14px;font-weight:750;letter-spacing:-.02em;text-transform:none}
-.today-heading-date{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0;text-transform:none}
-.today-count{background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:750;padding:4px 8px}
-.today-lessons-list{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;min-height:0;flex:1 1 auto;overflow-y:auto;padding:0 3px 4px 1px}
-.today-lesson{position:relative;width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:11px 11px 10px;text-align:left;box-shadow:0 2px 7px #1e2b4408;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
-.today-lesson:hover{background:#fbfcff;border-color:#bdcaf3;box-shadow:0 4px 12px #1e2b4412;transform:translateY(-1px)}
-.today-lesson:focus-visible{outline:3px solid #9db2fa;outline-offset:2px}
-.today-lesson-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.today-lesson-plan{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.035em}
-.today-lesson-arrow{flex:none;color:#8994a5;font-size:15px;line-height:1}
-.today-lesson-title{display:-webkit-box;overflow:hidden;margin-top:7px;font-size:13px;font-weight:700;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:3}
-.today-lesson-module{display:block;overflow:hidden;margin-top:4px;color:var(--muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-.today-lesson-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.today-lesson-status{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;white-space:nowrap}
-.today-lesson-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.today-lesson-action{color:var(--blue);font-size:10px;font-weight:700;white-space:nowrap}
-.today-lesson-status[data-v="not_started"]{color:#626d7d;background:#f7f8fa}
-.today-lesson-status[data-v="in_progress"]{color:var(--blue);background:#eef3ff}
-.today-lesson-status[data-v="needs_review"]{color:var(--amber);background:var(--amber-bg)}
-.today-lesson-status[data-v="understood"],.today-lesson-status[data-v="applied"]{color:var(--green);background:var(--green-bg)}
-.today-lesson-status[data-v="skipped"]{color:var(--skipped);background:var(--skipped-bg)}
-.today-empty{margin:2px 1px 0;padding:16px 13px;border:1px dashed #dfe4ec;border-radius:11px;background:#fafbfc}
-.today-empty-icon{display:grid;width:30px;height:30px;margin-bottom:10px;border-radius:9px;background:var(--blue-bg);color:var(--blue);place-items:center;font-size:15px;font-weight:750}
-.today-empty-title{display:block;color:var(--ink);font-size:12px;font-weight:700}
-.today-empty-copy{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.45}
-.sidebar-nav{display:grid;gap:4px;flex:none}
-.sidebar-nav button{border:0;background:transparent;color:#626d7d;text-align:left;border-radius:9px;padding:9px 10px;display:flex;gap:11px;align-items:center}
-.sidebar-nav button.active{background:var(--blue-bg);color:var(--blue);font-weight:700}
-.ico{width:18px;text-align:center}
-.sidebar-spacer{height:8px;flex:none}
-.my-plans-section{display:flex;flex:0 1 auto;flex-direction:column;min-height:0}
-.plans-heading{padding-bottom:7px}
-.add-plan-btn{border:0;background:transparent;border-radius:7px;padding:5px 7px;color:var(--blue);font-size:11px;text-transform:none;letter-spacing:0;white-space:nowrap}
-.add-plan-btn:hover{background:var(--blue-bg)}
-.plan-list{display:grid;align-content:start;gap:2px;max-height:220px;min-height:0;overflow-y:auto;padding-right:2px}
-.plan-entry{position:relative;display:flex;flex-direction:column;gap:5px;width:100%;min-width:0;border:0;border-radius:8px;background:transparent;color:var(--ink);padding:8px;text-align:left;cursor:grab}
-.plan-entry:active{cursor:grabbing}
-.plan-entry.dragging{opacity:.45}
-.plan-entry.drop-before{box-shadow:inset 0 2px var(--blue)}
-.plan-entry.drop-after{box-shadow:inset 0 -2px var(--blue)}
-.plan-drag-handle{position:absolute;top:8px;left:7px;color:#9aa3b1;font-size:12px;line-height:1}
-.plan-entry:hover{background:#f7f8fb}
-.plan-entry.selected{background:#f1f4fc}
-.plan-entry-name{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}
-.plan-progress-row{display:flex;align-items:center;gap:8px}
-.mini-progress{height:5px;flex:1;border-radius:20px;background:#e8ebf1;overflow:hidden}
-.mini-progress span{display:block;height:100%;border-radius:inherit;background:var(--green)}
-.plan-progress-row small{flex:none;color:var(--muted);font-size:11px}
-.aside-foot{flex:none;color:var(--muted);font-size:11px;padding:8px 9px 0;text-align:center}
-main{width:min(1180px,100%);margin:0 auto;padding:34px 38px 55px}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
-.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:6px}
-h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:750}
-.subtitle{color:var(--muted);margin-top:5px}
-.btn{border:1px solid var(--line);background:#fff;color:#475164;border-radius:9px;padding:9px 13px}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.small{padding:7px 10px;font-size:12px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 9px #1e2b4408}
-.view{display:none}.view.active{display:block}
-.welcome{padding:42px 28px;text-align:center}
-.welcome-icon{width:52px;height:52px;margin:0 auto 16px;border-radius:16px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-size:24px;font-weight:850}
-.welcome h2{margin:0 0 8px;font-size:20px}
-.welcome p{max-width:460px;margin:0 auto 20px;color:var(--muted)}
-.welcome-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.plan-head{padding:20px 21px;margin-bottom:14px}
-.plan-head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.plan-name{font-weight:750;font-size:18px}
-.plan-desc{color:var(--muted);margin-top:4px}
-.plan-head-actions{width:190px;flex:none;display:grid;gap:8px}
-.backup-actions{display:contents}
-.plan-state{display:inline-flex;margin-top:8px;border-radius:20px;padding:4px 9px;background:var(--amber-bg);color:var(--amber);font-size:11px;font-weight:700}
-.delete-plan-btn{color:var(--danger);border-color:#f0dada}
-.delete-plan-btn:hover{background:#fff7f7}
-.start-date-box{width:190px;flex:none}
-.start-date-box label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
-.date-input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);background:#fff}
-.progress-row{display:flex;align-items:center;gap:12px;margin-top:16px}
-.progress{height:8px;border-radius:20px;background:#edf0f5;overflow:hidden;flex:1}
-.progress span{height:100%;display:block;background:var(--blue);width:0;transition:width .2s}
-.progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
-.module-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
-.reschedule-help{margin-right:auto;align-self:center;color:var(--muted);font-size:11px}
-.module{margin-bottom:11px;overflow:visible}
-.module-head{padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:center;background:aliceblue}
-.module-toggle{min-width:0;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;text-align:left;color:var(--ink)}
-.module-toggle .chevron{flex:none;color:#8b95a4;transition:transform .15s}
-.module.open .chevron{transform:rotate(90deg)}
-.module-heading-copy{min-width:0}
-.module-name{display:block;font-weight:700}
-.module-dates{display:block;margin-top:3px;color:var(--muted);font-size:11px}
-.module-meta{display:grid;gap:4px;min-width:0}
-.module-count{font-size:12px;color:var(--muted);text-align:right}
-.module-progress-wrap{display:flex;align-items:center;gap:8px}
-.module-progress{height:6px;flex:1;border-radius:20px;background:#edf0f5;overflow:hidden}
-.module-progress span{display:block;height:100%;background:var(--blue);transition:width .2s}
-.module-percent{min-width:38px;font-size:12px;color:var(--muted);text-align:right}
-.duration-control{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--muted);font-size:11px;white-space:nowrap}
-.duration-control input{width:55px;border:1px solid var(--line);border-radius:7px;padding:6px 5px;text-align:center;color:var(--ink);background:#fff}
-.duration-control input:focus{outline:2px solid #b8c8ff;border-color:#9db2fa}
-.module-body{display:none;border-top:1px solid var(--line);padding:4px 18px 9px}
-.module.open .module-body{display:block}
-.item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f5;scroll-margin:24px;transition:background .2s,box-shadow .2s}
-.item:last-child{border:0}
-.item.highlighted{background:#fff9d9;box-shadow:-8px 0 0 #f2ca52}
-.item-info{min-width:0;flex:1}
-.item-title{font-weight:600}
-.item-desc{font-size:12px;color:var(--muted);margin-top:3px}
-.item-schedule{display:flex;align-items:center;gap:6px;flex:none}
-.item-date{min-width:76px;color:var(--muted);font-size:11px;text-align:right}
-.item-schedule input{width:132px;padding:6px 7px;font-size:11px}
-.item-schedule .btn{padding:6px 8px;font-size:11px}
-.status{min-width:155px;border:1px solid var(--line);border-radius:8px;padding:7px 26px 7px 9px;color:var(--ink);background:#fff;font-size:12px;font-weight:650}
-.status[data-v="not_started"]{color:#626d7d;background:#f7f8fa;border-color:#dde2e8}
-.status[data-v="in_progress"]{color:var(--blue);background:#f4f7ff;border-color:#ccd7fb}
-.status[data-v="needs_review"]{color:var(--amber);background:var(--amber-bg);border-color:#eccb8e}
-.status[data-v="understood"],.status[data-v="applied"]{color:var(--green);background:var(--green-bg);border-color:#c7e3d3}
-.status[data-v="skipped"]{color:var(--skipped);background:var(--skipped-bg);border-color:#dde1e6}
-.item-notes{display:grid;grid-template-columns:1fr;flex:0 0 100%;gap:7px;width:100%;margin-top:2px;padding:10px 11px;border:1px solid #e5eaf5;border-left:3px solid #b9c9f5;border-radius:10px;background:#f8faff}
-.notes-heading,.note-row,.note-actions{display:flex;align-items:center;gap:7px}
-.notes-heading{min-height:28px;justify-content:space-between;padding-bottom:2px}
-.notes-count{border-radius:20px;background:#eaf0ff;padding:4px 8px;color:var(--blue);font-size:11px;font-weight:700}
-.note-kind{flex:none;border-radius:20px;background:#f1f3f7;padding:3px 7px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}
-.note-row[data-note-type="text"] .note-kind{background:#edf1fb;color:#50618d}
-.note-row[data-note-type="url"] .note-kind{background:var(--green-bg);color:var(--green)}
-.note-row[data-note-type="obsidian"] .note-kind{background:#f3edfb;color:#7252a1}
-.notes-heading .btn,.note-actions .btn{padding:4px 7px;font-size:11px}
-.notes-heading .notes-add{border-color:#cdd8fb;background:#fff;color:var(--blue)}
-.notes-heading .notes-add:hover{background:#eef2ff}
-.notes-list{display:grid;gap:5px}
-.note-row{min-width:0;justify-content:space-between;padding:7px 8px;border:1px solid #edf0f5;border-radius:8px;background:#fff}
-.note-content{min-width:0;flex:1;overflow-wrap:anywhere;font-size:12px}
-.note-link{color:var(--blue);text-decoration:none}
-.note-link:hover{text-decoration:underline}
-.note-text{min-width:0}
-.note-text summary{cursor:pointer;list-style:none;color:#596477}
-.note-text summary::-webkit-details-marker{display:none}
-.note-text[open] summary{margin-bottom:4px}
-.note-text-body{max-height:180px;overflow:auto;white-space:pre-wrap;color:var(--ink)}
-.note-actions{flex:none}
-.note-delete{color:var(--danger)}
-.note-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfcfe}
-.note-editor[hidden]{display:none}
-.note-editor select,.note-editor input,.note-editor textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 8px;color:var(--ink);background:#fff}
-.note-editor textarea{min-height:94px;resize:vertical}
-.note-editor-meta,.note-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.note-counter,.note-error{font-size:11px}
-.note-counter{color:var(--muted)}
-.note-error{color:var(--danger)}
-.note-editor-actions{justify-content:flex-end}
-.schedule-layout{display:grid;grid-template-columns:minmax(420px,1.15fr) minmax(340px,.85fr);gap:18px;align-items:start}
-.calendar{padding:18px}
-.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.cal-title{font-weight:750}.month{font-size:12px;color:var(--muted);text-transform:capitalize}
-.cal-nav{display:flex;gap:5px}
-.cal-nav button{border:1px solid var(--line);background:#fff;border-radius:7px;width:32px;height:32px;color:#687386}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.dow{font-size:11px;color:#929baa;padding:6px 0}
-.day{height:48px;border:0;border-radius:9px;background:transparent;color:#4d5869;font-size:13px;position:relative}
-.day.other{color:#c1c7d0}.day.today{outline:2px solid #b8c8ff}.day.selected{background:var(--blue);color:#fff}
-.day.has-event:after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--blue)}
-.day.selected.has-event:after{background:#fff}
-.schedule-side{display:grid;gap:14px}
-.schedule-start,.selected-day{padding:16px}
-.box-title,.selected-date{font-weight:750;margin-bottom:8px}
-.box-help{font-size:12px;color:var(--muted);margin-bottom:10px}
-.selected-date{min-height:20px}
-.event-list{display:grid;gap:8px}
-.event{border:0;width:100%;text-align:left;font-size:12px;padding:10px;background:#f6f8fc;border-radius:8px;color:var(--ink)}
-.event:hover{background:#edf2ff}
-.event small{display:block;color:var(--muted);margin-top:3px}
-.schedule-list{margin-top:18px}
-.schedule-row{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;padding:14px 17px;display:flex;gap:13px;align-items:center;text-align:left;color:var(--ink)}
-.schedule-row:first-child{border-radius:var(--radius) var(--radius) 0 0}
-.schedule-row:last-child{border:0;border-radius:0 0 var(--radius) var(--radius)}
-.schedule-row:hover{background:#fafbff}
-.schedule-row{padding:0}
-.schedule-row-content{display:flex;width:100%;gap:13px;align-items:center;padding:14px 17px;border:0;background:transparent;text-align:left;color:var(--ink)}
-.schedule-row-content:hover{background:#fafbff}
-.schedule-row .item-reschedule{flex:none;margin-right:12px}
-.date-pill{min-width:78px;font-size:12px;color:var(--muted)}
-.schedule-title{flex:1}
-.schedule-title strong{display:block;font-weight:650}
-.schedule-title small{display:block;color:var(--muted);margin-top:3px}
-.status-indicator{min-width:132px;text-align:center;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
-.status-indicator[data-v="not_started"]{color:#626d7d;background:#f7f8fa}
-.status-indicator[data-v="in_progress"]{color:var(--blue);background:#eef3ff}
-.status-indicator[data-v="needs_review"]{color:var(--amber);background:var(--amber-bg)}
-.status-indicator[data-v="understood"],.status-indicator[data-v="applied"]{color:var(--green);background:var(--green-bg)}
-.status-indicator[data-v="skipped"]{color:var(--skipped);background:var(--skipped-bg)}
-.history-group{margin-bottom:10px}
-.history-group:last-child{margin-bottom:0}
-.history-date{padding:12px 17px 8px;color:var(--muted);font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
-.history-row{padding:14px 17px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
-.history-mark{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
-.history-text{flex:1}
-.history-text strong{font-weight:650}
-.history-text small{display:block;color:var(--muted);margin-top:3px}
-.history-statuses{display:flex;gap:6px;align-items:center;font-size:11px}
-.history-statuses span{border-radius:20px;padding:5px 8px;background:#f2f4f7;color:#657087}
-.history-statuses b{color:var(--muted)}
-.pause-panel{padding:10px 12px;margin:0 0 14px}
-.pauses-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:transparent;padding:4px 2px;color:var(--ink);font-weight:750;text-align:left}
-.pauses-toggle:after{content:"›";color:#8b95a4;font-size:18px;transition:transform .15s}
-.pauses-toggle[aria-expanded="true"]:after{transform:rotate(90deg)}
-.pause-summary{margin-left:auto;color:var(--muted);font-size:11px;font-weight:600}
-.pauses-details{padding-top:8px;border-top:1px solid var(--line);margin-top:8px}
-.pause-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750}
-.pause-status{color:var(--muted);font-size:12px;font-weight:600}
-.pause-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:12px}
-.pause-form label{display:grid;gap:5px;color:var(--muted);font-size:11px}
-.pause-form .date-input{width:165px}
-.pause-duration{padding-bottom:8px;color:var(--muted);font-size:12px}
-.pause-history{display:grid;gap:7px;margin-top:13px}
-.pause-record{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;background:#f7f8fb;color:#596477;font-size:12px}
-.pause-active{margin-top:12px;padding:11px;border-radius:9px;background:var(--amber-bg);color:#79500f;font-size:12px}
-.pause-active .pause-form{margin-top:8px}
-.restore-help{font-size:11px;color:var(--muted);margin-top:6px}
-.empty{font-size:12px;color:var(--muted);padding:16px}
-.file-input{display:none}
-.plan-drop-overlay{position:fixed;z-index:100;inset:10px;display:none;align-items:center;justify-content:center;border:3px dashed var(--blue);border-radius:18px;background:#eef2ffeb;pointer-events:none}
-.plan-drop-overlay.active{display:flex}
-.plan-drop-message{padding:24px;text-align:center;color:var(--blue);font-size:18px;font-weight:750}
-.plan-drop-message small{display:block;margin-top:8px;color:#657187;font-size:12px;font-weight:500}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202735;color:white;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:0 5px 25px #0002;display:none}
-[hidden]{display:none!important}
-@media(max-width:980px){.app{grid-template-columns:230px minmax(0,1fr)}.sidebar-resizer{display:none}main{padding:26px 22px}.schedule-layout{grid-template-columns:1fr}.schedule-side{grid-row:1}.module-head{grid-template-columns:minmax(0,1fr) minmax(210px,250px);gap:12px}}
-@media(max-width:720px){header{flex-wrap:wrap}.plan-head-top{flex-direction:column}.plan-head-actions{width:100%}.module-head{grid-template-columns:minmax(0,1fr);gap:8px}.module-meta{width:min(250px,100%);justify-self:end}.item{flex-wrap:wrap}.item-schedule{width:100%;margin-left:0}.item-date{text-align:left}.status{margin-left:auto}}
-
-/* Learning route */
-#modules{position:relative}
-.module-head{position:relative;border-radius:var(--radius) var(--radius) 0 0}
-.module:not(.open) .module-head{border-radius:var(--radius)}
-.module-body{position:relative;padding:8px 18px 10px}
-.item.lesson-route-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:10px 12px;padding:7px 0;border:0;align-items:start;cursor:pointer}
-.lesson-card-main{min-width:0;background:#fff;border:1px solid #edf0f5;border-radius:10px;padding:11px 14px}
-.lesson-route-item.current .lesson-card-main{padding:22px 24px;border-color:#b9c8fa;box-shadow:0 8px 22px #4169d813}
-.lesson-route-item.future .lesson-card-main{color:#697386}
-.lesson-route-item.completed .lesson-card-main{background:var(--green-bg);border-color:#c7e3d3}
-.lesson-route-item.future .lesson-card-main{background:#fbfcfd}
-.lesson-number{display:block;margin-bottom:4px;color:#8a94a3;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
-.lesson-card-main .item-title{font-size:14px;font-weight:750}
-.lesson-route-item.current .lesson-card-main .item-title{font-size:18px}
-.lesson-card-desc{margin-top:5px;color:#6f798a;font-size:12px;line-height:1.55;white-space:pre-wrap}
-.lesson-outcome{margin-top:10px;padding-top:10px;border-top:1px solid #edf0f5;font-size:12px;color:#596477}
-.lesson-outcome strong{display:block;margin-bottom:3px;color:#394454;font-size:11px}
-.lesson-card-date{display:block;margin-top:8px;color:#738096;font-size:11px;font-weight:700}
-.lesson-card-actions{position:relative;justify-self:end}
-.lesson-menu-trigger{width:34px;height:34px;border:1px solid transparent;border-radius:8px;background:transparent;color:#758197;font-size:18px;line-height:1}
-.lesson-menu-trigger:hover,.lesson-menu-trigger[aria-expanded="true"]{border-color:var(--line);background:#f7f8fb;color:var(--ink)}
-.lesson-context-menu{position:absolute;z-index:30;right:0;top:38px;width:190px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 10px 28px #1e2b4421}
-.lesson-context-menu>button{width:100%;border:0;border-radius:7px;background:transparent;padding:8px 9px;color:#4d5869;text-align:left;font-size:12px}
-.lesson-context-menu>button:hover{background:#f4f6fa}
-.lesson-menu-editor{display:grid;gap:7px;padding:7px;border-top:1px solid #edf0f5;margin-top:5px}
-.lesson-menu-editor input,.lesson-menu-editor select{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff}
-.lesson-menu-editor-actions{display:flex;justify-content:flex-end;gap:6px}
-.lesson-details{max-width:820px}
-.lesson-details-back{border:0;background:transparent;color:var(--blue);padding:0;margin-bottom:14px;font-weight:700}
-.lesson-details-header,.lesson-details-section{padding:18px 20px}
-.lesson-details-header{border-bottom:1px solid var(--line)}
-.lesson-details-header h1{margin:0 0 10px}
-.lesson-details-meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px}
-.lesson-details-status{min-width:170px}
-.lesson-details-section{border-bottom:1px solid var(--line)}
-.lesson-details-section:last-child{border-bottom:0}
-.lesson-details-section h2{margin:0 0 8px;font-size:13px}
-.lesson-details-section p{margin:0;color:#596477;line-height:1.65;white-space:pre-wrap}
-.lesson-details-section .item-notes{border:0;background:transparent;padding:0}
-
-/* Global schedule timeline */
-.global-timeline{padding:18px 20px 22px}
-.schedule-controls{display:flex;justify-content:flex-end;margin-bottom:14px}
-.schedule-controls .start-date-box{width:190px}
-.course-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;padding:12px 0;border-bottom:1px solid var(--line)}
-.legend-item{display:inline-flex;align-items:center;gap:8px;color:#5e6878;font-size:12px}
-.course-color{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%}
-.timeline-days{position:relative;display:flex;flex-direction:column}
-.timeline-days:before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:#dfe5ef}
-.timeline-day{position:relative;margin-left:26px;padding:14px 0 14px 10px;border-top:1px solid #edf0f5}
-.timeline-day:first-child{border-top:0}
-.timeline-day:before{content:"";position:absolute;left:-26px;top:20px;width:8px;height:8px;border-radius:50%;border:2px solid #fff;background:#abb3bf;box-shadow:0 0 0 1px #d2d7df}
-.timeline-day-header{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:13px;font-weight:750}
-.timeline-day--today{margin-right:-6px;margin-left:20px;padding:14px 16px;border:1px solid #cbd7fb;border-radius:10px;background:#f7f9ff}
-.timeline-day--today:before{left:-20px;background:var(--blue);box-shadow:0 0 0 4px #e7edff}
-.today-label{border-radius:20px;padding:3px 7px;background:var(--blue);color:#fff;font-size:9px;letter-spacing:.06em}
-.timeline-day-lessons{display:grid;gap:7px}
-.timeline-lesson{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #edf0f5;border-radius:8px;background:#fff}
-.timeline-lesson.current{border-color:#bccafa;background:#fafbff}
-.timeline-lesson.completed{color:#778195;background:#fbfcfd}
-.timeline-lesson.future{color:#697386}
-.timeline-lesson .course-color{margin-top:5px}
-.timeline-lesson-content{min-width:0}
-.timeline-lesson-content strong{display:block;font-size:12px}
-.timeline-lesson-content small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
-.empty-day-label{margin:0;color:var(--muted);font-size:12px}
-
-@media(max-width:720px){
-  .module-body{padding-left:18px}
-  .item.lesson-route-item{grid-template-columns:minmax(0,1fr) 34px}
-  .lesson-card-main{padding:12px 13px}
-  .lesson-route-item.current .lesson-card-main{padding:18px}
-  .schedule-controls{justify-content:flex-start}
-  .timeline-day--today{margin-left:20px}
-}
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<a class="skip-link" href="#workspace">Skip to content</a>
 <div class="app">
-<aside>
-  <div class="brand"><div class="logo">A</div>ACHZ · Tracker</div>
-  <div class="sidebar-divider"></div>
-  <section class="today-lessons-section">
-    <div class="sidebar-heading today-heading">
-      <div class="today-heading-copy"><span class="today-heading-title">Today's lessons</span><span class="today-heading-date" id="todayLessonDate"></span></div>
-      <span class="count-badge today-count" id="todayLessonCount" aria-label="0 lessons today">0</span>
-    </div>
-    <div class="today-lessons-list" id="todayLessons"></div>
-  </section>
-  <div class="sidebar-divider"></div>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">A</div><div>ACHZ<small>Learning tracker</small></div></div>
   <nav class="sidebar-nav" aria-label="Main navigation">
-    <button data-view="schedule" type="button"><span class="ico">▦</span>Schedule</button>
-    <button data-view="history" type="button"><span class="ico">↺</span>History</button>
+    <button data-view="today" type="button"><span class="ico" aria-hidden="true">☀</span>Today</button>
+    <button data-view="schedule" type="button"><span class="ico" aria-hidden="true">▦</span>Schedule</button>
+    <button data-view="history" type="button"><span class="ico" aria-hidden="true">↺</span>History</button>
   </nav>
-  <div class="sidebar-spacer"></div>
   <div class="sidebar-divider"></div>
-  <section class="my-plans-section">
-    <div class="sidebar-heading plans-heading"><span>My Plans <span class="count-badge" id="planCount">0</span></span><button class="add-plan-btn" id="addPlanBtn" type="button" title="Choose a plan file, or drop JSON plan files anywhere on this page">＋ Add Plan</button></div>
+  <section class="my-plans-section" aria-label="My plans">
+    <div class="sidebar-heading"><span>MY PLANS <span class="count-badge" id="planCount">0</span></span><button class="add-plan-btn" id="addPlanBtn" type="button">＋ Add</button></div>
     <div class="plan-list" id="planList"></div>
   </section>
-  <div class="aside-foot">Tracking only<br>Drop plan JSON files anywhere to import</div>
+  <div class="aside-foot"><strong>Your learning, at your pace.</strong>Saved in this browser · Works offline</div>
   <div class="sidebar-resizer" id="sidebarResizer" role="separator" aria-label="Resize sidebar" aria-orientation="vertical" tabindex="0"></div>
 </aside>
-<main>
-<section id="plan" class="view active">
-  <header><div><div class="eyebrow">MY LEARNING</div><h1 id="pageTitle">Learning Tracker</h1><div class="subtitle" id="pageSubtitle">No plan loaded</div></div></header>
-  <div class="panel welcome" id="emptyPlanState" hidden>
-    <div class="welcome-icon">A</div><h2>No learning plans yet</h2>
-    <p>Import an ACHZ Learning Plan 1.0 or 1.1 JSON file, or drop plan files anywhere on this page.</p>
-    <div class="welcome-actions"><button class="btn primary" type="button" id="emptyUploadBtn">Import Plan</button></div>
-  </div>
+<main class="workspace" id="workspace" tabindex="-1">
+<section id="today" class="view active" aria-labelledby="todayTitle">
+  <header class="page-header"><div><div class="eyebrow">A LITTLE PROGRESS, EVERY DAY</div><h1 id="todayTitle" tabindex="-1">Today's learning</h1><p class="subtitle" id="todayLessonDate"></p></div><span class="today-count" id="todayLessonCount"></span></header>
+  <div id="todayLessons"></div>
+  <div id="todayContext" class="today-context"></div>
+</section>
+<section id="plan" class="view" aria-labelledby="pageTitle">
+  <header class="page-header"><div><div class="eyebrow">LEARNING PLAN</div><h1 id="pageTitle" tabindex="-1">Your learning plan</h1><p class="subtitle" id="pageSubtitle"></p></div></header>
+  <div class="panel welcome" id="emptyPlanState" hidden><h2>No learning plans yet</h2><p>Generate a plan with your AI assistant, then import the JSON file to begin.</p><div class="welcome-actions"><button class="btn primary" id="emptyUploadBtn" type="button">Import plan</button><button class="btn" data-restore type="button">Restore backup</button></div></div>
   <div id="planContent" hidden>
-    <div class="panel plan-head">
-      <div class="plan-head-top">
-        <div><div class="plan-name" id="goalTitle"></div><div class="plan-desc" id="goalDesc"></div></div>
-        <div class="plan-head-actions">
-          <div class="start-date-box"><label for="startDate">Learning start date</label><input class="date-input" id="startDate" type="date"></div>
-          <div class="backup-actions"><button class="btn small" id="exportBackupBtn" type="button">Export backup</button><button class="btn small" id="restoreBackupBtn" type="button">Restore backup</button></div>
-          <button class="btn small delete-plan-btn" id="deletePlanBtn" type="button">Delete plan</button>
-        </div>
-      </div>
-      <div class="progress-row"><div class="progress"><span id="progressBar"></span></div><div class="progress-label" id="progressText"></div></div>
-    </div>
-    <section class="panel pause-panel" id="pausePanel" hidden>
-      <button class="pauses-toggle" id="pausesToggle" type="button" aria-expanded="false">
-        <span>Learning pauses</span><span class="pause-summary" id="pauseStatus"></span>
-      </button>
-      <div class="pauses-details" id="pausesDetails" hidden>
-        <div class="pause-form" id="pauseForm">
-          <label>Resume learning on<input class="date-input" id="pauseResumeDate" type="date"></label>
-          <span class="pause-duration" id="pauseDuration">Pause starts today</span>
-          <button class="btn small primary" id="pausePlanBtn" type="button">Pause plan</button>
-        </div>
-        <div class="pause-active" id="activePause" hidden></div>
-        <div class="pause-history" id="pauseHistory"></div>
-      </div>
-    </section>
-    <div class="module-controls"><span class="reschedule-help">Moving a lesson shifts it and every lesson after it.</span><button class="btn small" id="expandAll" type="button">Expand All</button><button class="btn small" id="collapseAll" type="button">Collapse All</button></div>
-    <div id="modules"></div>
+    <div class="panel plan-head"><div class="plan-head-top"><div><p class="plan-desc" id="goalDesc"></p><span id="planState" class="plan-state" hidden></span></div><button class="btn primary" id="continuePlanBtn" type="button">Continue learning →</button></div><div class="progress-row"><div class="progress" id="planProgress" role="progressbar" aria-label="Plan completion" aria-valuemin="0" aria-valuemax="100"><span id="progressBar"></span></div><div class="progress-label" id="progressText"></div></div></div>
+    <details class="panel plan-settings" id="planSettings"><summary>Plan settings</summary><div class="settings-body">
+      <div class="settings-grid"><label class="start-date-box" for="startDate">Learning start date<input class="date-input" id="startDate" type="date"><span class="field-error" id="startDateError" role="alert"></span></label><div><h3>Module durations</h3><div id="moduleDurations" class="duration-list"></div></div></div>
+      <section class="pause-panel" id="pausePanel"><button class="pauses-toggle" id="pausesToggle" type="button" aria-expanded="false" aria-controls="pausesDetails"><span>Learning pauses</span><span class="pause-summary" id="pauseStatus"></span></button><div class="pauses-details" id="pausesDetails" hidden>
+        <div class="pause-form" id="pauseForm"><label>Resume learning on<input class="date-input" id="pauseResumeDate" type="date"></label><span class="pause-duration" id="pauseDuration">Pause starts today</span><button class="btn small primary" id="pausePlanBtn" type="button">Pause plan</button></div><p id="pauseError" class="field-error" role="alert"></p><div class="pause-active" id="activePause" hidden></div><div class="pause-history" id="pauseHistory"></div>
+      </div></section>
+      <div class="management-actions"><h3>Backups and plan management</h3><p>Backups include all plans, progress, and notes. Restoring replaces all tracker data.</p><div class="management-buttons"><div class="backup-actions"><button class="btn small" id="exportBackupBtn" type="button">Export backup</button><button class="btn small" id="restoreBackupBtn" type="button">Restore backup</button></div><div class="danger-group"><button class="btn small delete-plan-btn" id="deletePlanBtn" type="button">Delete plan</button></div></div></div>
+    </div></details>
+    <div class="module-controls"><h2>Learning path</h2><button class="btn small" id="expandAll" type="button">Expand all</button><button class="btn small" id="collapseAll" type="button">Collapse all</button></div><div id="modules"></div>
   </div>
 </section>
-<section id="lesson-details" class="view">
-  <button class="lesson-details-back" id="lessonDetailsBack" type="button">← Back to learning map</button>
-  <div id="lessonDetailsContent"></div>
+<section id="lesson-details" class="view"><button class="lesson-details-back" id="lessonDetailsBack" type="button">← Back</button><div id="lessonDetailsContent"></div></section>
+<section id="schedule" class="view" aria-labelledby="scheduleTitle">
+  <header class="page-header"><div><div class="eyebrow">MAKE ROOM TO LEARN</div><h1 id="scheduleTitle" tabindex="-1">Schedule</h1><p class="subtitle">Your learning across plans, one week at a time.</p></div></header>
+  <div class="agenda-toolbar"><button class="btn" id="agendaPrevious" type="button" aria-label="Previous seven days">← Previous</button><button class="btn" id="agendaToday" type="button">Today</button><button class="btn" id="agendaNext" type="button" aria-label="Next seven days">Next →</button><label>Starting from<input class="date-input" id="agendaDate" type="date"></label><label class="plan-filter">Plans<select id="schedulePlanFilter" aria-label="Filter schedule by plan"></select></label></div>
+  <p class="agenda-range" id="agendaRange"></p><div class="panel" id="scheduleList"></div>
 </section>
-<section id="schedule" class="view">
-  <header><div><div class="eyebrow">MY LEARNING</div><h1>Schedule</h1><div class="subtitle">Each lesson stays continuous until the next lesson begins. Moving one shifts all subsequent lessons.</div></div></header>
-  <div class="panel global-timeline">
-    <div class="schedule-controls"><div class="start-date-box"><label for="scheduleStartDate">Learning start date</label><input class="date-input" id="scheduleStartDate" type="date"></div></div>
-    <div class="course-legend" id="courseLegend"></div>
-    <div class="timeline-days" id="scheduleList"></div>
-  </div>
-</section>
-<section id="history" class="view">
-  <header><div><div class="eyebrow">MY LEARNING</div><h1>History</h1><div class="subtitle">Learning status changes</div></div></header>
-  <div class="panel" id="historyList"></div>
-</section>
+<section id="history" class="view" aria-labelledby="historyTitle"><header class="page-header"><div><div class="eyebrow">EVERY STEP COUNTS</div><h1 id="historyTitle" tabindex="-1">Learning history</h1><p class="subtitle">A record of your progress, one plan at a time.</p></div></header><label class="history-filter">Learning plan<select id="historyPlanFilter"></select></label><div class="panel" id="historyList"></div></section>
 </main>
 </div>
-<div class="plan-drop-overlay" id="planDropOverlay" aria-hidden="true" role="status"><div class="plan-drop-message">Drop learning plan JSON files to import<small>ACHZ plan formats 1.0 and 1.1 · Drop anywhere on this page</small></div></div>
+<div class="plan-drop-overlay" id="planDropOverlay" aria-hidden="true" role="status"><div class="plan-drop-message">Drop learning plan JSON files to import<small>ACHZ plan formats 1.0 and 1.1</small></div></div>
 <input class="file-input" id="fileInput" type="file" accept=".json,application/json">
 <input class="file-input" id="backupFileInput" type="file" accept=".json,application/json">
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 const KEY="achz-tracker-v2";
 const labels={not_started:"Not Started",in_progress:"In Progress",needs_review:"Needs Review",understood:"Understood",applied:"Applied",skipped:"Skipped"};
@@ -465,7 +104,77 @@ function load(){
     return {activePlanId,planOrder,plans};
   }catch(e){console.error("Could not load the saved learning tracker data; it was left unchanged.",e);return empty}
 }
-let state=load(),currentMonth=new Date(),selectedDate=null,selectedLessonId=null;
+let state=load(),selectedLessonId=null;
+const ui={view:"today",agendaDate:dateKey(new Date()),schedulePlan:"",historyPlan:state.activePlanId,modules:new Map(),settings:new Map(),drafts:new Map(),finishedOpen:false,route:null};
+const scheduleCache=new Map();
+let toastTimer;
+function saveLocation(){
+  captureNoteDraft();
+  if(!ui.route)return;
+  ui.route={...ui.route,scroll:window.scrollY,focus:document.activeElement?.dataset.focusKey||document.activeElement?.id||null,agendaDate:ui.agendaDate,schedulePlan:ui.schedulePlan,historyPlan:ui.historyPlan};
+  history.replaceState(ui.route,"");
+}
+function navigate(view,options={}){
+  saveLocation();
+  const route={tracker:true,view,planId:options.planId||state.activePlanId,itemId:options.itemId||null,scroll:0,focus:null,agendaDate:ui.agendaDate,schedulePlan:ui.schedulePlan,historyPlan:ui.historyPlan,from:ui.view};
+  history.pushState(route,"");
+  applyRoute(route);
+}
+function applyRoute(route){
+  if(!route?.tracker)return;
+  if(route.planId&&state.plans[route.planId])state.activePlanId=route.planId;
+  ui.view=route.view;selectedLessonId=route.itemId||null;
+  if(ui.view==="lesson-details"&&!activePlan()?.plan.modules.some(m=>m.items.some(i=>i.id===selectedLessonId)))ui.view="today";
+  ui.agendaDate=isDateKey(route.agendaDate)?route.agendaDate:dateKey(new Date());
+  ui.schedulePlan=state.plans[route.schedulePlan]?route.schedulePlan:"";
+  ui.historyPlan=state.plans[route.historyPlan]?route.historyPlan:state.activePlanId;
+  ui.route={...route,view:ui.view};save();renderAll();
+  const target=[...document.querySelectorAll('[data-focus-key], [id]')].find(el=>(el.dataset.focusKey||el.id)===route.focus&&el.closest('.view.active,.sidebar'));
+  (target||document.querySelector('.view.active h1'))?.focus({preventScroll:true});
+  window.scrollTo(0,route.scroll||0);
+}
+window.addEventListener("popstate",event=>{captureNoteDraft();applyRoute(event.state)});
+history.scrollRestoration="manual";
+function captureNoteDraft(){
+  if(ui.view!=="lesson-details")return;
+  const form=document.querySelector('#lessonDetailsContent .note-editor');
+  if(!form||!selectedLessonId)return;
+  const key=JSON.stringify([ui.route?.planId||state.activePlanId,selectedLessonId]);
+  if(form.hidden){ui.drafts.delete(key);return}
+  ui.drafts.set(key,{type:form.querySelector('[data-note-type]').value,text:form.querySelector('[data-note-content]').value,links:[...form.querySelectorAll('[data-note-value]')].map(el=>el.value),editing:form.dataset.editingId||""});
+}
+function restoreNoteDraft(){
+  const draft=ui.drafts.get(JSON.stringify([state.activePlanId,selectedLessonId]));
+  const form=document.querySelector('#lessonDetailsContent .note-editor');
+  if(!draft||!form)return;
+  form.hidden=false;form.querySelector('[data-note-type]').value=draft.type;
+  form.querySelector('[data-note-content]').value=draft.text;
+  form.querySelectorAll('[data-note-value]').forEach((el,i)=>el.value=draft.links[i]||"");
+  if(draft.editing)form.dataset.editingId=draft.editing;
+  form.querySelector('[data-note-type]').onchange();
+}
+function setLessonStatus(planId,itemId,value){
+  const entry=state.plans[planId],lesson=entry?.plan.modules.flatMap(m=>m.items).find(i=>i.id===itemId);
+  if(!lesson||!Object.hasOwn(labels,value))return;
+  const old=entry.statuses[itemId]||"not_started";
+  if(old===value)return;
+  entry.statuses[itemId]=value;
+  entry.history.unshift({at:new Date().toISOString(),title:lesson.title,from:labels[old],to:labels[value]});
+  save();renderPlanList();notify("Lesson progress updated.");
+}
+function openPlanSettings(planId){
+  ui.settings.set(planId,true);navigate("plan",{planId});
+  requestAnimationFrame(()=>document.getElementById("startDate").focus());
+}
+function statusBadge(value){return `<span class="status-indicator" data-v="${esc(value)}">${esc(labels[value]||value)}</span>`}
+function bindOpenLessons(host){
+  host.querySelectorAll('[data-open-lesson]').forEach(button=>button.onclick=()=>navigateToAgendaItem(button.dataset.planId,button.dataset.openLesson));
+  host.querySelectorAll('[data-settings-plan]').forEach(button=>button.onclick=()=>openPlanSettings(button.dataset.settingsPlan));
+  host.querySelectorAll('[data-import]').forEach(button=>button.onclick=openImport);
+  host.querySelectorAll('[data-restore]').forEach(button=>button.onclick=()=>document.getElementById("backupFileInput").click());
+}
+function planOptions(selected,all=false){return (all?'<option value="">All plans</option>':"")+orderedPlanIds().map(id=>`<option value="${esc(id)}" ${id===selected?"selected":""}>${esc(state.plans[id].plan.title)}</option>`).join("")}
+
 let displayedLocalDate=dateKey(new Date());
 let draggedPlanId=null,ignorePlanClickUntil=0;
 function activePlan(){return state.activePlanId?state.plans[state.activePlanId]||null:null}
@@ -481,6 +190,7 @@ function orderedPlanIds(){return normalizePlanOrder(state.plans,state.planOrder)
 function save(){
   state.planOrder=orderedPlanIds();
   if(!state.plans[state.activePlanId])state.activePlanId=state.planOrder[0]||null;
+  scheduleCache.clear();
   localStorage.setItem(KEY,JSON.stringify(state));
 }
 function allItems(){
@@ -567,18 +277,6 @@ function daysBetweenKeys(fromKey,toKey){
   return Math.round((Date.UTC(ty,tm-1,td)-Date.UTC(fy,fm-1,fd))/86400000);
 }
 function fmt(d,opts={day:"numeric",month:"long"}){return d.toLocaleDateString("en-US",opts)}
-function lessonDescription(description){
-  if(!description)return "";
-  const split=description.split(/\n|(?:Результат:|Практика:|Практический результат:)/i)[0].trim();
-  return split.length>180?`${split.slice(0,177).trim()}…`:split;
-}
-function lessonOutcome(description){
-  if(!description)return "";
-  const match=description.match(/(?:Результат|Практика|Практический результат)\s*:\s*(.+)$/is);
-  if(match)return match[1].replace(/\n+/g," ").trim();
-  const result=description.match(/\b(Result|Outcome|Practice)\s*:\s*(.+)$/is);
-  return result?result[2].replace(/\n+/g," ").trim():"";
-}
 function getCurrentLessonId(entry,schedule){
   const active=schedule.items.find(item=>["in_progress","needs_review"].includes(entry.statuses[item.key]));
   if(active)return active.key;
@@ -603,6 +301,7 @@ function moduleDuration(entry,module){
   return entry.plan.format_version==="1.1"?module.estimated_duration_days:module.items.length;
 }
 function buildSchedule(entry){
+  if(scheduleCache.has(entry))return scheduleCache.get(entry);
   const startDate=dateFromKey(entry?.startDate);
   let nextStart=startDate;
   const items=[],modules=[],itemsByDate=new Map();
@@ -679,7 +378,7 @@ function buildSchedule(entry){
       }
     });
   });
-  return {modules,items,itemsByDate};
+  const result={modules,items,itemsByDate};scheduleCache.set(entry,result);return result;
 }
 function getActivePause(entry){
   const today=dateKey(new Date());
@@ -689,6 +388,7 @@ function pauseOverlaps(pauses,startDate,resumeDate,ignore){
   return pauses.some(pause=>pause!==ignore&&startDate<pause.resumeDate&&pause.startDate<resumeDate);
 }
 function renderPauseControls(entry){
+  document.getElementById("pauseError").textContent="";
   const today=dateKey(new Date()),tomorrow=dateKey(addCalendarDays(new Date(),1)),active=getActivePause(entry);
   const form=document.getElementById("pauseForm"),activeHost=document.getElementById("activePause");
   const status=document.getElementById("pauseStatus"),history=document.getElementById("pauseHistory");
@@ -718,8 +418,8 @@ function renderPauseControls(entry){
       <div class="pause-form"><label>Resume date<input class="date-input" id="activeResumeDate" type="date" min="${dateKey(addCalendarDays(dateFromKey(active.startDate),1))}" value="${esc(active.resumeDate)}"></label><button class="btn small" id="updateResumeBtn" type="button">Update resume date</button></div>`;
     document.getElementById("updateResumeBtn").onclick=()=>{
       const input=document.getElementById("activeResumeDate"),resumeDate=input.value;
-      if(!isDateKey(resumeDate)||resumeDate<=active.startDate){notify("Choose a resume date later than the pause start date.");return}
-      if(pauseOverlaps(entry.pauses,active.startDate,resumeDate,active)){notify("That date would overlap another pause.");return}
+      if(!isDateKey(resumeDate)||resumeDate<=active.startDate){document.getElementById("pauseError").textContent="Choose a resume date later than the pause start date.";return}
+      if(pauseOverlaps(entry.pauses,active.startDate,resumeDate,active)){document.getElementById("pauseError").textContent="That date would overlap another pause.";return}
       const days=daysBetweenKeys(active.startDate,resumeDate);
       if(!confirm(`Update the resume date to ${resumeDate}? The schedule will shift by ${days} calendar days.`))return;
       active.resumeDate=resumeDate;save();renderAll();notify("Pause updated; schedule recalculated.");
@@ -744,8 +444,8 @@ function createPause(){
   const current=activePlan();if(!current)return;
   if(getActivePause(current)){notify("This plan is already paused.");return}
   const startDate=dateKey(new Date()),resumeDate=document.getElementById("pauseResumeDate").value;
-  if(!isDateKey(resumeDate)||resumeDate<=startDate){notify("Choose a resume date later than today.");return}
-  if(pauseOverlaps(current.pauses,startDate,resumeDate)){notify("That pause would overlap an existing pause.");return}
+  if(!isDateKey(resumeDate)||resumeDate<=startDate){document.getElementById("pauseError").textContent="Choose a resume date later than today.";return}
+  if(pauseOverlaps(current.pauses,startDate,resumeDate)){document.getElementById("pauseError").textContent="That pause would overlap an existing pause.";return}
   const days=daysBetweenKeys(startDate,resumeDate);
   if(!confirm(`Pause learning starting today and resume on ${resumeDate}? The schedule will shift by ${days} calendar days.`))return;
   current.pauses.push({startDate,resumeDate});
@@ -757,49 +457,55 @@ function scheduledItemsForDate(schedule,d){
   return schedule.itemsByDate.get(dateKey(d))||[];
 }
 function renderTodayLessons(){
-  const host=document.getElementById("todayLessons");
-  const today=new Date();
-  const count=document.getElementById("todayLessonCount");
-  document.getElementById("todayLessonDate").textContent=fmt(today,{weekday:"long",month:"short",day:"numeric"});
-  const showEmpty=(title,copy,icon="·")=>{
-    count.textContent="0";
-    count.setAttribute("aria-label","0 lessons today");
-    host.innerHTML=`<div class="today-empty"><span class="today-empty-icon" aria-hidden="true">${icon}</span><strong class="today-empty-title">${title}</strong><span class="today-empty-copy">${copy}</span></div>`;
-  };
-  const ids=orderedPlanIds();
-  if(!ids.length){showEmpty("No plans yet","Add a learning plan and set its start date to see lessons here.","＋");return}
-  const plansWithDates=ids.filter(id=>state.plans[id].startDate);
-  if(!plansWithDates.length){showEmpty("Start with a date","Set a learning start date in one of your plans to see its lesson here.","◷");return}
-  const lessons=plansWithDates.flatMap(id=>{
-    const entry=state.plans[id];
-    const schedule=buildSchedule(entry);
-    return scheduledItemsForDate(schedule,today).map(item=>({planId:id,planTitle:entry.plan.title,item,status:entry.statuses[item.key]||"not_started"}));
+  const host=document.getElementById("todayLessons"),context=document.getElementById("todayContext"),today=new Date(),ids=orderedPlanIds();
+  document.getElementById("todayLessonDate").textContent=fmt(today,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  const lessons=ids.flatMap(planId=>scheduledItemsForDate(buildSchedule(state.plans[planId]),today).map(item=>({planId,item,status:state.plans[planId].statuses[item.key]||"not_started"})));
+  const finished=lesson=>["understood","applied","skipped"].includes(lesson.status),pending=lessons.filter(l=>!finished(l)),done=lessons.filter(finished);
+  const count=document.getElementById("todayLessonCount");count.textContent=`${pending.length} to explore · ${lessons.length} scheduled`;count.hidden=!ids.length;
+  context.innerHTML="";
+  if(!ids.length){
+    host.innerHTML=`<div class="panel welcome"><div class="welcome-icon">A</div><h2>Your next chapter starts here</h2><p>Create a learning plan with your AI assistant, then import its JSON file. Your progress and notes stay in this browser.</p><div class="welcome-actions"><button class="btn primary" data-import type="button">Import plan</button><button class="btn" data-restore type="button">Restore backup</button></div><p><a href="./README.md#how-to-create-and-use-a-learning-plan" target="_blank" rel="noopener">How to create a learning plan ↗</a></p></div>`;
+    bindOpenLessons(host);return;
+  }
+  const card=({planId,item,status})=>`<article class="panel today-lesson"><span class="today-lesson-plan">${esc(state.plans[planId].plan.title)}</span><h2 class="today-lesson-title">${esc(item.title)}</h2><p class="today-lesson-module">${esc(item.module)}</p><div class="today-lesson-footer">${statusBadge(status)}<button class="btn ${finished({status})?"":"primary"}" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(planId)}" data-focus-key="${esc(JSON.stringify(["today",planId,item.key]))}">Open lesson →</button></div></article>`;
+  host.innerHTML=pending.length?`<div class="section-heading"><div><h2>Focus for today</h2><p>Pick a lesson and take the next step.</p></div></div><div class="today-lessons-list">${pending.map(card).join("")}</div>`:`<div class="panel welcome"><div class="welcome-icon">✓</div><h2>${done.length?"Today's learning is wrapped up":"A little room to explore"}</h2><p>${done.length?"Your scheduled lessons are finished or skipped. You can revisit them below.":"There are no lessons scheduled today. Continue your plan or make room in your schedule."}</p></div>`;
+  if(done.length){
+    host.innerHTML+=`<details class="today-completed" ${ui.finishedOpen?"open":""}><summary>Finished or skipped today · ${done.length}</summary><div class="today-lessons-list">${done.map(card).join("")}</div></details>`;
+    const finished=host.querySelector('.today-completed');finished.ontoggle=()=>ui.finishedOpen=finished.open;
+  }
+  const current=activePlan(),currentId=current?getCurrentLessonId(current,buildSchedule(current)):null;
+  if(!pending.length&&currentId&&!getActivePause(current)&&current.startDate){
+    const lesson=current.plan.modules.flatMap(m=>m.items).find(i=>i.id===currentId);
+    context.innerHTML+=`<div class="panel context-row"><div><h3>Continue ${esc(current.plan.title)}</h3><p>${esc(lesson.title)}</p></div><button class="btn primary" data-open-lesson="${esc(currentId)}" data-plan-id="${esc(state.activePlanId)}" type="button">Continue learning →</button></div>`;
+  }
+  ids.forEach(id=>{
+    const entry=state.plans[id],pause=getActivePause(entry);
+    if(entry.startDate&&!pause)return;
+    context.innerHTML+=`<div class="panel context-row"><div><h3>${esc(entry.plan.title)}</h3><p>${pause?`Paused until ${fmt(dateFromKey(pause.resumeDate),{month:"long",day:"numeric"})}`:"Choose a start date to see this plan in your daily schedule."}</p></div><button class="btn" type="button" data-settings-plan="${esc(id)}">${pause?"Manage pause":"Set start date"}</button></div>`;
   });
-  count.textContent=String(lessons.length);
-  count.setAttribute("aria-label",`${lessons.length} ${lessons.length===1?"lesson":"lessons"} today`);
-  if(!lessons.length){showEmpty("A clear day","No lessons are scheduled today. Your next lesson will appear here automatically.","✓");return}
-  host.innerHTML=lessons.map(lesson=>`<button class="today-lesson" type="button" data-plan-id="${esc(lesson.planId)}" data-item-id="${esc(lesson.item.key)}">
-    <span class="today-lesson-top"><span class="today-lesson-plan">${esc(lesson.planTitle)}</span><span class="today-lesson-arrow" aria-hidden="true">↗</span></span>
-    <span class="today-lesson-title">${esc(lesson.item.title)}</span>
-    <span class="today-lesson-module">${esc(lesson.item.module)}</span>
-    <span class="today-lesson-footer"><span class="today-lesson-status" data-v="${esc(lesson.status)}">${esc(labels[lesson.status])}</span><span class="today-lesson-action">Open lesson</span></span>
-  </button>`).join("");
-  host.querySelectorAll(".today-lesson").forEach(button=>button.onclick=()=>navigateToAgendaItem(button.dataset.planId,button.dataset.itemId));
+  bindOpenLessons(host);bindOpenLessons(context);
 }
 function renderPlanList(){
   const host=document.getElementById("planList"),ids=orderedPlanIds();
   document.getElementById("planCount").textContent=String(ids.length);
   host.innerHTML=ids.length?ids.map(id=>{
     const entry=state.plans[id],p=planProgress(entry),isActive=id===state.activePlanId;
-    return `<button class="plan-entry ${isActive?"selected":""}" type="button" draggable="true" data-plan-id="${esc(id)}" aria-pressed="${isActive}" title="Drag to reorder plans">
-      <span class="plan-drag-handle" aria-hidden="true">⠿</span><span class="plan-entry-name">${esc(entry.plan.title)}</span>
+    return `<div class="plan-entry-group"><button class="plan-entry ${isActive?"selected":""}" type="button" draggable="true" data-plan-id="${esc(id)}" aria-pressed="${isActive}" title="Drag to reorder plans">
+      <span class="plan-entry-name">${esc(entry.plan.title)}</span>
       <span class="plan-progress-row"><span class="mini-progress"><span style="width:${p}%"></span></span><small>${p}%</small></span>
-    </button>`;
+    </button><div class="plan-reorder"><button type="button" data-move-plan="${esc(id)}" data-direction="-1" aria-label="Move ${esc(entry.plan.title)} up" ${ids.indexOf(id)===0?"disabled":""}>↑ Up</button><button type="button" data-move-plan="${esc(id)}" data-direction="1" aria-label="Move ${esc(entry.plan.title)} down" ${ids.indexOf(id)===ids.length-1?"disabled":""}>↓ Down</button></div></div>`;
   }).join(""):'<div class="empty">No plans have been added.</div>';
+  host.querySelectorAll('[data-move-plan]').forEach(button=>button.onclick=()=>{
+    const id=button.dataset.movePlan,direction=Number(button.dataset.direction),order=orderedPlanIds(),index=order.indexOf(id),target=order[index+direction];
+    if(!target)return;
+    reorderPlan(id,target,direction>0);
+    const candidate=[...host.querySelectorAll('[data-move-plan]')].find(el=>el.dataset.movePlan===id&&el.dataset.direction===String(direction)&&!el.disabled)||[...host.querySelectorAll('.plan-entry')].find(el=>el.dataset.planId===id);
+    candidate?.focus();notify("Plan order updated.");
+  });
   host.querySelectorAll(".plan-entry").forEach(button=>{
     button.onclick=()=>{
       if(Date.now()<ignorePlanClickUntil)return;
-      state.activePlanId=button.dataset.planId;selectedDate=null;save();renderAll();showPlanView();
+      navigate("plan",{planId:button.dataset.planId});
     };
     button.ondragstart=event=>{
       draggedPlanId=button.dataset.planId;
@@ -838,7 +544,7 @@ function reorderPlan(movingId,targetId,after){
   const insertAt=order.indexOf(targetId)+(after?1:0);
   order.splice(insertAt,0,movingId);
   state.planOrder=order;
-  ignorePlanClickUntil=Date.now()+350;
+  ignorePlanClickUntil=draggedPlanId?Date.now()+350:0;
   save();renderPlanList();
 }
 function deletePlan(id){
@@ -847,9 +553,19 @@ function deletePlan(id){
   delete state.plans[id];
   state.planOrder=orderedPlanIds().filter(planId=>planId!==id);
   if(state.activePlanId===id)state.activePlanId=state.planOrder[0]||null;
-  selectedDate=null;save();renderAll();notify("Plan deleted.");
+  ui.modules.delete(id);ui.settings.delete(id);
+  save();navigate("today");notify("Plan deleted.");
 }
-function renderAll(){renderPlanList();renderTodayLessons();renderPlan();renderCalendar();renderHistory();renderSchedule()}
+function renderAll(){
+  renderPlanList();
+  document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===ui.view));
+  document.querySelectorAll('.sidebar-nav button').forEach(button=>{const active=button.dataset.view===ui.view;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+  if(ui.view==="today")renderTodayLessons();
+  if(ui.view==="plan")renderPlan();
+  if(ui.view==="schedule")renderSchedule();
+  if(ui.view==="history")renderHistory();
+  if(ui.view==="lesson-details")renderLessonDetails();
+}
 function renderItemNotes(itemId,entry){
   const notes=entry.lessonNotes[itemId]||[];
   return `<div class="item-notes" data-item-id="${esc(itemId)}">
@@ -927,148 +643,40 @@ function bindLessonNotes(entry,onChanged=renderPlan){
 }
 function renderPlan(){
   const current=activePlan(),empty=document.getElementById("emptyPlanState"),content=document.getElementById("planContent");
-  const backups=document.querySelector(".backup-actions"),del=document.getElementById("deletePlanBtn");
-  if(current)del.before(backups);
-  else empty.querySelector(".welcome-actions").append(backups);
-  if(!current){
-    document.getElementById("pageTitle").textContent="Learning Tracker";
-    document.getElementById("pageSubtitle").textContent="No plan loaded";
-    document.getElementById("pausePanel").hidden=true;
-    empty.hidden=false;content.hidden=true;return;
-  }
-  empty.hidden=true;content.hidden=false;
-  const plan=current.plan;
-  document.getElementById("pageTitle").textContent=plan.title||"Learning Plan";
-  document.getElementById("pageSubtitle").textContent=`Learning plan · ${plan.modules.length} module${plan.modules.length===1?"":"s"}`;
-  document.getElementById("goalTitle").textContent=plan.title||"Learning Goal";
-  document.getElementById("goalDesc").textContent=plan.goal||"";
-  document.getElementById("pausePanel").hidden=false;
+  empty.hidden=!!current;content.hidden=!current;
+  if(!current){document.getElementById("pageTitle").textContent="Your learning plans";document.getElementById("pageSubtitle").textContent="Start with a plan, build a habit.";return}
+  const plan=current.plan,schedule=buildSchedule(current),currentId=getCurrentLessonId(current,schedule),pause=getActivePause(current);
+  document.getElementById("pageTitle").textContent=plan.title;
+  document.getElementById("pageSubtitle").textContent=`${plan.modules.length} modules · ${schedule.items.length} lessons`;
+  document.getElementById("goalDesc").textContent=plan.goal;
+  const tag=document.getElementById("planState");tag.hidden=!pause&&!(!current.startDate);tag.textContent=pause?`Paused until ${fmt(dateFromKey(pause.resumeDate))}`:"Set a start date in plan settings";
+  const continueButton=document.getElementById("continuePlanBtn");continueButton.hidden=!currentId;continueButton.textContent=pause?"Review learning →":"Continue learning →";continueButton.onclick=()=>navigateToItem(currentId);
+  const settings=document.getElementById("planSettings");settings.open=ui.settings.get(state.activePlanId)||false;settings.ontoggle=()=>ui.settings.set(state.activePlanId,settings.open);
   document.getElementById("startDate").value=current.startDate||"";
-  document.getElementById("scheduleStartDate").value=current.startDate||"";
-  const openModules=new Set([...document.querySelectorAll(".module.open")].map(el=>Number(el.dataset.moduleIndex)));
-  const schedule=buildSchedule(current);
-  const currentLessonId=getCurrentLessonId(current,schedule);
-  const activePauseRecord=getActivePause(current);
-  if(activePauseRecord){
-    const stateTag=document.createElement("span");
-    stateTag.className="plan-state";
-    stateTag.textContent=`Paused until ${fmt(dateFromKey(activePauseRecord.resumeDate),{month:"short",day:"numeric"})}`;
-    document.getElementById("goalDesc").append(" ",stateTag);
-  }
+  if(!ui.modules.has(state.activePlanId))ui.modules.set(state.activePlanId,new Set([Math.max(0,plan.modules.findIndex(m=>m.items.some(i=>i.id===currentId)))]));
+  const open=ui.modules.get(state.activePlanId);
+  document.getElementById("moduleDurations").innerHTML=plan.modules.map(m=>`<div><label class="duration-control"><span>${esc(m.title)}</span><input type="number" min="1" step="1" value="${moduleDuration(current,m)}" data-module-id="${esc(m.id)}" aria-label="Duration in days for ${esc(m.title)}"><span>days</span></label><span class="field-error" role="alert"></span></div>`).join("");
+  document.querySelectorAll('.duration-control input').forEach(input=>input.onchange=()=>{
+    const module=plan.modules.find(m=>m.id===input.dataset.moduleId),duration=input.valueAsNumber,error=input.closest('div').querySelector('.field-error');
+    if(!Number.isSafeInteger(duration)||duration<1){error.textContent="Enter a positive whole number.";input.setAttribute('aria-invalid','true');return}
+    error.textContent="";input.removeAttribute('aria-invalid');
+    const imported=plan.format_version==="1.1"?module.estimated_duration_days:module.items.length;
+    if(duration===imported)delete current.moduleDurationOverrides[module.id];else current.moduleDurationOverrides[module.id]=duration;
+    save();renderPlan();notify("Module duration updated; schedule recalculated.");
+    [...document.querySelectorAll('.duration-control input')].find(el=>el.dataset.moduleId===module.id)?.focus();
+  });
   document.getElementById("modules").innerHTML=plan.modules.map((m,mi)=>{
-    const progress=moduleProgress(m,current);
-    const moduleRouteState=progress.total&&progress.done===progress.total?"completed":m.items.some(item=>item.id===currentLessonId)?"current":"future";
-    const dates=schedule.modules[mi],dateLabel=dates.start?`${fmt(dates.start,{day:"numeric",month:"short",year:"numeric"})} – ${fmt(dates.end,{day:"numeric",month:"short",year:"numeric"})}`:"Set a learning start date";
-    return `<article class="panel module module-route-${moduleRouteState} ${mi===0||openModules.has(mi)?"open":""}" data-module-index="${mi}">
-      <div class="module-head">
-        <button class="module-toggle" type="button" aria-expanded="${mi===0||openModules.has(mi)}">
-          <span class="chevron">›</span><span class="module-heading-copy"><span class="module-name">${esc(m.title)}</span><span class="module-dates">${dateLabel}</span></span>
-        </button>
-        <div class="module-meta">
-          <span class="module-count">${progress.done} / ${progress.total} complete</span>
-          <span class="module-progress-wrap"><span class="module-progress"><span style="width:${progress.percent}%"></span></span><span class="module-percent">${progress.percent}%</span></span>
-          <label class="duration-control">Estimated duration <input type="number" min="1" step="1" inputmode="numeric" value="${dates.duration}" data-module-id="${esc(m.id)}" aria-label="Estimated duration for ${esc(m.title)}"><span>days</span></label>
-        </div>
-      </div>
-      <div class="module-body">${m.items.map((it,ii)=>{
-        const v=current.statuses[it.id]||"not_started";
-        const scheduled=schedule.items.find(item=>item.key===it.id),scheduledDate=scheduled?.date?dateKey(scheduled.date):"";
-        const completed=["understood","applied","skipped"].includes(v);
-        const routeClass=it.id===currentLessonId?"current":completed?"completed":"future";
-        const description=routeClass==="current"?(it.description||""):lessonDescription(it.description);
-        const outcome=lessonOutcome(it.description);
-        const lessonNumber=String(scheduled?.index+1||ii+1).padStart(2,"0");
-        return `<div class="item lesson-route-item ${routeClass}" data-item-id="${esc(it.id)}">
-          <article class="lesson-card-main" aria-label="${esc(it.title)}">
-            <span class="lesson-number">Lesson ${lessonNumber}</span>
-            <div class="item-title">${esc(it.title)}</div>
-            ${description?`<div class="lesson-card-desc">${esc(description)}</div>`:""}
-            ${routeClass==="current"&&outcome?`<div class="lesson-outcome"><strong>Practical outcome</strong>${esc(outcome)}</div>`:""}
-            <time class="lesson-card-date" datetime="${scheduledDate}">${scheduled?.date?fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"}):"Unscheduled"}</time>
-          </article>
-          <div class="lesson-card-actions">
-            <button class="lesson-menu-trigger" type="button" aria-label="Actions for ${esc(it.title)}" aria-expanded="false">⋮</button>
-            <div class="lesson-context-menu" hidden>
-              <button type="button" data-menu-action="change-date">Change date</button>
-              <div class="lesson-menu-editor" data-editor="date" hidden>
-                <input type="date" value="${scheduledDate}" ${scheduledDate?"":"disabled"} aria-label="New date for ${esc(it.title)}">
-                <div class="lesson-menu-editor-actions"><button class="btn small" type="button" data-menu-cancel>Cancel</button><button class="btn small primary" type="button" data-menu-apply="date" ${scheduledDate?"":"disabled"}>Apply</button></div>
-              </div>
-              <button type="button" data-menu-action="change-progress">Change progress</button>
-              <div class="lesson-menu-editor" data-editor="progress" hidden>
-                <select aria-label="Progress for ${esc(it.title)}">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===v?"selected":""}>${label}</option>`).join("")}</select>
-                <div class="lesson-menu-editor-actions"><button class="btn small" type="button" data-menu-cancel>Cancel</button><button class="btn small primary" type="button" data-menu-apply="progress">Apply</button></div>
-              </div>
-            </div>
-          </div>
-        </div>`;
-      }).join("")}</div>
-    </article>`;
+    const progress=moduleProgress(m,current),dates=schedule.modules[mi];
+    return `<article class="panel module ${open.has(mi)?"open":""}" data-module-index="${mi}"><div class="module-head"><button class="module-toggle" type="button" aria-expanded="${open.has(mi)}" aria-controls="moduleBody${mi}"><span class="chevron" aria-hidden="true">›</span><span><span class="module-name">${esc(m.title)}</span><span class="module-dates">${dates.start?`${fmt(dates.start)} – ${fmt(dates.end)}`:"Not scheduled yet"}</span></span></button><div class="module-meta"><span class="module-count">${progress.done} of ${progress.total} complete</span><span class="module-progress-wrap"><span class="module-progress"><span style="width:${progress.percent}%"></span></span><span class="module-percent">${progress.percent}%</span></span></div></div><div class="module-body" id="moduleBody${mi}">${m.items.map(item=>{
+      const scheduled=schedule.items.find(i=>i.key===item.id),status=current.statuses[item.id]||"not_started";
+      return `<div class="lesson-row ${item.id===currentId?"current":""} ${status==="skipped"?"skipped":""}"><div><div class="lesson-title"><span class="lesson-number">${String(scheduled.index+1).padStart(2,"0")}</span>${esc(item.title)}</div><div class="lesson-row-meta">${statusBadge(status)}<time ${scheduled.date?`datetime="${dateKey(scheduled.date)}"`:""}>${scheduled.date?fmt(scheduled.date):"Unscheduled"}</time></div></div><div class="lesson-row-actions"><button class="btn small" type="button" data-open-lesson="${esc(item.id)}" data-plan-id="${esc(state.activePlanId)}" data-focus-key="${esc(JSON.stringify(["plan",state.activePlanId,item.id]))}" aria-label="Open ${esc(item.title)}">Open lesson →</button></div></div>`;
+    }).join("")}</div></article>`;
   }).join("");
-  document.querySelectorAll(".module-toggle").forEach(b=>b.onclick=()=>{
-    const module=b.closest(".module"),open=module.classList.toggle("open");
-    b.setAttribute("aria-expanded",String(open));
+  document.querySelectorAll('.module-toggle').forEach(button=>button.onclick=()=>{
+    const module=button.closest('.module'),index=Number(module.dataset.moduleIndex),expanded=module.classList.toggle('open');
+    if(expanded)open.add(index);else open.delete(index);button.setAttribute('aria-expanded',String(expanded));
   });
-  document.querySelectorAll(".duration-control input").forEach(input=>input.onchange=()=>{
-    const current=activePlan(),module=current.plan.modules.find(candidate=>candidate.id===input.dataset.moduleId);
-    const duration=input.valueAsNumber,previous=moduleDuration(current,module);
-    if(!Number.isSafeInteger(duration)||duration<1){input.value=String(previous);notify("Duration must be a positive whole number.");return}
-    const importedDuration=current.plan.format_version==="1.1"?module.estimated_duration_days:module.items.length;
-    if(duration===importedDuration)delete current.moduleDurationOverrides[module.id];
-    else current.moduleDurationOverrides[module.id]=duration;
-    save();renderAll();notify("Module duration updated; schedule recalculated.");
-  });
-  document.querySelectorAll(".lesson-card-main").forEach(card=>{
-    card.onclick=()=>navigateToItem(card.closest(".lesson-route-item").dataset.itemId);
-  });
-  document.querySelectorAll(".lesson-card-actions").forEach(actions=>{
-    const item=actions.closest(".lesson-route-item"),menu=actions.querySelector(".lesson-context-menu"),trigger=actions.querySelector(".lesson-menu-trigger");
-    const close=()=>{
-      menu.hidden=true;
-      trigger.setAttribute("aria-expanded","false");
-      menu.querySelectorAll(".lesson-menu-editor").forEach(editor=>editor.hidden=true);
-    };
-    trigger.onclick=event=>{
-      event.stopPropagation();
-      const opening=menu.hidden;
-      document.querySelectorAll(".lesson-context-menu").forEach(other=>{if(other!==menu)other.hidden=true});
-      document.querySelectorAll(".lesson-menu-trigger").forEach(other=>{if(other!==trigger)other.setAttribute("aria-expanded","false")});
-      menu.hidden=!opening;
-      trigger.setAttribute("aria-expanded",String(opening));
-    };
-    actions.querySelectorAll("[data-menu-action]").forEach(button=>button.onclick=event=>{
-      event.stopPropagation();
-      const editor=menu.querySelector(`[data-editor="${button.dataset.menuAction==="change-date"?"date":"progress"}"]`);
-      menu.querySelectorAll(".lesson-menu-editor").forEach(other=>other.hidden=other!==editor);
-      editor.hidden=false;
-    });
-    actions.querySelectorAll("[data-menu-cancel]").forEach(button=>button.onclick=event=>{
-      event.stopPropagation();
-      button.closest(".lesson-menu-editor").hidden=true;
-    });
-    const dateApply=actions.querySelector('[data-menu-apply="date"]');
-    dateApply.onclick=event=>{
-      event.stopPropagation();
-      const value=actions.querySelector('[data-editor="date"] input').value;
-      rescheduleItem(item.dataset.itemId,value);
-      close();
-    };
-    const progressApply=actions.querySelector('[data-menu-apply="progress"]');
-    progressApply.onclick=event=>{
-      event.stopPropagation();
-      const key=item.dataset.itemId,select=actions.querySelector('[data-editor="progress"] select');
-      const cur=activePlan(),old=cur.statuses[key]||"not_started",lesson=allItems().find(x=>x.key===key);
-      cur.statuses[key]=select.value;
-      cur.history.unshift({at:new Date().toISOString(),title:lesson?lesson.title:key,from:labels[old]||old,to:labels[select.value]||select.value});
-      save();renderAll();notify("Lesson progress updated.");
-    };
-  });
-  renderPauseControls(current);
-  renderProgress();
-}
-function showPlanView(){
-  document.querySelectorAll(".sidebar-nav button").forEach(button=>button.classList.remove("active"));
-  document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id==="plan"));
+  bindOpenLessons(document.getElementById('modules'));renderPauseControls(current);renderProgress();
 }
 function moduleProgress(module,entry){
   const total=module.items.length,done=module.items.filter(it=>["understood","applied"].includes(entry.statuses[it.id])).length;
@@ -1078,174 +686,54 @@ function renderProgress(){
   const current=activePlan(),items=allItems();
   if(!current||!items.length){document.getElementById("progressBar").style.width="0%";document.getElementById("progressText").textContent="0% · 0 of 0";return}
   const done=items.filter(x=>["understood","applied"].includes(current.statuses[x.key])).length,p=Math.round(done/items.length*100);
+  document.getElementById("planProgress").setAttribute("aria-valuenow",String(p));
   document.getElementById("progressBar").style.width=p+"%";
   document.getElementById("progressText").textContent=`${p}% · ${done} of ${items.length}`;
 }
-function renderModuleProgress(){
-  const current=activePlan();if(!current)return;
-  document.querySelectorAll(".module").forEach(el=>{
-    const m=current.plan.modules[Number(el.dataset.moduleIndex)],p=moduleProgress(m,current);
-    el.querySelector(".module-count").textContent=`${p.done} / ${p.total} complete`;
-    el.querySelector(".module-progress span").style.width=p.percent+"%";
-    el.querySelector(".module-percent").textContent=p.percent+"%";
-  });
-}
-function renderCalendar(){
-  const calendar=document.getElementById("calendar");
-  if(!calendar)return;
-  const current=activePlan(),startInput=document.getElementById("startDate"),scheduleInput=document.getElementById("scheduleStartDate");
-  const schedule=buildSchedule(current);
-  startInput.value=current?.startDate||"";scheduleInput.value=current?.startDate||"";
-  const y=currentMonth.getFullYear(),m=currentMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7;
-  document.getElementById("monthLabel").textContent=first.toLocaleDateString("en-US",{month:"long",year:"numeric"});
-  const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-  let html=names.map(n=>`<div class="dow">${n}</div>`).join("");
-  const start=new Date(y,m,1-offset),today=new Date();
-  for(let i=0;i<42;i++){
-    const d=new Date(start);d.setDate(start.getDate()+i);const ev=eventsForDate(d,schedule);
-    const cls="day"+(d.getMonth()!==m?" other":"")+(dateKey(d)===dateKey(today)?" today":"")+(selectedDate&&dateKey(d)===selectedDate?" selected":"")+(ev.length?" has-event":"");
-    html+=`<button class="${cls}" type="button" data-date="${dateKey(d)}" title="${ev.map(e=>e.title).join(", ")}">${d.getDate()}</button>`;
-  }
-  document.getElementById("calendar").innerHTML=html;
-  document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{selectedDate=b.dataset.date;renderCalendar()});
-  renderSelectedDay(schedule);
-}
-function eventsForDate(d,schedule){
-  const current=activePlan();if(!current)return[];
-  return scheduledItemsForDate(schedule||buildSchedule(current),d);
-}
-function renderSelectedDay(schedule){
-  const current=activePlan(),d=selectedDate?dateFromKey(selectedDate):null;
-  document.getElementById("selectedDateLabel").textContent=d?fmt(d,{weekday:"long",day:"numeric",month:"long"}):"Lessons";
-  const ev=d?eventsForDate(d,schedule):[];
-  document.getElementById("dayEvents").innerHTML=ev.length?ev.map(e=>`<button class="event" type="button" data-item-id="${esc(e.key)}">${esc(e.title)}<small>${esc(e.module)}</small></button>`).join(""):current?.startDate?(d?'<div class="empty">No lessons are scheduled for this date.</div>':'<div class="empty">Select a date in the calendar.</div>'):'<div class="empty">Set the learning start date.</div>';
-  document.querySelectorAll(".event").forEach(b=>b.onclick=()=>navigateToItem(b.dataset.itemId));
-}
 function renderSchedule(){
-  const host=document.getElementById("scheduleList");
-  const legend=document.getElementById("courseLegend");
-  const ids=orderedPlanIds();
-  if(!ids.length){
-    legend.innerHTML="";
-    host.innerHTML='<div class="empty">Import a learning plan first.</div>';
-    return;
-  }
-  const datedPlans=ids.filter(id=>state.plans[id].startDate);
-  if(!datedPlans.length){
-    legend.innerHTML=ids.map(id=>`<span class="legend-item"><span class="course-color" style="background:${courseColor(id)}"></span>${esc(state.plans[id].plan.title||"Learning Plan")}</span>`).join("");
-    host.innerHTML='<div class="empty">Set a learning start date in at least one plan.</div>';
-    return;
-  }
-  legend.innerHTML=datedPlans.map(id=>`<span class="legend-item"><span class="course-color" style="background:${courseColor(id)}"></span>${esc(state.plans[id].plan.title||"Learning Plan")}</span>`).join("");
-
-  const days=new Map();
-  let rangeStart=null,rangeEnd=null;
-  datedPlans.forEach(id=>{
-    const entry=state.plans[id];
-    buildSchedule(entry).itemsByDate.forEach((items,key)=>{
-      if(!rangeStart||key<rangeStart)rangeStart=key;
-      if(!rangeEnd||key>rangeEnd)rangeEnd=key;
-      if(!days.has(key))days.set(key,[]);
-      items.forEach(item=>days.get(key).push({...item,planId:id,entry}));
-    });
-  });
-  if(!rangeStart||!rangeEnd){host.innerHTML='<div class="empty">No scheduled lessons.</div>';return}
-
-  const todayKey=dateKey(new Date());
-  if(todayKey<rangeStart)rangeStart=todayKey;
-  if(todayKey>rangeEnd)rangeEnd=todayKey;
+  const host=document.getElementById('scheduleList'),ids=orderedPlanIds();
+  if(!state.plans[ui.schedulePlan])ui.schedulePlan="";
+  document.getElementById('schedulePlanFilter').innerHTML=planOptions(ui.schedulePlan,true);
+  document.getElementById('agendaDate').value=ui.agendaDate;
+  const start=dateFromKey(ui.agendaDate),end=addCalendarDays(start,6);
+  document.getElementById('agendaRange').textContent=`${fmt(start,{month:"long",day:"numeric",year:"numeric"})} – ${fmt(end,{month:"long",day:"numeric",year:"numeric"})}`;
+  if(!ids.length){host.innerHTML='<div class="welcome"><h2>Your schedule starts with a plan</h2><p>Import a plan and choose its start date.</p><button class="btn primary" data-import type="button">Import plan</button></div>';bindOpenLessons(host);return}
+  const plans=(ui.schedulePlan?[ui.schedulePlan]:ids).map(id=>({id,entry:state.plans[id],schedule:buildSchedule(state.plans[id])}));
   let html="";
-  for(let date=rangeStart;date<=rangeEnd;){
-    const d=dateFromKey(date),lessons=days.get(date)||[],isToday=date===todayKey;
-    html+=`<section class="timeline-day${isToday?" timeline-day--today":""}${!lessons.length?" timeline-day--empty":""}">
-      <header class="timeline-day-header">${isToday?'<span class="today-label">TODAY</span>':""}<time datetime="${esc(date)}">${fmt(d,{weekday:"short",month:"long",day:"numeric",year:"numeric"})}</time></header>`;
-    if(!lessons.length){
-      html+=`<p class="empty-day-label">No lessons scheduled</p>`;
-    }else{
-      html+=`<div class="timeline-day-lessons">${lessons.map(item=>{
-        const v=item.entry.statuses[item.key]||"not_started";
-        const completed=["understood","applied","skipped"].includes(v);
-        const cls=isToday&&!completed?" current":completed?" completed":" future";
-        return `<article class="timeline-lesson${cls}" data-plan-id="${esc(item.planId)}" data-item-id="${esc(item.key)}">
-          <span class="course-color" style="background:${courseColor(item.planId)}" aria-hidden="true"></span>
-          <div class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(labels[v]||v)} · ${esc(item.module)}</small></div>
-        </article>`;
-      }).join("")}</div>`;
-    }
-    html+="</section>";
-    date=dateKey(addCalendarDays(d,1));
+  for(let offset=0;offset<7;offset++){
+    const date=addCalendarDays(start,offset),key=dateKey(date),today=key===dateKey(new Date());
+    const lessons=plans.flatMap(({id,entry,schedule})=>scheduledItemsForDate(schedule,date).map(item=>({id,entry,item})));
+    html+=`<section class="timeline-day ${today?"timeline-day--today":""}"><h2 class="timeline-day-header"><time datetime="${key}">${fmt(date,{weekday:"short",month:"short",day:"numeric"})}</time>${today?'<span class="today-label">TODAY</span>':""}</h2><div class="timeline-day-lessons">${lessons.length?lessons.map(({id,entry,item})=>`<button class="timeline-lesson" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(id)}" data-focus-key="${esc(JSON.stringify(["schedule",key,id,item.key]))}"><span class="course-color" style="background:${courseColor(id)}" aria-hidden="true"></span><span class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(entry.plan.title)} · ${esc(item.module)}</small></span>${statusBadge(entry.statuses[item.key]||"not_started")}</button>`).join(""):'<p class="empty-day-label">No lessons scheduled</p>'}</div></section>`;
   }
   host.innerHTML=html;
-  host.querySelectorAll(".timeline-lesson").forEach(card=>{
-    card.onclick=()=>{
-      if(card.dataset.planId!==state.activePlanId){
-        state.activePlanId=card.dataset.planId;save();renderAll();
-      }
-      navigateToItem(card.dataset.itemId);
-    };
-  });
+  plans.filter(p=>!p.entry.startDate).forEach(({id,entry})=>host.insertAdjacentHTML('beforeend',`<div class="context-row"><div><h3>${esc(entry.plan.title)}</h3><p>This plan needs a start date.</p></div><button class="btn small" type="button" data-settings-plan="${esc(id)}">Set start date</button></div>`));
+  bindOpenLessons(host);
 }
 function renderLessonDetails(){
-  const current=activePlan();
-  const host=document.getElementById("lessonDetailsContent");
-  if(!current||!selectedLessonId)return;
-  let lesson=null,moduleTitle="",moduleIndex=-1,itemIndex=-1;
-  current.plan.modules.forEach((module,mi)=>{
-    module.items.forEach((item,ii)=>{
-      if(item.id===selectedLessonId){lesson=item;moduleTitle=module.title;moduleIndex=mi;itemIndex=ii}
-    });
-  });
+  const current=activePlan(),host=document.getElementById('lessonDetailsContent');
+  const module=current?.plan.modules.find(m=>m.items.some(i=>i.id===selectedLessonId)),lesson=module?.items.find(i=>i.id===selectedLessonId);
   if(!lesson)return;
-  const schedule=buildSchedule(current),scheduled=schedule.items.find(item=>item.key===selectedLessonId);
-  const scheduledDate=scheduled?.date?dateKey(scheduled.date):"";
-  const status=current.statuses[selectedLessonId]||"not_started";
-  const description=lesson.description||"";
-  const outcome=lessonOutcome(description);
-  document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id==="lesson-details"));
-  document.querySelectorAll(".sidebar-nav button").forEach(button=>button.classList.remove("active"));
-  host.innerHTML=`<main class="lesson-details panel">
-    <header class="lesson-details-header">
-      <h1>${esc(lesson.title)}</h1>
-      <div class="lesson-details-meta">
-        <span>Scheduled date: ${scheduled?.date?esc(fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"})):"Unscheduled"}</span>
-        <select class="lesson-details-status status" data-v="${esc(status)}" aria-label="Lesson progress">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===status?"selected":""}>${label}</option>`).join("")}</select>
-      </div>
-    </header>
-    ${description?`<section class="lesson-details-section"><h2>Description</h2><p>${esc(description)}</p></section>`:""}
-    ${outcome?`<section class="lesson-details-section"><h2>Practical result</h2><p>${esc(outcome)}</p></section>`:""}
-    <section class="lesson-details-section"><h2>Notes</h2>${renderItemNotes(selectedLessonId,current)}</section>
-  </main>`;
-  document.getElementById("lessonDetailsBack").onclick=()=>{
-    selectedLessonId=null;
-    showPlanView();
-    const module=document.querySelector(`.module[data-module-index="${moduleIndex}"]`);
-    if(module)module.classList.add("open");
+  const scheduled=buildSchedule(current).items.find(i=>i.key===selectedLessonId),status=current.statuses[selectedLessonId]||"not_started";
+  host.innerHTML=`<article class="lesson-details panel"><header class="lesson-details-header"><div class="eyebrow">${esc(current.plan.title)} · ${esc(module.title)}</div><h1 tabindex="-1">${esc(lesson.title)}</h1><div class="lesson-details-meta"><span>${scheduled.date?`Scheduled for ${fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"})}`:"Not scheduled yet"}</span><label>Progress <select class="lesson-details-status status" aria-label="Lesson progress">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===status?"selected":""}>${label}</option>`).join("")}</select></label></div></header><section class="lesson-details-section"><h2>What you'll learn</h2><p>${esc(lesson.description||"No description was included in this plan.")}</p></section><section class="lesson-details-section"><h2>Your notes</h2>${renderItemNotes(selectedLessonId,current)}</section><section class="lesson-details-section"><details><summary>Adjust lesson date</summary><div class="lesson-date-editor"><label>New start date<input class="date-input" id="lessonNewDate" type="date" ${scheduled.date?`value="${dateKey(scheduled.date)}"`:"disabled"}></label><button class="btn" id="lessonMoveDate" type="button" ${scheduled.date?"":"disabled"}>Move lesson</button><small>Moving this lesson shifts it and every lesson after it in this plan.</small><span class="field-error" id="lessonDateError" role="alert"></span>${!scheduled.date?`<button class="btn small" data-settings-plan="${esc(state.activePlanId)}" type="button">Set plan start date</button>`:""}</div></details></section></article>`;
+  const back=document.getElementById('lessonDetailsBack'),from=ui.route?.from;
+  back.textContent=`← Back to ${from==="schedule"?"schedule":from==="today"?"today's learning":"learning plan"}`;
+  back.onclick=()=>history.back();
+  host.querySelector('.lesson-details-status').onchange=event=>setLessonStatus(state.activePlanId,selectedLessonId,event.target.value);
+  document.getElementById('lessonMoveDate').onclick=()=>{
+    const input=document.getElementById('lessonNewDate');
+    if(!isDateKey(input.value)){document.getElementById('lessonDateError').textContent="Choose a valid date.";return}
+    captureNoteDraft();rescheduleItem(selectedLessonId,input.value);
   };
-  host.querySelector(".lesson-details-status").onchange=event=>{
-    const select=event.target,old=current.statuses[selectedLessonId]||"not_started";
-    current.statuses[selectedLessonId]=select.value;
-    select.dataset.v=select.value;
-    current.history.unshift({at:new Date().toISOString(),title:lesson.title,from:labels[old]||old,to:labels[select.value]||select.value});
-    save();renderAll();renderLessonDetails();notify("Lesson progress updated.");
-  };
-  bindLessonNotes(current,renderLessonDetails);
+  bindLessonNotes(current,()=>{ui.drafts.delete(JSON.stringify([state.activePlanId,selectedLessonId]));renderLessonDetails();host.querySelector('[data-note-action="add"]').focus()});
+  bindOpenLessons(host);restoreNoteDraft();
 }
-function navigateToItem(itemId){
-  selectedLessonId=itemId;
-  renderLessonDetails();
-}
-function navigateToAgendaItem(planId,itemId){
-  if(!state.plans[planId])return;
-  if(state.activePlanId!==planId){
-    state.activePlanId=planId;
-    selectedDate=null;
-    save();
-    renderAll();
-  }
-  navigateToItem(itemId);
-}
+function navigateToItem(itemId){navigate("lesson-details",{itemId})}
+function navigateToAgendaItem(planId,itemId){if(state.plans[planId])navigate("lesson-details",{planId,itemId})}
 function renderHistory(){
-  const host=document.getElementById("historyList"),current=activePlan();
+  const host=document.getElementById("historyList");
+  if(!state.plans[ui.historyPlan])ui.historyPlan=state.activePlanId;
+  const current=state.plans[ui.historyPlan];
+  const filter=document.getElementById('historyPlanFilter');filter.innerHTML=planOptions(ui.historyPlan);filter.disabled=!orderedPlanIds().length;
   if(!current?.history.length){host.innerHTML=current?'<div class="empty">History is empty. Status changes will appear here.</div>':'<div class="empty">History will appear after learning begins.</div>';return}
   const today=new Date(),todayKey=dateKey(today),yesterday=new Date(today);yesterday.setDate(today.getDate()-1);const yesterdayKey=dateKey(yesterday);
   const groups=new Map();
@@ -1257,7 +745,10 @@ function renderHistory(){
   });
   host.innerHTML=[...groups.entries()].map(([label,items])=>`<div class="history-group"><div class="history-date">${esc(label)}</div>${items.map(h=>`<div class="history-row"><span class="history-mark"></span><div class="history-text"><strong>${esc(h.title)}</strong><small>${new Date(h.at).toLocaleString("en-US",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}</small></div><div class="history-statuses"><span>${esc(h.from)}</span><b>→</b><span>${esc(h.to)}</span></div></div>`).join("")}</div>`).join("");
 }
-function notify(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2600)}
+function notify(message){
+  const host=document.getElementById('toast');clearTimeout(toastTimer);host.textContent=message;
+  toastTimer=setTimeout(()=>host.textContent="",4500);
+}
 function parsePlanJSON(text){
   const data=JSON.parse(text);
   const nonBlank=v=>typeof v==="string"&&v.trim().length>0;
@@ -1340,21 +831,27 @@ async function restoreBackup(file){
   const value=JSON.parse(await file.text()),restored=validateBackup(value);
   const count=Object.keys(restored.plans).length;
   if(!confirm(`Restore this backup with ${count} plan${count===1?"":"s"}? This will replace all current tracker data.`))return;
-  state=restored;selectedDate=null;save();renderAll();showPlanView();notify("Tracker backup restored.");
+  state=restored;ui.modules.clear();ui.settings.clear();ui.drafts.clear();ui.finishedOpen=false;save();navigate("today");notify("Tracker backup restored.");
 }
-document.querySelectorAll(".sidebar-nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".sidebar-nav button").forEach(x=>x.classList.toggle("active",x===b));
-  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view));
-  if(b.dataset.view==="schedule"){renderSchedule();renderCalendar()}
-  if(b.dataset.view==="history")renderHistory();
+document.querySelectorAll('.sidebar-nav button').forEach(button=>button.onclick=()=>{
+  if(button.dataset.view==="history")ui.historyPlan=state.activePlanId;
+  navigate(button.dataset.view);
 });
+document.querySelectorAll('[data-restore]').forEach(button=>button.onclick=()=>document.getElementById('backupFileInput').click());
+function changeAgenda(date){if(!isDateKey(date))return;ui.agendaDate=date;renderSchedule();saveLocation()}
+document.getElementById('agendaPrevious').onclick=()=>changeAgenda(dateKey(addCalendarDays(dateFromKey(ui.agendaDate),-7)));
+document.getElementById('agendaNext').onclick=()=>changeAgenda(dateKey(addCalendarDays(dateFromKey(ui.agendaDate),7)));
+document.getElementById('agendaToday').onclick=()=>changeAgenda(dateKey(new Date()));
+document.getElementById('agendaDate').onchange=event=>{if(isDateKey(event.target.value))changeAgenda(event.target.value);else event.target.value=ui.agendaDate};
+document.getElementById('schedulePlanFilter').onchange=event=>{ui.schedulePlan=event.target.value;renderSchedule();saveLocation()};
+document.getElementById('historyPlanFilter').onchange=event=>{ui.historyPlan=event.target.value;renderHistory();saveLocation()};
 function openImport(){document.getElementById("fileInput").click()}
 function addImportedPlan(parsed){
   let id;
   do{id=globalThis.crypto?.randomUUID?globalThis.crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`}while(state.plans[id]);
   state.planOrder=orderedPlanIds();
   state.plans[id]={plan:parsed,startDate:"",statuses:{},history:[],moduleDurationOverrides:{},scheduleChanges:[],pauses:[],lessonNotes:Object.create(null)};
-  state.planOrder.push(id);state.activePlanId=id;selectedDate=null;
+  state.planOrder.push(id);state.activePlanId=id;
 }
 async function importDroppedPlans(files){
   const parsedPlans=[];
@@ -1369,7 +866,7 @@ async function importDroppedPlans(files){
   }
   if(!parsedPlans.length)return;
   parsedPlans.forEach(addImportedPlan);
-  save();renderAll();
+  save();openPlanSettings(state.activePlanId);
   notify(parsedPlans.length===1?"Plan imported.":`${parsedPlans.length} plans imported.`);
 }
 function isFileDrag(event){
@@ -1412,18 +909,24 @@ document.getElementById("fileInput").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
     addImportedPlan(parsePlanJSON(await f.text()));
-    save();renderAll();notify("Plan imported.");
+    save();openPlanSettings(state.activePlanId);notify("Plan imported. Choose a start date to begin.");
   }catch(err){alert("Import error: "+err.message)}
   e.target.value="";
 };
 function setStartDate(value){
   const current=activePlan();if(!current)return;
-  current.startDate=value;selectedDate=null;save();renderAll();notify("Schedule recalculated from the start date.");
+  if(value&&!isDateKey(value)){document.getElementById('startDateError').textContent="Choose a valid start date.";return}
+  document.getElementById('startDateError').textContent="";
+  current.startDate=value;save();renderAll();notify("Schedule recalculated from the start date.");
 }
 document.getElementById("startDate").onchange=e=>setStartDate(e.target.value);
-document.getElementById("scheduleStartDate").onchange=e=>setStartDate(e.target.value);
-document.getElementById("expandAll").onclick=()=>document.querySelectorAll(".module").forEach(m=>m.classList.add("open"));
-document.getElementById("collapseAll").onclick=()=>document.querySelectorAll(".module").forEach(m=>m.classList.remove("open"));
+
+function setAllModules(expanded){
+  const open=ui.modules.get(state.activePlanId);if(!open)return;
+  document.querySelectorAll('.module').forEach(module=>{const index=Number(module.dataset.moduleIndex);if(expanded)open.add(index);else open.delete(index);module.classList.toggle('open',expanded);module.querySelector('.module-toggle').setAttribute('aria-expanded',String(expanded))});
+}
+document.getElementById('expandAll').onclick=()=>setAllModules(true);
+document.getElementById('collapseAll').onclick=()=>setAllModules(false);
 const SIDEBAR_WIDTH_KEY="achz-sidebar-width";
 const app=document.querySelector(".app");
 const sidebarResizer=document.getElementById("sidebarResizer");
@@ -1480,22 +983,11 @@ function refreshLocalDate(){
   const nextDate=dateKey(new Date());
   if(nextDate===displayedLocalDate)return;
   displayedLocalDate=nextDate;
-  renderPlan();
-  renderTodayLessons();
-  renderCalendar();
+  ui.finishedOpen=false;
+  captureNoteDraft();renderAll();
 }
 window.addEventListener("focus",refreshLocalDate);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalDate()});
-document.addEventListener("click",event=>{
-  if(event.target.closest(".lesson-card-actions"))return;
-  document.querySelectorAll(".lesson-context-menu").forEach(menu=>menu.hidden=true);
-  document.querySelectorAll(".lesson-menu-trigger").forEach(trigger=>trigger.setAttribute("aria-expanded","false"));
-});
-document.addEventListener("keydown",event=>{
-  if(event.key!=="Escape")return;
-  document.querySelectorAll(".lesson-context-menu").forEach(menu=>menu.hidden=true);
-  document.querySelectorAll(".lesson-menu-trigger").forEach(trigger=>trigger.setAttribute("aria-expanded","false"));
-});
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         const serviceWorkerUrl = new URL("./service-worker.js", document.baseURI);
@@ -1505,6 +997,8 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+ui.route={tracker:true,view:"today",planId:state.activePlanId,agendaDate:ui.agendaDate,historyPlan:ui.historyPlan,scroll:0};
+history.replaceState(ui.route,"");
 renderAll();
 </script>
 </body>

@@ -43,11 +43,12 @@ You can then track learning-item statuses, manage the schedule, add notes, and r
 ## Features
 
 - **Multiple learning plans** — import and manage independent learning plans.
+- **Today workspace** — open today's lessons across all plans, continue learning, and see plans that need a start date or are paused.
 - **Progress tracking** — track the status of individual learning activities.
 - **Automatic scheduling** — calculate lesson dates based on module durations and a selected start date.
 - **Schedule management** — reschedule a lesson and automatically shift subsequent lessons.
 - **Learning pauses** — pause a plan and recalculate its schedule when learning resumes.
-- **Calendar** — view scheduled lessons and navigate between dates.
+- **Seven-day agenda** — browse dates and filter scheduled lessons by plan.
 - **Learning history** — keep a record of progress status changes.
 - **Lesson notes** — attach text notes, web links, and Obsidian references to learning activities.
 - **Backup and restore** — export and restore the complete tracker state.
@@ -65,6 +66,30 @@ You can then track learning-item statuses, manage the schedule, add notes, and r
 - JSON-based learning plan format
 
 No build step, package manager, backend, or external runtime dependencies are required.
+
+## Desktop workspace
+
+The application opens on **Today**. Use the sidebar to switch to Schedule, History, or a specific plan. Lesson views return to the screen you opened them from, including its schedule filters and scroll position. Browser Back and Forward work within the application.
+
+In a plan, expand **Plan settings** to change its start date, module durations, or learning pauses. Export backup, Restore backup, and Delete plan are grouped there. A backup includes every plan. Restore is also available on the empty Today screen.
+
+Lesson notes support text, web links, and Obsidian links. Unsaved note input stays available while navigating within the current session, including when you change lesson status. Save the note before reloading or closing the page.
+
+The layout targets desktop screens from 1024px wide. Keyboard controls include explicit plan reordering buttons, and the layout adapts to desktop zoom.
+
+## Browser checks
+
+The regression suite uses synthetic data in isolated Chromium contexts. It covers navigation, lesson statuses and notes, scheduling, backup restoration, desktop layout, and offline loading.
+
+With Python Playwright and its Chromium browser installed, run the suite from the repository directory.
+
+```powershell
+python -m pip install playwright
+python -m playwright install chromium
+python tests/test_ui.py
+```
+
+Test screenshots are written to `_my_task/redesign/`, which is excluded from Git. These test tools are development dependencies. The application still runs without a build step.
 
 ## Architecture
 

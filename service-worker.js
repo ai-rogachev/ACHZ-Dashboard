@@ -1,9 +1,10 @@
-const CACHE_NAME = "ACHZ-tracker-v2";
+const CACHE_NAME = "ACHZ-tracker-v3";
 const CACHE_PREFIX = "ACHZ-tracker-";
 const APP_BASE_URL = new URL("./", self.registration.scope);
 const INDEX_URL = new URL("index.html", APP_BASE_URL);
 const PRECACHE_URLS = [
   INDEX_URL,
+  new URL("styles.css", APP_BASE_URL),
   new URL("manifest.json", APP_BASE_URL),
   new URL("icons/icon-192.png", APP_BASE_URL),
   new URL("icons/icon-512.png", APP_BASE_URL)

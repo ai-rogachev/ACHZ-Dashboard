@@ -21,15 +21,15 @@
   </nav>
   <div class="sidebar-divider"></div>
   <section class="my-plans-section" aria-label="My plans">
-    <div class="sidebar-heading"><span>MY PLANS <span class="count-badge" id="planCount">0</span></span><button class="add-plan-btn" id="addPlanBtn" type="button">＋ Add</button></div>
-    <div class="plan-list" id="planList"></div>
+    <div class="sidebar-heading"><span>MY PLANS <span class="count-badge" id="planCount">0</span></span><button class="add-plan-btn" id="addPlanBtn" type="button">Import plan</button></div>
+    <button class="organize-plans" id="organizePlans" type="button" aria-expanded="false" aria-controls="planList">Organize plans</button><div class="plan-list" id="planList"></div>
   </section>
-  <div class="aside-foot"><strong>Your learning, at your pace.</strong>Saved in this browser · Works offline</div>
+  <div class="aside-foot"><strong>Saved only in this browser</strong>Available offline</div>
   <div class="sidebar-resizer" id="sidebarResizer" role="separator" aria-label="Resize sidebar" aria-orientation="vertical" tabindex="0"></div>
 </aside>
 <main class="workspace" id="workspace" tabindex="-1">
 <section id="today" class="view active" aria-labelledby="todayTitle">
-  <header class="page-header"><div><div class="eyebrow">A LITTLE PROGRESS, EVERY DAY</div><h1 id="todayTitle" tabindex="-1">Today's learning</h1><p class="subtitle" id="todayLessonDate"></p></div><span class="today-count" id="todayLessonCount"></span></header>
+  <header class="page-header"><div><h1 id="todayTitle" tabindex="-1">Today's learning</h1><p class="subtitle" id="todayLessonDate"></p></div><span class="today-count" id="todayLessonCount"></span></header>
   <div id="todayLessons"></div>
   <div id="todayContext" class="today-context"></div>
 </section>
@@ -40,21 +40,21 @@
     <div class="panel plan-head"><div class="plan-head-top"><div><p class="plan-desc" id="goalDesc"></p><span id="planState" class="plan-state" hidden></span></div><button class="btn primary" id="continuePlanBtn" type="button">Continue learning →</button></div><div class="progress-row"><div class="progress" id="planProgress" role="progressbar" aria-label="Plan completion" aria-valuemin="0" aria-valuemax="100"><span id="progressBar"></span></div><div class="progress-label" id="progressText"></div></div></div>
     <details class="panel plan-settings" id="planSettings"><summary>Plan settings</summary><div class="settings-body">
       <div class="settings-grid"><label class="start-date-box" for="startDate">Learning start date<input class="date-input" id="startDate" type="date"><span class="field-error" id="startDateError" role="alert"></span></label><div><h3>Module durations</h3><div id="moduleDurations" class="duration-list"></div></div></div>
-      <section class="pause-panel" id="pausePanel"><button class="pauses-toggle" id="pausesToggle" type="button" aria-expanded="false" aria-controls="pausesDetails"><span>Learning pauses</span><span class="pause-summary" id="pauseStatus"></span></button><div class="pauses-details" id="pausesDetails" hidden>
-        <div class="pause-form" id="pauseForm"><label>Resume learning on<input class="date-input" id="pauseResumeDate" type="date"></label><span class="pause-duration" id="pauseDuration">Pause starts today</span><button class="btn small primary" id="pausePlanBtn" type="button">Pause plan</button></div><p id="pauseError" class="field-error" role="alert"></p><div class="pause-active" id="activePause" hidden></div><div class="pause-history" id="pauseHistory"></div>
+      <section class="pause-panel" id="pausePanel"><button class="pauses-toggle" id="pausesToggle" type="button" aria-expanded="false" aria-controls="pausesDetails"><span><span class="pause-chevron" aria-hidden="true">›</span> Learning pauses</span><span class="pause-summary" id="pauseStatus"></span></button><div class="pauses-details" id="pausesDetails" hidden>
+        <div class="pause-form" id="pauseForm"><p class="pause-help">The pause starts today. Choose when learning resumes.</p><label>Resume learning on<input class="date-input" id="pauseResumeDate" type="date"></label><span class="pause-duration" id="pauseDuration">Pause starts today</span><button class="btn small primary" id="pausePlanBtn" type="button">Pause plan</button></div><p id="pauseError" class="field-error" role="alert"></p><div class="pause-active" id="activePause" hidden></div><div class="pause-history" id="pauseHistory"></div>
       </div></section>
-      <div class="management-actions"><h3>Backups and plan management</h3><p>Backups include all plans, progress, and notes. Restoring replaces all tracker data.</p><div class="management-buttons"><div class="backup-actions"><button class="btn small" id="exportBackupBtn" type="button">Export backup</button><button class="btn small" id="restoreBackupBtn" type="button">Restore backup</button></div><div class="danger-group"><button class="btn small delete-plan-btn" id="deletePlanBtn" type="button">Delete plan</button></div></div></div>
+      <div class="management-actions"><h3>Backups and plan management</h3><p>Backups include all plans, progress, and notes. Restoring replaces all tracker data.</p><div class="management-buttons"><div class="backup-actions"><button class="btn small" id="exportBackupBtn" type="button">Backup all plans</button><button class="btn small" id="restoreBackupBtn" type="button">Restore all plans</button></div><div class="danger-group"><button class="btn small delete-plan-btn" id="deletePlanBtn" type="button">Delete plan</button></div></div></div>
     </div></details>
-    <div class="module-controls"><h2>Learning path</h2><button class="btn small" id="expandAll" type="button">Expand all</button><button class="btn small" id="collapseAll" type="button">Collapse all</button></div><div id="modules"></div>
+    <div class="module-controls"><h2>Learning path</h2><button class="btn small" id="expandAll" type="button">Expand modules</button><button class="btn small" id="collapseAll" type="button">Collapse modules</button></div><div id="modules"></div>
   </div>
 </section>
 <section id="lesson-details" class="view"><button class="lesson-details-back" id="lessonDetailsBack" type="button">← Back</button><div id="lessonDetailsContent"></div></section>
 <section id="schedule" class="view" aria-labelledby="scheduleTitle">
-  <header class="page-header"><div><div class="eyebrow">MAKE ROOM TO LEARN</div><h1 id="scheduleTitle" tabindex="-1">Schedule</h1><p class="subtitle">Your learning across plans, one week at a time.</p></div></header>
-  <div class="agenda-toolbar"><button class="btn" id="agendaPrevious" type="button" aria-label="Previous seven days">← Previous</button><button class="btn" id="agendaToday" type="button">Today</button><button class="btn" id="agendaNext" type="button" aria-label="Next seven days">Next →</button><label>Starting from<input class="date-input" id="agendaDate" type="date"></label><label class="plan-filter">Plans<select id="schedulePlanFilter" aria-label="Filter schedule by plan"></select></label></div>
+  <header class="page-header"><div><h1 id="scheduleTitle" tabindex="-1">Schedule</h1><p class="subtitle">Seven days at a time. Lessons appear on each day reserved for them.</p></div></header>
+  <div class="agenda-toolbar"><button class="btn" id="agendaPrevious" type="button" aria-label="Previous 7 days">← Previous 7 days</button><button class="btn" id="agendaToday" type="button">Today</button><button class="btn" id="agendaNext" type="button" aria-label="Next 7 days">Next 7 days →</button><label>Starting from<input class="date-input" id="agendaDate" type="date"></label><label class="plan-filter">Plans<select id="schedulePlanFilter" aria-label="Filter schedule by plan"></select></label></div>
   <p class="agenda-range" id="agendaRange"></p><div class="panel" id="scheduleList"></div>
 </section>
-<section id="history" class="view" aria-labelledby="historyTitle"><header class="page-header"><div><div class="eyebrow">EVERY STEP COUNTS</div><h1 id="historyTitle" tabindex="-1">Learning history</h1><p class="subtitle">A record of your progress, one plan at a time.</p></div></header><label class="history-filter">Learning plan<select id="historyPlanFilter"></select></label><div class="panel" id="historyList"></div></section>
+<section id="history" class="view" aria-labelledby="historyTitle"><header class="page-header"><div><h1 id="historyTitle" tabindex="-1">Learning history</h1><p class="subtitle">A record of your progress, one plan at a time.</p></div></header><label class="history-filter">Learning plan<select id="historyPlanFilter"></select></label><div class="panel" id="historyList"></div></section>
 </main>
 </div>
 <div class="plan-drop-overlay" id="planDropOverlay" aria-hidden="true" role="status"><div class="plan-drop-message">Drop learning plan JSON files to import<small>ACHZ plan formats 1.0 and 1.1</small></div></div>
@@ -63,9 +63,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 const KEY="achz-tracker-v2";
-const labels={not_started:"Not Started",in_progress:"In Progress",needs_review:"Needs Review",understood:"Understood",applied:"Applied",skipped:"Skipped"};
+const labels={not_started:"Not started",in_progress:"In progress",needs_review:"Needs review",understood:"Understood",applied:"Applied",skipped:"Skipped"};
 const NOTE_MAX_LENGTH=10000;
-const noteTypes={text:"Text note",url:"External URL",obsidian:"Obsidian link"};
+const noteTypes={text:"Text note",url:"Web link",obsidian:"Obsidian link"};
 function load(){
   const empty={activePlanId:null,planOrder:[],plans:{}};
   const initialize=()=>{localStorage.setItem(KEY,JSON.stringify(empty));return empty};
@@ -105,7 +105,7 @@ function load(){
   }catch(e){console.error("Could not load the saved learning tracker data; it was left unchanged.",e);return empty}
 }
 let state=load(),selectedLessonId=null;
-const ui={view:"today",agendaDate:dateKey(new Date()),schedulePlan:"",historyPlan:state.activePlanId,modules:new Map(),settings:new Map(),drafts:new Map(),finishedOpen:false,route:null};
+const ui={view:"today",agendaDate:dateKey(new Date()),schedulePlan:"",historyPlan:state.activePlanId,modules:new Map(),settings:new Map(),drafts:new Map(),finishedOpen:false,organizing:false,route:null};
 const scheduleCache=new Map();
 let toastTimer;
 function saveLocation(){
@@ -401,7 +401,7 @@ function renderPauseControls(entry){
   };
   form.hidden=!!active;
   activeHost.hidden=!active;
-  status.textContent=active?"Currently paused":"Pause begins today";
+  status.textContent=active?"Currently paused":"Not paused";
   resumeInput.min=tomorrow;
   resumeInput.onchange=()=>{
     const resumeDate=resumeInput.value;
@@ -432,13 +432,13 @@ function rescheduleItem(itemId,targetDate){
   const current=activePlan();
   if(!current)return;
   const schedule=buildSchedule(current),itemIndex=schedule.items.findIndex(item=>item.key===itemId),item=schedule.items[itemIndex];
-  if(!item||!item.date||!isDateKey(targetDate)){notify("Choose a valid date for this scheduled item.");return}
+  if(!item||!item.date||!isDateKey(targetDate)){notify("Choose a valid date for this lesson.");return}
   const oldDate=dateKey(item.date),shift=daysBetweenKeys(oldDate,targetDate);
-  if(!confirm(`Move "${item.title}" from ${oldDate} to ${targetDate}? This shifts this item and every subsequent item by ${shift>=0?"+":""}${shift} calendar days.`))return;
+  if(!confirm(`Move "${item.title}" from ${oldDate} to ${targetDate}? This shifts this lesson and every later lesson by ${shift>=0?"+":""}${shift} calendar days.`))return;
   const existing=current.scheduleChanges.find(change=>change.itemId===itemId);
   if(existing)existing.targetDate=targetDate;
   else current.scheduleChanges.push({itemId,targetDate});
-  save();renderAll();notify("Item rescheduled; later lessons shifted.");
+  save();renderAll();notify("Lesson rescheduled; later lessons shifted.");
 }
 function createPause(){
   const current=activePlan();if(!current)return;
@@ -461,14 +461,14 @@ function renderTodayLessons(){
   document.getElementById("todayLessonDate").textContent=fmt(today,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   const lessons=ids.flatMap(planId=>scheduledItemsForDate(buildSchedule(state.plans[planId]),today).map(item=>({planId,item,status:state.plans[planId].statuses[item.key]||"not_started"})));
   const finished=lesson=>["understood","applied","skipped"].includes(lesson.status),pending=lessons.filter(l=>!finished(l)),done=lessons.filter(finished);
-  const count=document.getElementById("todayLessonCount");count.textContent=`${pending.length} to explore · ${lessons.length} scheduled`;count.hidden=!ids.length;
+  const count=document.getElementById("todayLessonCount");count.textContent=`${pending.length} remaining · ${lessons.length} scheduled today`;count.hidden=!ids.length;
   context.innerHTML="";
   if(!ids.length){
-    host.innerHTML=`<div class="panel welcome"><div class="welcome-icon">A</div><h2>Your next chapter starts here</h2><p>Create a learning plan with your AI assistant, then import its JSON file. Your progress and notes stay in this browser.</p><div class="welcome-actions"><button class="btn primary" data-import type="button">Import plan</button><button class="btn" data-restore type="button">Restore backup</button></div><p><a href="./README.md#how-to-create-and-use-a-learning-plan" target="_blank" rel="noopener">How to create a learning plan ↗</a></p></div>`;
+    host.innerHTML=`<div class="panel welcome"><div class="welcome-icon">A</div><h2>Add your first learning plan</h2><p>Create a learning plan with your AI assistant, then import its JSON file. Your progress and notes stay in this browser.</p><div class="welcome-actions"><button class="btn primary" data-import type="button">Import plan</button><button class="btn" data-restore type="button">Restore backup</button></div><p><a href="./README.md#how-to-create-and-use-a-learning-plan" target="_blank" rel="noopener">How to create a learning plan ↗</a></p></div>`;
     bindOpenLessons(host);return;
   }
   const card=({planId,item,status})=>`<article class="panel today-lesson"><span class="today-lesson-plan">${esc(state.plans[planId].plan.title)}</span><h2 class="today-lesson-title">${esc(item.title)}</h2><p class="today-lesson-module">${esc(item.module)}</p><div class="today-lesson-footer">${statusBadge(status)}<button class="btn ${finished({status})?"":"primary"}" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(planId)}" data-focus-key="${esc(JSON.stringify(["today",planId,item.key]))}">Open lesson →</button></div></article>`;
-  host.innerHTML=pending.length?`<div class="section-heading"><div><h2>Focus for today</h2><p>Pick a lesson and take the next step.</p></div></div><div class="today-lessons-list">${pending.map(card).join("")}</div>`:`<div class="panel welcome"><div class="welcome-icon">✓</div><h2>${done.length?"Today's learning is wrapped up":"A little room to explore"}</h2><p>${done.length?"Your scheduled lessons are finished or skipped. You can revisit them below.":"There are no lessons scheduled today. Continue your plan or make room in your schedule."}</p></div>`;
+  host.innerHTML=pending.length?`<div class="section-heading"><div><h2>Focus for today</h2><p>Pick a lesson and take the next step.</p></div></div><div class="today-lessons-list">${pending.map(card).join("")}</div>`:`<div class="panel welcome"><div class="welcome-icon">✓</div><h2>${done.length?"No lessons remaining today":"No lessons scheduled today"}</h2><p>${done.length?"Your scheduled lessons are finished or skipped. You can revisit them below.":"There are no lessons scheduled today. Open a plan from the sidebar to continue learning or change its schedule."}</p></div>`;
   if(done.length){
     host.innerHTML+=`<details class="today-completed" ${ui.finishedOpen?"open":""}><summary>Finished or skipped today · ${done.length}</summary><div class="today-lessons-list">${done.map(card).join("")}</div></details>`;
     const finished=host.querySelector('.today-completed');finished.ontoggle=()=>ui.finishedOpen=finished.open;
@@ -485,14 +485,23 @@ function renderTodayLessons(){
   });
   bindOpenLessons(host);bindOpenLessons(context);
 }
+document.getElementById("organizePlans").onclick=()=>{
+  ui.organizing=!ui.organizing;
+  renderPlanList();
+};
 function renderPlanList(){
   const host=document.getElementById("planList"),ids=orderedPlanIds();
   document.getElementById("planCount").textContent=String(ids.length);
+  const organize=document.getElementById("organizePlans");
+  organize.hidden=ids.length<2;
+  organize.textContent=ui.organizing?"Done organizing":"Organize plans";
+  organize.setAttribute("aria-expanded",String(ui.organizing));
+  host.classList.toggle("organizing",ui.organizing);
   host.innerHTML=ids.length?ids.map(id=>{
-    const entry=state.plans[id],p=planProgress(entry),isActive=id===state.activePlanId;
-    return `<div class="plan-entry-group"><button class="plan-entry ${isActive?"selected":""}" type="button" draggable="true" data-plan-id="${esc(id)}" aria-pressed="${isActive}" title="Drag to reorder plans">
+    const entry=state.plans[id],p=planProgress(entry),isActive=id===state.activePlanId&&["plan","lesson-details"].includes(ui.view);
+    return `<div class="plan-entry-group"><button class="plan-entry ${isActive?"selected":""}" type="button" draggable="true" data-plan-id="${esc(id)}" aria-pressed="${isActive}" title="Open learning plan">
       <span class="plan-entry-name">${esc(entry.plan.title)}</span>
-      <span class="plan-progress-row"><span class="mini-progress"><span style="width:${p}%"></span></span><small>${p}%</small></span>
+      <span class="plan-progress-row"><span class="mini-progress"><span style="width:${p}%"></span></span><small>${p}% complete</small></span>
     </button><div class="plan-reorder"><button type="button" data-move-plan="${esc(id)}" data-direction="-1" aria-label="Move ${esc(entry.plan.title)} up" ${ids.indexOf(id)===0?"disabled":""}>↑ Up</button><button type="button" data-move-plan="${esc(id)}" data-direction="1" aria-label="Move ${esc(entry.plan.title)} down" ${ids.indexOf(id)===ids.length-1?"disabled":""}>↓ Down</button></div></div>`;
   }).join(""):'<div class="empty">No plans have been added.</div>';
   host.querySelectorAll('[data-move-plan]').forEach(button=>button.onclick=()=>{
@@ -549,7 +558,7 @@ function reorderPlan(movingId,targetId,after){
 }
 function deletePlan(id){
   const entry=state.plans[id];if(!entry)return;
-  if(!confirm(`Delete plan "${entry.plan.title}" and all of its history? This cannot be undone.`))return;
+  if(!confirm(`Delete plan "${entry.plan.title}" and all of its progress, history, and notes? This cannot be undone.`))return;
   delete state.plans[id];
   state.planOrder=orderedPlanIds().filter(planId=>planId!==id);
   if(state.activePlanId===id)state.activePlanId=state.planOrder[0]||null;
@@ -566,22 +575,26 @@ function renderAll(){
   if(ui.view==="history")renderHistory();
   if(ui.view==="lesson-details")renderLessonDetails();
 }
+function noteLinkLabel(value){
+  const url=new URL(value),label=url.host+url.pathname+url.search+url.hash;
+  return label.length>70?label.slice(0,70)+"…":label;
+}
 function renderItemNotes(itemId,entry){
   const notes=entry.lessonNotes[itemId]||[];
   return `<div class="item-notes" data-item-id="${esc(itemId)}">
     <div class="notes-heading"><span class="notes-count">${notes.length} note${notes.length===1?"":"s"}</span><button class="btn small notes-add" type="button" data-note-action="add">Add note</button></div>
     ${notes.length?`<div class="notes-list">${notes.map(note=>{
       const content=note.type==="text"
-        ?`<details class="note-text"><summary>${esc(note.content.trim().replace(/\s+/g," ").slice(0,90)||"Text note")}</summary><div class="note-text-body">${esc(note.content)}</div></details>`
-        :`<a class="note-link" href="${esc(note.value)}" ${note.type==="url"?'target="_blank" rel="noopener noreferrer"':""}>${note.type==="url"?esc(note.value):"Open in Obsidian"}</a>`;
+        ?`<details class="note-text"><summary>${esc(note.content.trim().replace(/\s+/g," ").slice(0,90)||"Text note")}${note.content.trim().replace(/\s+/g," ").length>90?"…":""}</summary><div class="note-text-body">${esc(note.content)}</div></details>`
+        :`<a class="note-link" href="${esc(note.value)}" title="${esc(note.value)}" ${note.type==="url"?'target="_blank" rel="noopener noreferrer"':""}>${note.type==="url"?esc(noteLinkLabel(note.value)):"Open in Obsidian"}</a>`;
       return `<div class="note-row" data-note-id="${esc(note.id)}" data-note-type="${esc(note.type)}"><span class="note-kind">${esc(noteTypes[note.type])}</span><div class="note-content">${content}</div><div class="note-actions"><button class="btn small" type="button" data-note-action="edit">Edit</button><button class="btn small note-delete" type="button" data-note-action="delete">Delete</button></div></div>`;
     }).join("")}</div>`:""}
     <form class="note-editor" hidden>
       <label>Note type<select data-note-type>${Object.entries(noteTypes).map(([type,label])=>`<option value="${type}">${label}</option>`).join("")}</select></label>
-      <label class="note-field" data-note-field="text">Text<textarea data-note-content></textarea></label>
-      <label class="note-field" data-note-field="url" hidden>HTTP or HTTPS URL<input data-note-value type="text" inputmode="url" autocomplete="url" placeholder="https://example.com"></label>
-      <label class="note-field" data-note-field="obsidian" hidden>Obsidian URI<input data-note-value type="text" inputmode="url" placeholder="obsidian://open?vault=Knowledge&file=Folder/Note"></label>
-      <div class="note-editor-meta"><span class="note-counter" aria-live="polite">0 / ${NOTE_MAX_LENGTH}</span><span class="note-error" role="alert"></span></div>
+      <label class="note-field" data-note-field="text">Note text<textarea data-note-content></textarea></label>
+      <label class="note-field" data-note-field="url" hidden>Web link<input data-note-value type="text" inputmode="url" autocomplete="url" placeholder="https://example.com"><small>Use a link starting with https:// or http://.</small></label>
+      <label class="note-field" data-note-field="obsidian" hidden>Obsidian link<input data-note-value type="text" inputmode="url" placeholder="obsidian://open?vault=Knowledge&file=Folder/Note"><small>Paste an Obsidian link starting with obsidian://.</small></label>
+      <div class="note-editor-meta"><span class="note-counter" aria-live="polite">0 / ${NOTE_MAX_LENGTH.toLocaleString("en-US")} characters</span><span class="note-error" role="alert"></span></div>
       <div class="note-editor-actions"><button class="btn small" type="button" data-note-action="cancel">Cancel</button><button class="btn small primary" type="submit">Save note</button></div>
     </form>
   </div>`;
@@ -597,7 +610,7 @@ function bindLessonNotes(entry,onChanged=renderPlan){
     const showFields=()=>{
       textField.hidden=typeInput.value!=="text";
       linkFields.forEach(field=>field.hidden=field.dataset.noteField!==typeInput.value);
-      counter.textContent=`${textInput.value.length} / ${NOTE_MAX_LENGTH}`;
+      counter.textContent=`${textInput.value.length.toLocaleString("en-US")} / ${NOTE_MAX_LENGTH.toLocaleString("en-US")} characters`;
     };
     const clearError=()=>{error.textContent=""};
     typeInput.onchange=()=>{showFields();clearError()};
@@ -647,10 +660,10 @@ function renderPlan(){
   if(!current){document.getElementById("pageTitle").textContent="Your learning plans";document.getElementById("pageSubtitle").textContent="Start with a plan, build a habit.";return}
   const plan=current.plan,schedule=buildSchedule(current),currentId=getCurrentLessonId(current,schedule),pause=getActivePause(current);
   document.getElementById("pageTitle").textContent=plan.title;
-  document.getElementById("pageSubtitle").textContent=`${plan.modules.length} modules · ${schedule.items.length} lessons`;
+  document.getElementById("pageSubtitle").textContent=`${plan.modules.length} module${plan.modules.length===1?"":"s"} · ${schedule.items.length} lesson${schedule.items.length===1?"":"s"}`;
   document.getElementById("goalDesc").textContent=plan.goal;
   const tag=document.getElementById("planState");tag.hidden=!pause&&!(!current.startDate);tag.textContent=pause?`Paused until ${fmt(dateFromKey(pause.resumeDate))}`:"Set a start date in plan settings";
-  const continueButton=document.getElementById("continuePlanBtn");continueButton.hidden=!currentId;continueButton.textContent=pause?"Review learning →":"Continue learning →";continueButton.onclick=()=>navigateToItem(currentId);
+  const continueButton=document.getElementById("continuePlanBtn");continueButton.hidden=!currentId;continueButton.textContent=pause?"Review lesson →":"Continue learning →";continueButton.onclick=()=>navigateToItem(currentId);
   const settings=document.getElementById("planSettings");settings.open=ui.settings.get(state.activePlanId)||false;settings.ontoggle=()=>ui.settings.set(state.activePlanId,settings.open);
   document.getElementById("startDate").value=current.startDate||"";
   if(!ui.modules.has(state.activePlanId))ui.modules.set(state.activePlanId,new Set([Math.max(0,plan.modules.findIndex(m=>m.items.some(i=>i.id===currentId)))]));
@@ -667,9 +680,9 @@ function renderPlan(){
   });
   document.getElementById("modules").innerHTML=plan.modules.map((m,mi)=>{
     const progress=moduleProgress(m,current),dates=schedule.modules[mi];
-    return `<article class="panel module ${open.has(mi)?"open":""}" data-module-index="${mi}"><div class="module-head"><button class="module-toggle" type="button" aria-expanded="${open.has(mi)}" aria-controls="moduleBody${mi}"><span class="chevron" aria-hidden="true">›</span><span><span class="module-name">${esc(m.title)}</span><span class="module-dates">${dates.start?`${fmt(dates.start)} – ${fmt(dates.end)}`:"Not scheduled yet"}</span></span></button><div class="module-meta"><span class="module-count">${progress.done} of ${progress.total} complete</span><span class="module-progress-wrap"><span class="module-progress"><span style="width:${progress.percent}%"></span></span><span class="module-percent">${progress.percent}%</span></span></div></div><div class="module-body" id="moduleBody${mi}">${m.items.map(item=>{
+    return `<article class="panel module ${open.has(mi)?"open":""}" data-module-index="${mi}"><div class="module-head"><button class="module-toggle" type="button" aria-expanded="${open.has(mi)}" aria-controls="moduleBody${mi}"><span class="chevron" aria-hidden="true">›</span><span><span class="module-name">${esc(m.title)}</span><span class="module-dates">${dates.start?`${fmt(dates.start)} – ${fmt(dates.end)}`:"Not scheduled yet"}</span></span></button><div class="module-meta"><span class="module-count">${progress.done} of ${progress.total} lesson${progress.total===1?"":"s"} complete</span><span class="module-progress-wrap"><span class="module-progress"><span style="width:${progress.percent}%"></span></span><span class="module-percent">${progress.percent}%</span></span></div></div><div class="module-body" id="moduleBody${mi}">${m.items.map(item=>{
       const scheduled=schedule.items.find(i=>i.key===item.id),status=current.statuses[item.id]||"not_started";
-      return `<div class="lesson-row ${item.id===currentId?"current":""} ${status==="skipped"?"skipped":""}"><div><div class="lesson-title"><span class="lesson-number">${String(scheduled.index+1).padStart(2,"0")}</span>${esc(item.title)}</div><div class="lesson-row-meta">${statusBadge(status)}<time ${scheduled.date?`datetime="${dateKey(scheduled.date)}"`:""}>${scheduled.date?fmt(scheduled.date):"Unscheduled"}</time></div></div><div class="lesson-row-actions"><button class="btn small" type="button" data-open-lesson="${esc(item.id)}" data-plan-id="${esc(state.activePlanId)}" data-focus-key="${esc(JSON.stringify(["plan",state.activePlanId,item.id]))}" aria-label="Open ${esc(item.title)}">Open lesson →</button></div></div>`;
+      return `<div class="lesson-row ${item.id===currentId?"current":""} ${status==="skipped"?"skipped":""}"><div><div class="lesson-title"><span class="lesson-number">${String(scheduled.index+1).padStart(2,"0")}</span>${esc(item.title)}</div><div class="lesson-row-meta">${statusBadge(status)}<time ${scheduled.date?`datetime="${dateKey(scheduled.date)}"`:""}>${scheduled.date?`Starts ${fmt(scheduled.date)}`:"Not scheduled"}</time></div></div><div class="lesson-row-actions"><button class="btn small" type="button" data-open-lesson="${esc(item.id)}" data-plan-id="${esc(state.activePlanId)}" data-focus-key="${esc(JSON.stringify(["plan",state.activePlanId,item.id]))}" aria-label="Open ${esc(item.title)}">Open lesson →</button></div></div>`;
     }).join("")}</div></article>`;
   }).join("");
   document.querySelectorAll('.module-toggle').forEach(button=>button.onclick=()=>{
@@ -684,11 +697,11 @@ function moduleProgress(module,entry){
 }
 function renderProgress(){
   const current=activePlan(),items=allItems();
-  if(!current||!items.length){document.getElementById("progressBar").style.width="0%";document.getElementById("progressText").textContent="0% · 0 of 0";return}
+  if(!current||!items.length){document.getElementById("progressBar").style.width="0%";document.getElementById("progressText").textContent="0 of 0 lessons complete · 0%";return}
   const done=items.filter(x=>["understood","applied"].includes(current.statuses[x.key])).length,p=Math.round(done/items.length*100);
   document.getElementById("planProgress").setAttribute("aria-valuenow",String(p));
   document.getElementById("progressBar").style.width=p+"%";
-  document.getElementById("progressText").textContent=`${p}% · ${done} of ${items.length}`;
+  document.getElementById("progressText").textContent=`${done} of ${items.length} lesson${items.length===1?"":"s"} complete · ${p}%`;
 }
 function renderSchedule(){
   const host=document.getElementById('scheduleList'),ids=orderedPlanIds();
@@ -703,7 +716,7 @@ function renderSchedule(){
   for(let offset=0;offset<7;offset++){
     const date=addCalendarDays(start,offset),key=dateKey(date),today=key===dateKey(new Date());
     const lessons=plans.flatMap(({id,entry,schedule})=>scheduledItemsForDate(schedule,date).map(item=>({id,entry,item})));
-    html+=`<section class="timeline-day ${today?"timeline-day--today":""}"><h2 class="timeline-day-header"><time datetime="${key}">${fmt(date,{weekday:"short",month:"short",day:"numeric"})}</time>${today?'<span class="today-label">TODAY</span>':""}</h2><div class="timeline-day-lessons">${lessons.length?lessons.map(({id,entry,item})=>`<button class="timeline-lesson" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(id)}" data-focus-key="${esc(JSON.stringify(["schedule",key,id,item.key]))}"><span class="course-color" style="background:${courseColor(id)}" aria-hidden="true"></span><span class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(entry.plan.title)} · ${esc(item.module)}</small></span>${statusBadge(entry.statuses[item.key]||"not_started")}</button>`).join(""):'<p class="empty-day-label">No lessons scheduled</p>'}</div></section>`;
+    html+=`<section class="timeline-day ${today?"timeline-day--today":""}"><h2 class="timeline-day-header"><time datetime="${key}">${fmt(date,{weekday:"short",month:"short",day:"numeric"})}</time>${today?'<span class="today-label">TODAY</span>':""}</h2><div class="timeline-day-lessons">${lessons.length?lessons.map(({id,entry,item})=>`<button class="timeline-lesson" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(id)}" data-focus-key="${esc(JSON.stringify(["schedule",key,id,item.key]))}"><span class="course-color" style="background:${courseColor(id)}" aria-hidden="true"></span><span class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(entry.plan.title)} · ${esc(item.module)}</small><small>${dateKey(item.date)===key?`Starts ${fmt(item.date)}`:`Continues from ${fmt(item.date)}`}</small></span>${statusBadge(entry.statuses[item.key]||"not_started")}</button>`).join(""):'<p class="empty-day-label">No lessons scheduled</p>'}</div></section>`;
   }
   host.innerHTML=html;
   plans.filter(p=>!p.entry.startDate).forEach(({id,entry})=>host.insertAdjacentHTML('beforeend',`<div class="context-row"><div><h3>${esc(entry.plan.title)}</h3><p>This plan needs a start date.</p></div><button class="btn small" type="button" data-settings-plan="${esc(id)}">Set start date</button></div>`));
@@ -714,7 +727,7 @@ function renderLessonDetails(){
   const module=current?.plan.modules.find(m=>m.items.some(i=>i.id===selectedLessonId)),lesson=module?.items.find(i=>i.id===selectedLessonId);
   if(!lesson)return;
   const scheduled=buildSchedule(current).items.find(i=>i.key===selectedLessonId),status=current.statuses[selectedLessonId]||"not_started";
-  host.innerHTML=`<article class="lesson-details panel"><header class="lesson-details-header"><div class="eyebrow">${esc(current.plan.title)} · ${esc(module.title)}</div><h1 tabindex="-1">${esc(lesson.title)}</h1><div class="lesson-details-meta"><span>${scheduled.date?`Scheduled for ${fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"})}`:"Not scheduled yet"}</span><label>Progress <select class="lesson-details-status status" aria-label="Lesson progress">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===status?"selected":""}>${label}</option>`).join("")}</select></label></div></header><section class="lesson-details-section"><h2>What you'll learn</h2><p>${esc(lesson.description||"No description was included in this plan.")}</p></section><section class="lesson-details-section"><h2>Your notes</h2>${renderItemNotes(selectedLessonId,current)}</section><section class="lesson-details-section"><details><summary>Adjust lesson date</summary><div class="lesson-date-editor"><label>New start date<input class="date-input" id="lessonNewDate" type="date" ${scheduled.date?`value="${dateKey(scheduled.date)}"`:"disabled"}></label><button class="btn" id="lessonMoveDate" type="button" ${scheduled.date?"":"disabled"}>Move lesson</button><small>Moving this lesson shifts it and every lesson after it in this plan.</small><span class="field-error" id="lessonDateError" role="alert"></span>${!scheduled.date?`<button class="btn small" data-settings-plan="${esc(state.activePlanId)}" type="button">Set plan start date</button>`:""}</div></details></section></article>`;
+  host.innerHTML=`<article class="lesson-details panel"><header class="lesson-details-header"><div class="eyebrow">${esc(current.plan.title)} · ${esc(module.title)}</div><h1 tabindex="-1">${esc(lesson.title)}</h1><div class="lesson-details-meta"><span>${scheduled.date?`Scheduled for ${fmt(scheduled.date,{month:"long",day:"numeric",year:"numeric"})}`:"Not scheduled yet"}</span><label>Lesson status <select class="lesson-details-status status" aria-label="Lesson status" aria-describedby="lessonStatusHelp">${Object.entries(labels).map(([key,label])=>`<option value="${key}" ${key===status?"selected":""}>${label}</option>`).join("")}</select></label></div><p class="status-help" id="lessonStatusHelp">Understood and Applied count as complete. Skipped lessons move to “Finished or skipped today” and do not count toward completion.</p></header><section class="lesson-details-section"><h2>What you'll learn</h2><p>${esc(lesson.description||"No description was included in this plan.")}</p></section><section class="lesson-details-section"><h2>Your notes</h2>${renderItemNotes(selectedLessonId,current)}</section><section class="lesson-details-section"><details><summary>Reschedule lesson</summary><div class="lesson-date-editor"><label>New start date<input class="date-input" id="lessonNewDate" type="date" ${scheduled.date?`value="${dateKey(scheduled.date)}"`:"disabled"}></label><button class="btn" id="lessonMoveDate" type="button" ${scheduled.date?"":"disabled"}>Reschedule lesson</button><small>Moving this lesson shifts it and every lesson after it in this plan.</small><span class="field-error" id="lessonDateError" role="alert"></span>${!scheduled.date?`<button class="btn small" data-settings-plan="${esc(state.activePlanId)}" type="button">Set plan start date</button>`:""}</div></details></section></article>`;
   const back=document.getElementById('lessonDetailsBack'),from=ui.route?.from;
   back.textContent=`← Back to ${from==="schedule"?"schedule":from==="today"?"today's learning":"learning plan"}`;
   back.onclick=()=>history.back();
@@ -729,12 +742,15 @@ function renderLessonDetails(){
 }
 function navigateToItem(itemId){navigate("lesson-details",{itemId})}
 function navigateToAgendaItem(planId,itemId){if(state.plans[planId])navigate("lesson-details",{planId,itemId})}
+function historyStatusLabel(value){
+  return Object.values(labels).find(label=>label.toLowerCase()===value.toLowerCase())||value;
+}
 function renderHistory(){
   const host=document.getElementById("historyList");
   if(!state.plans[ui.historyPlan])ui.historyPlan=state.activePlanId;
   const current=state.plans[ui.historyPlan];
   const filter=document.getElementById('historyPlanFilter');filter.innerHTML=planOptions(ui.historyPlan);filter.disabled=!orderedPlanIds().length;
-  if(!current?.history.length){host.innerHTML=current?'<div class="empty">History is empty. Status changes will appear here.</div>':'<div class="empty">History will appear after learning begins.</div>';return}
+  if(!current?.history.length){host.innerHTML=current?'<div class="empty">No status changes yet. Change a lesson’s status to record your progress here.</div>':'<div class="empty">No learning history yet. Import a plan, then update a lesson’s status to begin.</div>';return}
   const today=new Date(),todayKey=dateKey(today),yesterday=new Date(today);yesterday.setDate(today.getDate()-1);const yesterdayKey=dateKey(yesterday);
   const groups=new Map();
   current.history.forEach(h=>{
@@ -743,11 +759,11 @@ function renderHistory(){
     if(!groups.has(label))groups.set(label,[]);
     groups.get(label).push(h);
   });
-  host.innerHTML=[...groups.entries()].map(([label,items])=>`<div class="history-group"><div class="history-date">${esc(label)}</div>${items.map(h=>`<div class="history-row"><span class="history-mark"></span><div class="history-text"><strong>${esc(h.title)}</strong><small>${new Date(h.at).toLocaleString("en-US",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}</small></div><div class="history-statuses"><span>${esc(h.from)}</span><b>→</b><span>${esc(h.to)}</span></div></div>`).join("")}</div>`).join("");
+  host.innerHTML=[...groups.entries()].map(([label,items])=>`<div class="history-group"><div class="history-date">${esc(label)}</div>${items.map(h=>`<div class="history-row"><span class="history-mark"></span><div class="history-text"><strong>${esc(h.title)}</strong><small>${new Date(h.at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</small></div><div class="history-statuses"><span>${esc(historyStatusLabel(h.from))}</span><b>→</b><span>${esc(historyStatusLabel(h.to))}</span></div></div>`).join("")}</div>`).join("");
 }
 function notify(message){
   const host=document.getElementById('toast');clearTimeout(toastTimer);host.textContent=message;
-  toastTimer=setTimeout(()=>host.textContent="",4500);
+  toastTimer=setTimeout(()=>host.textContent="",Math.max(5000,message.length*70));
 }
 function parsePlanJSON(text){
   const data=JSON.parse(text);
@@ -861,7 +877,7 @@ async function importDroppedPlans(files){
       catch(error){throw new Error(`${file.name}: ${error.message}`)}
     }
   }catch(error){
-    alert(`Plan drop import error: ${error.message}`);
+    alert(`Could not import these plans. Check the files against the learning plan template and try again.\n\nDetails: ${error.message}`);
     return;
   }
   if(!parsedPlans.length)return;
@@ -902,7 +918,7 @@ document.getElementById("exportBackupBtn").onclick=exportBackup;
 document.getElementById("restoreBackupBtn").onclick=()=>document.getElementById("backupFileInput").click();
 document.getElementById("backupFileInput").onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
-  try{await restoreBackup(file)}catch(error){alert("Backup restore error: "+error.message)}
+  try{await restoreBackup(file)}catch(error){alert("Could not restore this backup. Choose a backup exported from this tracker and try again.\n\nDetails: "+error.message)}
   e.target.value="";
 };
 document.getElementById("fileInput").onchange=async e=>{
@@ -910,7 +926,7 @@ document.getElementById("fileInput").onchange=async e=>{
   try{
     addImportedPlan(parsePlanJSON(await f.text()));
     save();openPlanSettings(state.activePlanId);notify("Plan imported. Choose a start date to begin.");
-  }catch(err){alert("Import error: "+err.message)}
+  }catch(err){alert("Could not import this plan. Check the file against the learning plan template and try again.\n\nDetails: "+err.message)}
   e.target.value="";
 };
 function setStartDate(value){

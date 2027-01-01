@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#4169d8">
+<meta name="theme-color" content="#355bc4">
 <meta name="description" content="Personal learning plan and progress tracker.">
 <title>ACHZ — Learning Tracker</title>
 <link rel="stylesheet" href="./styles.css">
@@ -166,7 +166,10 @@ function openPlanSettings(planId){
   ui.settings.set(planId,true);navigate("plan",{planId});
   requestAnimationFrame(()=>document.getElementById("startDate").focus());
 }
-function statusBadge(value){return `<span class="status-indicator" data-v="${esc(value)}">${esc(labels[value]||value)}</span>`}
+function statusBadge(value){
+  const paths={not_started:'M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2',in_progress:'m6 3 6 5-6 5Z',needs_review:'m8 2 6 12H2ZM8 6v3m0 2v.1',understood:'m3 8 3 3 7-7',applied:'m1 8 3 3 7-7m-3 7 7-7',skipped:'m3 3 7 5-7 5Zm10 0v10'};
+  return `<span class="status-indicator" data-v="${esc(value)}"><svg class="status-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${paths[value]||paths.not_started}"/></svg>${esc(labels[value]||value)}</span>`;
+}
 function bindOpenLessons(host){
   host.querySelectorAll('[data-open-lesson]').forEach(button=>button.onclick=()=>navigateToAgendaItem(button.dataset.planId,button.dataset.openLesson));
   host.querySelectorAll('[data-settings-plan]').forEach(button=>button.onclick=()=>openPlanSettings(button.dataset.settingsPlan));
@@ -291,9 +294,17 @@ function hashCourseId(value){
   String(value).split("").forEach(char=>{hash=((hash<<5)-hash+char.charCodeAt(0))|0});
   return Math.abs(hash);
 }
-const COURSE_COLORS=["#4169d8","#23845b","#b45a9a","#a56a12","#5d79b3","#2e8f9c","#8a62c2","#b85d45","#637f35","#b34f73","#3f7d77","#7b6a9b"];
+const COURSE_COLORS=["#355bc4","#123326","#84376c","#654000","#243b60","#17616b","#593687","#853c28","#43551f","#781b40","#244e49","#453d59"];
 function courseColor(planId){
-  return COURSE_COLORS[hashCourseId(planId)%COURSE_COLORS.length];
+  const assigned=new Map(),used=new Set();
+  for(const id of Object.keys(state.plans).sort()){
+    let index=hashCourseId(id)%COURSE_COLORS.length;
+    if(used.size<COURSE_COLORS.length){
+      while(used.has(index))index=(index+1)%COURSE_COLORS.length;
+    }
+    used.add(index);assigned.set(id,COURSE_COLORS[index]);
+  }
+  return assigned.get(planId)||COURSE_COLORS[0];
 }
 function moduleDuration(entry,module){
   const override=entry.moduleDurationOverrides?.[module.id];
@@ -716,7 +727,7 @@ function renderSchedule(){
   for(let offset=0;offset<7;offset++){
     const date=addCalendarDays(start,offset),key=dateKey(date),today=key===dateKey(new Date());
     const lessons=plans.flatMap(({id,entry,schedule})=>scheduledItemsForDate(schedule,date).map(item=>({id,entry,item})));
-    html+=`<section class="timeline-day ${today?"timeline-day--today":""}"><h2 class="timeline-day-header"><time datetime="${key}">${fmt(date,{weekday:"short",month:"short",day:"numeric"})}</time>${today?'<span class="today-label">TODAY</span>':""}</h2><div class="timeline-day-lessons">${lessons.length?lessons.map(({id,entry,item})=>`<button class="timeline-lesson" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(id)}" data-focus-key="${esc(JSON.stringify(["schedule",key,id,item.key]))}"><span class="course-color" style="background:${courseColor(id)}" aria-hidden="true"></span><span class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(entry.plan.title)} · ${esc(item.module)}</small><small>${dateKey(item.date)===key?`Starts ${fmt(item.date)}`:`Continues from ${fmt(item.date)}`}</small></span>${statusBadge(entry.statuses[item.key]||"not_started")}</button>`).join(""):'<p class="empty-day-label">No lessons scheduled</p>'}</div></section>`;
+    html+=`<section class="timeline-day ${today?"timeline-day--today":""}"><h2 class="timeline-day-header"><time datetime="${key}">${fmt(date,{weekday:"short",month:"short",day:"numeric"})}</time>${today?'<span class="today-label">TODAY</span>':""}</h2><div class="timeline-day-lessons">${lessons.length?lessons.map(({id,entry,item})=>`<button class="timeline-lesson" type="button" data-open-lesson="${esc(item.key)}" data-plan-id="${esc(id)}" data-focus-key="${esc(JSON.stringify(["schedule",key,id,item.key]))}"><span class="course-color" style="background:${courseColor(id)}" aria-hidden="true">${Object.keys(state.plans).sort().indexOf(id)+1}</span><span class="timeline-lesson-content"><strong>${esc(item.title)}</strong><small>${esc(entry.plan.title)} · ${esc(item.module)}</small><small>${dateKey(item.date)===key?`Starts ${fmt(item.date)}`:`Continues from ${fmt(item.date)}`}</small></span>${statusBadge(entry.statuses[item.key]||"not_started")}</button>`).join(""):'<p class="empty-day-label">No lessons scheduled</p>'}</div></section>`;
   }
   host.innerHTML=html;
   plans.filter(p=>!p.entry.startDate).forEach(({id,entry})=>host.insertAdjacentHTML('beforeend',`<div class="context-row"><div><h3>${esc(entry.plan.title)}</h3><p>This plan needs a start date.</p></div><button class="btn small" type="button" data-settings-plan="${esc(id)}">Set start date</button></div>`));

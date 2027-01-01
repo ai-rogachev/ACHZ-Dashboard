@@ -1,4 +1,4 @@
-const CACHE_NAME = "ACHZ-tracker-v4";
+const CACHE_NAME = "ACHZ-tracker-v5";
 const CACHE_PREFIX = "ACHZ-tracker-";
 const APP_BASE_URL = new URL("./", self.registration.scope);
 const INDEX_URL = new URL("index.html", APP_BASE_URL);
